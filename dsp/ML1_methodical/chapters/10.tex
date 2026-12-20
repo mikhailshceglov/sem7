@@ -1,0 +1,1947 @@
+\chapter{Работа с признаками, ансамбли и обучение без учителя}
+\label{lec:10}
+{\small\color{muted}2026-11-17\par\smallskip
+\noindent\textbullet\enspace SHAP\par\smallskip
+\noindent\textbullet\enspace PFI\par\smallskip
+\noindent\textbullet\enspace беггинг, стекинг, блендинг\par\smallskip
+\noindent\textbullet\enspace Обучение без учителя\par\smallskip
+\noindent\textbullet\enspace Метрики качества: силуэт\par\smallskip
+\noindent\textbullet\enspace PCA\par\smallskip}
+\section{Работа с признаками и обучение без учителя}
+\label{src:p07}
+\SourceFile{unsupervised.pdf}{P07}
+\Needspace{65.00bp}
+\subsubsection*{Лекция 4.}
+\SourceRef{P07}{1}
+\textcolor[RGB]{165,74,80}{Работа с признаками и} \textcolor[RGB]{165,74,80}{обучение без учителя}
+
+Станислав Михайлов
+
+по материалам и мотивам лекций Антона Броиловского и Никиты Волкова
+
+2025
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{План}
+\SourceRef{P07}{2}
+\textcolor[RGB]{165,74,80}{1.} Работа с признаками
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Числовые признаки
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Дата/время и координаты
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Категориальные и порядковые признаки
+
+\textcolor[RGB]{165,74,80}{2.} Стекинг и блендинг
+
+\textcolor[RGB]{165,74,80}{3.} Обучение без учителя
+
+\textcolor[RGB]{165,74,80}{4.} Методы понижения размерности
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Числовые признаки}
+\SourceRef{P07}{3, 4, 5, 6, 7}
+Зачем нужно преобразование числовых признаков? Виды преобразований:
+
+\textcolor[RGB]{165,74,80}{1.} Преобразования одиночных признаков:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Монотонные: логорифмирование, степенные преобразования и тд.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Немонотонные: квантование, sin/cos для циклических признаков и тд.
+
+\textcolor[RGB]{165,74,80}{2.} Комбинации признаков.
+
+Вопрос: Когда имеет смысл применять монотонные преобразования? Когда они полезны?
+\par\smallskip
+
+
+\Needspace{81.55bp}
+\subsubsection*{Числовые признаки. Мультипликативные признаки.}
+\SourceRef{P07}{8, 9, 10, 11}
+\Needspace{28.55bp}
+\SourceStrip{assets/pdf/p07.pdf}{11}{26.3460bp 207.0714bp 62.3793bp 33.0609bp}{402.76}
+
+Допустим, x --- мультиплекатвный признак (влияющий на таргет через произведение, например показывает во сколько раз выросли цены).
+
+Тогда, если рассмотреть два предсказания модели:
+\par\smallskip
+\Needspace{30.08bp}
+\SourceStrip{assets/pdf/p07.pdf}{11}{145.7041bp 135.9470bp 146.2018bp 102.7999bp}{178.44}
+
+\Needspace{29.06bp}
+\SourceStrip{assets/pdf/p07.pdf}{11}{26.3461bp 113.9495bp 43.7292bp 125.7139bp}{423.35}
+
+\Needspace{30.08bp}
+\SourceStrip{assets/pdf/p07.pdf}{11}{26.3461bp 96.0960bp 31.5446bp 142.6499bp}{436.80}
+
+Что можем сделать?
+\par\smallskip
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{11}{26.3461bp 55.1510bp 30.4488bp 173.5339bp}{438.01}
+
+
+
+\Needspace{202.12bp}
+\subsubsection*{Чем ещё полезно логорифмирование?}
+\SourceRef{P07}{12}
+\Needspace{149.12bp}
+\SourceStrip{assets/pdf/p07.pdf}{12}{46.1900bp 115.0970bp 46.1862bp 33.0594bp}{463.00}
+
+Пример преобразования признака (из лекции Никиты Волкова 2025).
+
+Применение логорифмирования позволяет "приблизить" исходное распределение к нормальному.
+\par\smallskip
+
+
+\Needspace{219.59bp}
+\subsubsection*{Логарифмирование. Пример}
+\SourceRef{P07}{13}
+\Needspace{166.59bp}
+\SourceStrip{assets/pdf/p07.pdf}{13}{26.3460bp 69.0321bp 26.3460bp 52.2521bp}{463.00}
+
+Синтетический пример: исходный признак сгенерирован из логнормального распределения. Поэтому именно здесь логарифм имеет примерно нормальное распределение; для произвольных данных такой гарантии нет.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Квантование (Binning)}
+\SourceRef{P07}{14, 15}
+Идея: разбить числовой признак на интервалы (бины) и заменить значение признака номером бина.
+\par\smallskip
+\Needspace{230.31bp}
+\SourceStrip{assets/pdf/p07.pdf}{15}{66.0311bp 43.7460bp 66.0266bp 59.7943bp}{463.00}
+
+Квантование по выборочным квантилям (из лекции Никиты Волкова 2025).
+
+Вопрос: Для каких моделей может быть полезно квантование?
+\par\smallskip
+
+
+\Needspace{220.55bp}
+\subsubsection*{Квантование. Линейная модель}
+\SourceRef{P07}{16}
+\Needspace{167.55bp}
+\SourceStrip{assets/pdf/p07.pdf}{16}{26.3460bp 64.0167bp 26.3460bp 56.4367bp}{463.00}
+
+Синтетическая зависимость. Справа отдельный коэффициент каждого one-hot бина задаёт ступенчатую аппроксимацию.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Квантование. Пример.}
+\SourceRef{P07}{17}
+Если признак "по смыслу" можно разбить на классы, это можно сделать с помощью квантования.
+\par\smallskip
+\Needspace{252.68bp}
+\SourceStrip{assets/pdf/p07.pdf}{17}{123.5760bp 46.1040bp 123.5720bp 58.5909bp}{330.23}
+
+Пример разбиения непрерывного признака на классы по возрасту.
+
+Таким образом, мы перешли от непрерывного признака к категориальному.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Комбинирование признаков}
+\SourceRef{P07}{18, 19, 20}
+Зачем комбинировать признаки? Большинство моделей не плохо моделируют даже простое перемножение/деление признаков.
+
+Посмотрим на примеры таких комбинаций:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Цена за квадратный метр посчитанная как цена, деленная на площаь;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Расчет длины гипотенузы треугольника при заданных катетах;
+\par\smallskip
+\Needspace{48.22bp}
+\SourceStrip{assets/pdf/p07.pdf}{20}{36.3091bp 90.6170bp 169.8360bp 131.6909bp}{273.12}
+
+\Needspace{30.63bp}
+\SourceStrip{assets/pdf/p07.pdf}{20}{36.3091bp 70.6880bp 183.6318bp 167.5569bp}{257.89}
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Скользящее среднее --- для временных рядов.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Дата и время}
+\SourceRef{P07}{21, 22, 23, 24, 25, 26, 27}
+Дата и время само по себе не является полезным признаком, который можно использовать напрямую.
+
+Есть два варианта хранения времени:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} timestamp --- число секунд/миллисекунд с 1970-01-01 00:00:00 UTC.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} datetime --- структурированный формат YYYY-MM-DD HH:MM:SS.
+
+Из времени можно извлечь много полезных признаков:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Год, месяц, день, час, минута, секунда;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Цикличные признаки: День недели, месяц, час;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Булевы признаки: выходной/рабочий день, начало/конец месяца;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Время с момента события: Кол-во дней с выходных, с последней покупки, с фиксированной даты;
+
+Вопрос: Какие их этих признаков будут категориальными, а какие числовыми?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Циклические признаки}
+\SourceRef{P07}{28}
+Циклические признаки (час, день недели, месяц) лучше кодировать с помощью синуса и косинуса:
+\par\smallskip
+\Needspace{51.04bp}
+\SourceStrip{assets/pdf/p07.pdf}{28}{135.3380bp 140.6439bp 135.3424bp 79.1159bp}{201.88}
+
+Где T - период цикла (24 часа, 7 дней, 12 месяцев), а t - значение признака.
+
+Это позволяет сохранить близость значений в конце и начале цикла.
+\par\smallskip
+
+
+\Needspace{253.96bp}
+\subsubsection*{Циклические признаки. Пример}
+\SourceRef{P07}{29}
+\Needspace{200.96bp}
+\SourceStrip{assets/pdf/p07.pdf}{29}{26.3460bp 49.5534bp 26.3460bp 41.9734bp}{463.00}
+
+23:00 и 0:00 далеко друг от друга на числовой оси, но соседствуют на окружности. Пара синуса и косинуса сохраняет фазу внутри периода.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Временные ряды}
+\SourceRef{P07}{30}
+Любой признак, зависящий от времени является временным рядом, который можно преобразовывать разнообразными способами. Что можем посчитать:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Лаги - значение в предыдущий момент времени (Можно любой шаг назад);
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Скользящие статистики - среднее, медиана, стандартное отклонение за окно времени;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Сезонные признаки - выделение сезонности с помощью фурье или синусов/косинусов;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Выделение тренда;
+
+\textbf{Главное}\textbf{ }\textbf{правило}\textbf{ }\textbf{при}\textbf{ }\textbf{работе}\textbf{ }\textbf{с}\textbf{ }\textbf{временными}\textbf{ }\textbf{рядами}\textbf{ }\textbf{-}\textbf{ }\textbf{не}\textbf{ }\textbf{допускать}\textbf{ }\textbf{утечек} \textbf{информации}\textbf{ }\textbf{из}\textbf{ }\textbf{бущущего!}
+\par\smallskip
+
+
+\Needspace{267.85bp}
+\subsubsection*{Временные ряды. Пример.}
+\SourceRef{P07}{31}
+\Needspace{214.85bp}
+\SourceStrip{assets/pdf/p07.pdf}{31}{46.1900bp 63.8310bp 46.1862bp 33.0592bp}{463.00}
+
+Временной ряд с выраженным трендом и сезонностью.
+\par\smallskip
+
+
+\Needspace{180.66bp}
+\SourceRef{P07}{32}
+\Needspace{127.66bp}
+\SourceStrip{assets/pdf/p07.pdf}{32}{46.1900bp 131.8390bp 46.1862bp 33.0594bp}{463.00}
+
+Зависимость показаний датчика от времени.
+
+Даже по одному признаку можно посчитать много признаков, например:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Статистики (mean, max, min, std) признака за последние 1/5/10/15/30 минут,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Статистики по производной за последние 1/5/10/15/30 минут,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Количество точек экстремума за последние 1/5/10/15/30 минут.
+
+В итоге получилось больше 500 признаков. Из которых порядка 100 используется в итоговой модели.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Координаты}
+\SourceRef{P07}{33}
+Местоположение обычно характеризуется широтой и долготой, которые практически бесполезны в чистом виде (как время).
+
+Что делать?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{36}
+Местоположение обычно характеризуется широтой и долготой, которые практически бесполезны в чистом виде (как время).
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Использовать дополнительные данные (расстояние до центра, ближайшего магазина или другого места интереса);
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Интерпретировать местоположение самостоятельно; Пример для анализа цен на квартиры:
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\circ}}Можно разделить карту на квадраты и в каждом квадрате найти самую дорогую квартиру и считать расстояние до неё.
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\circ}}Кластеризуем координаты из датасета и будем использовать их как "важные" местоположения.
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\circ}}Найдем район со старыми строениями и будем считать расстояние до него.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{34, 35, 37, 38}
+Местоположение обычно характеризуется широтой и долготой, которые практически бесполезны в чистом виде (как время).
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Использовать дополнительные данные (расстояние до центра, ближайшего магазина или другого места интереса);
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Интерпретировать местоположение самостоятельно;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Аггрегирующие статистики. Посчитаем признаки по объектам, находящимся рядом (кол-во квартир, кол-во тц, средняя цена в радиусе и тд.);
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Поворот координат. Полезно для tree-based методов. Можно сделать несколько разных поворотов.
+\par\smallskip
+\Needspace{166.21bp}
+\SourceStrip{assets/pdf/p07.pdf}{38}{135.4811bp 8.2020bp 135.4770bp 150.5355bp}{292.13}
+
+
+
+\Needspace{255.33bp}
+\subsubsection*{Поворот координат}
+\SourceRef{P07}{39}
+\Needspace{202.33bp}
+\SourceStrip{assets/pdf/p07.pdf}{39}{26.3460bp 48.9587bp 26.3460bp 41.3787bp}{463.00}
+
+Синтетическая задача: класс определяется знаком x+y. На обеих картинках обучено дерево глубины 1. После поворота граница совпадает с осью.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Категориальные и порядковые признаки}
+\SourceRef{P07}{40, 41, 42, 43, 44}
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Категориальные}\textbf{ }\textbf{признаки}. Значения категориальных признаков\textbf{ несравнимы} друг с другом.
+
+Примеры:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Город (СПб, Москва, Тула и тд);
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Пол;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} День недели;
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Порядковые}\textbf{ }\textbf{признаки}. Значения таких признаков\textbf{ сравнимы} между собой, но расстояния между ними не определены.
+
+Примеры:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Класс билета (A, B, C);
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Образование;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Оценка (1-10);
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Размер одежды (S, M, L, XL);
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Как работать с категориальными признаками}
+\SourceRef{P07}{45}
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{One-hot}\textbf{ }\textbf{encoding}. Создаем K - 1 новых бинарных принаков, где K - число категоний.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Деревья плохо работают с OHE. Почему?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{48}
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{One-hot}\textbf{ }\textbf{encoding}. Создаем K - 1 новых бинарных принаков, где K - число категоний.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Деревья плохо работают с OHE. Почему?А вот линейные модели наоборот.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Если у категории много значений, используйте sparse matrix.
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Label}\textbf{ }\textbf{encoding}. Каждой категории ставим в соотвествтие число. Пример:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Москва - 1;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} СПб - 2;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Тула - 3;
+
+Плюсы:
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{49}
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{One-hot}\textbf{ }\textbf{encoding}. Создаем K - 1 новых бинарных принаков, где K - число категоний.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Деревья плохо работают с OHE. Почему?А вот линейные модели наоборот.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Если у категории много значений, используйте sparse matrix.
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Label}\textbf{ }\textbf{encoding}. Каждой категории ставим в соотвествтие число. Пример:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Москва - 1;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} СПб - 2;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Тула - 3;
+
+Плюсы: Компактный, подходит для деревьев (но нужно глубокое дерево). Минусы:
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{46, 47, 50}
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{One-hot}\textbf{ }\textbf{encoding}. Создаем K - 1 новых бинарных принаков, где K - число категоний.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Деревья плохо работают с OHE. Почему?А вот линейные модели наоборот.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Если у категории много значений, используйте sparse matrix.
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Label}\textbf{ }\textbf{encoding}. Каждой категории ставим в соотвествтие число. Пример:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Москва - 1;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} СПб - 2;
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Тула - 3;
+
+Плюсы: Компактный, подходит для деревьев (но нужно глубокое дерево). Минусы: Вводит порядок, плохо для линейных моделей.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{51}
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Count}\textbf{ }\textbf{/}\textbf{ }\textbf{Frequency}\textbf{ }\textbf{encoding}. Заменяем категорию на её количество/частоту в обучающей выборке.
+
+Минусы:
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{52, 53, 54, 55, 56, 57}
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Count}\textbf{ }\textbf{/}\textbf{ }\textbf{Frequency}\textbf{ }\textbf{encoding}. Заменяем категорию на её количество/частоту в обучающей выборке.
+
+Минусы: Если у двух категорий одинаковая частота, они будут неразличимы. Можно решить введя ранги частот (считаем частоты, а потом rank encoding).
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Mean}\textbf{ }\textbf{encoding}. Заменяем категорию на среднее значение (или другую статистику) таргета для этой категории. СМ лекцию 2. Коротко, на какое значение можем заменить категорию в различных задачах:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Бинарная классификация: Частота класса 1, Логиты, Количество объектов класса 1, Разница кол-ва объектов между классами, и тд.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Многоклассовая классификация: Тоже самое, но отдельная колонка для каждого класса.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Регрессия: Любая статистика таргета: среднее, дисперсия, квантили, распределение по бинам и тд.
+\par\smallskip
+
+
+\Needspace{267.40bp}
+\subsubsection*{Mean Encoding. Пример.}
+\SourceRef{P07}{58}
+\Needspace{214.40bp}
+\SourceStrip{assets/pdf/p07.pdf}{58}{46.1900bp 64.1800bp 46.1862bp 33.0611bp}{463.00}
+
+Пример label и mean encoding для задачи бинарной классификации (из лекции Никиты Волкова 2025).
+\par\smallskip
+
+
+\Needspace{293.80bp}
+\SourceRef{P07}{59}
+\Needspace{240.80bp}
+\SourceStrip{assets/pdf/p07.pdf}{59}{26.3460bp 30.7889bp 46.1862bp 36.0499bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Mean Encoding}
+\SourceRef{P07}{60, 61, 62, 63, 64}
+Достоинства:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Компактный признак (одна колонка вместо K);
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Удобный признак для деревьев (с ним проще работать, чем с OHE);
+
+Недостатки:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Статистики посчитанные по обучающей выборке не всегда верны для теста.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Появляется проблема редких/новых категорий.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} При расчете статистики мы используем таргет. Это может привести к переобучению.
+
+Как бороться с переобученим в этом случае?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Mean Encoding. Регуляризация.}
+\SourceRef{P07}{65, 66}
+Используя таргет, мы обрекаем себя на утечку информации. Особенно если кодируем объект, используя его собственный таргет! Как избежать лика?
+
+1. Leave-One-Out Encoding. При расчете TE исключаем только сам объект. 2. Out-of-Fold (K-fold) Encoding. Разбиваем обучающую выборку на K фолдов; для каждой строки использовать среднее по категориям, посчитанное на других фолдах. 3. Добавление шума. При обучении можем добавлять маленький шум в статистики.
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Сглаживание}. Заменяем значение категориального признака на взвешенную сумму глобального среднего и среднего по категории:
+\par\smallskip
+\Needspace{46.94bp}
+\SourceStrip{assets/pdf/p07.pdf}{66}{134.4611bp 37.0725bp 134.4652bp 186.4009bp}{203.81}
+
+\Needspace{30.08bp}
+\SourceStrip{assets/pdf/p07.pdf}{66}{26.3461bp 19.2100bp 62.3305bp 219.5359bp}{402.81}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{67, 68}
+Используя таргет, мы обрекаем себя на утечку информации. Особенно если кодируем объект, используя его собственный таргет! Как избежать лика?
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Сглаживание}. Заменяем значение категориального признака на взвешенную сумму глобального среднего и среднего по категории:
+\par\smallskip
+\Needspace{46.94bp}
+\SourceStrip{assets/pdf/p07.pdf}{68}{134.4611bp 104.8185bp 134.4652bp 118.6549bp}{203.81}
+
+\Needspace{30.08bp}
+\SourceStrip{assets/pdf/p07.pdf}{68}{26.3461bp 81.9750bp 62.3305bp 156.7719bp}{402.81}
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Expanding}\textbf{ }\textbf{mean}. Зафиксируем порядок объектов в обучающей выборке.
+\par\smallskip
+\Needspace{30.27bp}
+\SourceStrip{assets/pdf/p07.pdf}{68}{26.3461bp 40.9530bp 33.4962bp 197.6179bp}{434.64}
+
+Гарантирует самую маленькую утечку таргета среди всех методов. Используется в CatBoost для работы с категориальными признаками.
+\par\smallskip
+
+
+\Needspace{229.17bp}
+\subsubsection*{Mean Encoding. Сглаживание}
+\SourceRef{P07}{69}
+\Needspace{176.17bp}
+\SourceStrip{assets/pdf/p07.pdf}{69}{26.3460bp 60.2827bp 26.3460bp 52.7027bp}{463.00}
+
+Вес среднего категории n / (n + \ensuremath{\alpha}) растёт с числом наблюдений. Для редких категорий оценка сильнее тяготеет к глобальному среднему.
+\par\smallskip
+
+
+\Needspace{355.08bp}
+\subsubsection*{Out-of-fold. Схема}
+\SourceRef{P07}{70}
+\Needspace{302.08bp}
+\SourceStrip{assets/pdf/p07.pdf}{70}{86.4342bp 40.7000bp 86.4342bp 33.1200bp}{449.07}
+
+Та же схема далее используется для предсказаний базовых моделей в стекинге. Синие ячейки --- отложенная часть данного шага, серые --- обучающая.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsection{Важность признаков: PFI и SHAP}
+\subsubsection*{Важность и интерпретация признаков}
+\SourceRef{P07}{71}
+Мы построили признаки и обучили градиентный бустинг. Как понять, что модель использует?
+\par\smallskip
+\Needspace{27.36bp}
+\SourceStrip{assets/pdf/p07.pdf}{71}{26.3460bp 168.6564bp 255.7551bp 72.5519bp}{189.27}
+
+Насколько ухудшится выбранная метрика, если перемешать значения признака у обученной модели?
+\par\smallskip
+\Needspace{27.36bp}
+\SourceStrip{assets/pdf/p07.pdf}{71}{26.3460bp 113.6564bp 353.0099bp 127.5519bp}{81.90}
+
+Как распределить вклад признаков в конкретное предсказание относительно базового значения?
+
+Вопрос: одинаковый ли смысл у этих двух «важностей»?
+
+Пример: CatBoost, Titanic, прогноз вероятности выживания.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Permutation Feature Importance}
+\SourceRef{P07}{72}
+Фиксируем модель. Работаем на validation-выборке.
+
+1. Считаем исходное качество модели.
+
+2. Перемешиваем одну колонку между объектами.
+
+3. Повторно считаем метрику без переобучения.
+
+4. Повторяем перестановку несколько раз.
+\par\smallskip
+\Needspace{58.40bp}
+\SourceStrip{assets/pdf/p07.pdf}{72}{145.5837bp 86.0000bp 145.5837bp 140.1200bp}{259.80}
+
+Большое падение AUC --- сильная зависимость модели от признака. Значение зависит от модели, выборки и выбранной метрики.
+
+Вопрос: почему PFI иногда бывает отрицательной?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{PFI. Пример на Titanic}
+\SourceRef{P07}{73}
+CatBoost: ROC AUC = 0.833; validation --- 223 пассажира.
+\par\smallskip
+\Needspace{263.20bp}
+\SourceStrip{assets/pdf/p07.pdf}{73}{87.1750bp 47.0000bp 87.1751bp 51.1200bp}{446.70}
+
+20 перестановок; полоски --- стандартное отклонение, не доверительный интервал.
+
+PFI random\_noise < 0: после перестановки AUC в среднем немного выше.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{SHAP values. Идея}
+\SourceRef{P07}{74}
+Распределяем отличие выхода модели от базового значения между признаками:
+\par\smallskip
+\Needspace{58.40bp}
+\SourceStrip{assets/pdf/p07.pdf}{74}{181.0773bp 157.0000bp 181.0774bp 69.1200bp}{146.22}
+
+\textbullet{} Добавляем признак к разным наборам уже известных признаков.
+
+\textbullet{} Усредняем его дополнительный вклад: идея Shapley values.
+
+\textbullet{} Для деревьев используем эффективные алгоритмы TreeSHAP.
+
+В нашей бинарной модели объясняем log-odds, а не вероятность:
+\par\smallskip
+\Needspace{56.80bp}
+\SourceStrip{assets/pdf/p07.pdf}{74}{127.0557bp 25.0000bp 127.0557bp 202.1200bp}{319.09}
+
+
+
+\Needspace{349.80bp}
+\subsubsection*{SHAP values. Одно предсказание}
+\SourceRef{P07}{75}
+\Needspace{296.80bp}
+\SourceStrip{assets/pdf/p07.pdf}{75}{97.2672bp 45.0000bp 97.2672bp 32.1200bp}{414.41}
+
+Базовый raw score: -0.618. Прогноз: -1.357; вероятность: 0.205.
+
+Красный вклад повышает raw score, синий --- понижает.
+\par\smallskip
+
+
+\Needspace{316.20bp}
+\subsubsection*{SHAP values. Вся выборка}
+\SourceRef{P07}{76}
+\Needspace{263.20bp}
+\SourceStrip{assets/pdf/p07.pdf}{76}{100.7646bp 65.0000bp 100.7647bp 33.1200bp}{403.22}
+
+Каждая точка --- пассажир; положение --- вклад в log-odds. Цвет отражает значение числового признака; категории показаны серым.
+
+random\_noise имеет SHAP-вклад, но его PFI на validation отрицательна. Модель использует признак --- это ещё не означает пользу для качества.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{PFI. Коррелирующие признаки}
+\SourceRef{P07}{77}
+Добавим точную копию fare и переобучим модель. Перемешаем колонки по одной и обе вместе одним порядком строк.
+\par\smallskip
+\Needspace{244.00bp}
+\SourceStrip{assets/pdf/p07.pdf}{77}{97.8055bp 44.0000bp 97.8055bp 66.1200bp}{412.69}
+
+Индивидуальная важность колонки и важность информации могут различаться.
+
+Перестановка также может создавать нетипичные комбинации признаков.
+\par\smallskip
+
+
+\Needspace{320.59bp}
+\subsubsection*{PFI и SHAP. Что важно помнить}
+\SourceRef{P07}{78}
+\Needspace{267.59bp}
+\SourceStrip{assets/pdf/p07.pdf}{78}{26.3460bp 23.4348bp 69.3649bp 34.1519bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsection{Стекинг и блендинг}
+\SourceRef{P07}{79}
+\textcolor[RGB]{165,74,80}{\textbf{Стекинг}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{и}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{блендинг}}
+\par\smallskip
+
+
+\Needspace{205.41bp}
+\subsubsection*{Стекинг. Идея.}
+\SourceRef{P07}{80}
+\Needspace{152.41bp}
+\SourceStrip{assets/pdf/p07.pdf}{80}{105.7150bp 64.5660bp 105.7118bp 102.8005bp}{387.38}
+
+Обучим несколько моделей (из лекции Никиты Волкова 2025).
+\par\smallskip
+\Needspace{29.38bp}
+\SourceStrip{assets/pdf/p07.pdf}{80}{26.3460bp 18.9486bp 92.1745bp 220.4269bp}{369.86}
+
+
+
+\Needspace{334.78bp}
+\SourceRef{P07}{81}
+\Needspace{281.78bp}
+\SourceStrip{assets/pdf/p07.pdf}{81}{105.7150bp 50.5010bp 105.7118bp 36.0037bp}{387.38}
+
+Обучим несколько моделей (из лекции Никиты Волкова 2025).
+\par\smallskip
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{81}{26.3460bp 1.8929bp 58.8020bp 226.7929bp}{406.70}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Стекинг. Обучение.}
+\SourceRef{P07}{82, 83, 84, 85}
+Как бдуем обучать мета-модель? Самый простой способ --- использовать для обучения мета-модели ту же выборку, что и для базовых моделей:
+\par\smallskip
+\Needspace{51.65bp}
+\SourceStrip{assets/pdf/p07.pdf}{85}{142.1371bp 140.9477bp 142.1332bp 78.2619bp}{186.87}
+
+Какие проблемы могут возникнуть при таком подходе?
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Так как базовые модели обучены на все выборке, информация о таргете уже "утекла" в предсказания базовых моделей.
+\par\smallskip
+\Needspace{29.07bp}
+\SourceStrip{assets/pdf/p07.pdf}{85}{36.3091bp 73.5930bp 56.1031bp 166.0629bp}{398.69}
+
+базовым моделям, тк по их предсказаниям легче всего восстановить таргет.
+
+Смысла в такой мета-модели будет не много. Что делать?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{86, 87, 88}
+Давайте обучать базовые модели и мета-модель на разных частях выборки. Есть несколько вариантов это сделать:
+
+\textcolor[RGB]{165,74,80}{1.} Разбить выборку на две части: на первой обучать базовые модели, на второй --- мета-модель. Плюсы: Просто для понимания и реализации. Минусы: Меньше данных для обучения базовых моделей и мета-модели. \textcolor[RGB]{165,74,80}{2.} K-fold.
+\par\smallskip
+\Needspace{56.14bp}
+\SourceStrip{assets/pdf/p07.pdf}{88}{46.2721bp 93.3820bp 36.5287bp 121.7569bp}{409.30}
+
+\Needspace{54.29bp}
+\SourceStrip{assets/pdf/p07.pdf}{88}{126.0681bp 49.0495bp 106.1393bp 167.7679bp}{244.35}
+
+Таким образом, при обучении мета-модели на xi используются базовые модели, которые не видели этот объект при обучении.
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{88}{46.2720bp 4.4510bp 300.4364bp 235.7899bp}{117.94}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Стекинг. Замечания.}
+\SourceRef{P07}{89}
+\textcolor[RGB]{165,74,80}{\textbullet{}} Разнообрание моделей очень важно!
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Мета-модель тоже может быть любой, не обязательно сложной. Часто используют простые модели (линейная регрессия, логистическая регрессия), чтобы избежать переобучения.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Так как базовые модели занимаются анализом исходных признаков, они должны быть достаточно сложными.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Блендинг}
+\SourceRef{P07}{90, 91, 92}
+Блендинг --- частный случай стекинга. В случае блендинга, мета-модель является линйной:
+\par\smallskip
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p07.pdf}{92}{183.7351bp 151.8067bp 183.7404bp 67.7479bp}{95.02}
+
+Где wt --- веса, которые:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Можно найти с помощью линейной регрессии.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Могут быть равными (тогда блендинг сводится к усреднению предсказаний).
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Подбираются по кросс-валидации.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Усредняются с условием, например по качеству базовых моделей на валидации.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{StackNet}
+\SourceRef{P07}{93}
+Делаем первый шаг к нейросетям:
+\par\smallskip
+\Needspace{317.00bp}
+\SourceStrip{assets/pdf/p07.pdf}{93}{125.5590bp 15.6530bp 125.5553bp 48.8436bp}{323.88}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{StackNet. Обучение.}
+\SourceRef{P07}{94, 95, 96, 97, 98, 99}
+Как будем делать предсказания?
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Как раньше, можем циклически разбивать данные на 2 части, на одной обучать текущий слой, на второй делать предсказания для следующего слоя.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Использовать k-fold подобные схемы.
+
+Фишки:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Как и в случае стекинга, важно использовать разнообраные модели, от бустингов и нейросетей, до линейных моделей и KNN.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Можно использовать разный препроцессинг и разные признаки для разных моделей, повышая обобщауюую способность стэка.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} "На каждые 7.5 модели в пред. слое 1 модель в следующем."
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Можно использовать модель классификации для задачи регрессии и наоборот. Например, при предсказании возраста, одна из моделей может
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{99}{46.2721bp 5.9350bp 211.5432bp 234.3059bp}{216.08}
+
+
+
+\Needspace{319.44bp}
+\subsubsection*{StackNet. Пример.}
+\SourceRef{P07}{100}
+\Needspace{266.44bp}
+\SourceStrip{assets/pdf/p07.pdf}{100}{46.1900bp 26.0060bp 46.1862bp 30.6396bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{101}
+\textcolor[RGB]{165,74,80}{\textbf{Обучение}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{без}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{учителя}}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Обучение без учителя}
+\SourceRef{P07}{102, 103, 104, 105, 106, 107, 108}
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Обучение}\textbf{ }\textbf{с}\textbf{ }\textbf{учителем}:
+\par\smallskip
+\Needspace{43.28bp}
+\SourceStrip{assets/pdf/p07.pdf}{108}{26.3460bp 181.7749bp 321.2626bp 45.0159bp}{116.95}
+
+Задача: научиться предсказывать таргет y по объектам x.
+
+Как решаем?
+
+\textcolor[RGB]{165,74,80}{1.} Задаем множество моделей и функционал ошики.
+
+\textcolor[RGB]{165,74,80}{2.} Обучение заключается в выборе лучшей модели с точки зрения выбранного функционала.
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Обучение}\textbf{ }\textbf{без}\textbf{ }\textbf{учителем}:
+\par\smallskip
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{108}{26.3461bp 64.1180bp 321.2625bp 164.5679bp}{116.95}
+
+Требуется исследовать данные на наличиые внутренней структуры.
+\par\smallskip
+
+
+\Needspace{171.82bp}
+\subsubsection*{Постановка задачи кластеризации}
+\SourceRef{P07}{109, 110}
+\Needspace{118.82bp}
+\SourceStrip{assets/pdf/p07.pdf}{110}{16.8981bp 128.4000bp 40.7047bp 35.3719bp}{463.00}
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Подвыборкой.
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{110}{46.2721bp 104.3110bp 27.0273bp 135.9299bp}{419.79}
+
+объектов выборки.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Областью пространства.
+\par\smallskip
+\Needspace{41.62bp}
+\SourceStrip{assets/pdf/p07.pdf}{110}{46.2721bp 53.5020bp 61.3673bp 174.7839bp}{381.87}
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Нежестрим разделением пространства.
+\par\smallskip
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{110}{46.2721bp 15.0470bp 48.8507bp 213.6379bp}{395.69}
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Иерархической структурой.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Цели кластеризации}
+\SourceRef{P07}{111, 112, 113, 114, 115, 116}
+Зачем нужна кластеризация?
+
+Основные цели:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}}\textbf{ }\textbf{Упростить}\textbf{ }\textbf{дальнейшую}\textbf{ }\textbf{обработку}\textbf{ }\textbf{данных}. Разбить множество X на группы схожих объектов, чтобы работать с каждой группой в отдельности.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}}\textbf{ }\textbf{Сократить}\textbf{ }\textbf{объём}\textbf{ }\textbf{хранимых}\textbf{ }\textbf{данных}. Например, оставив по одному представителю от каждого кластера.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}}\textbf{ }\textbf{Выделить}\textbf{ }\textbf{нетипичные}\textbf{ }\textbf{объекты}. Поиск объектов, не подходящих ни к одному кластеру (задача поиска аномалий/выбросов).
+
+\textcolor[RGB]{165,74,80}{\textbullet{}}\textbf{ }\textbf{Использовать}\textbf{ }\textbf{для}\textbf{ }\textbf{разбиения}\textbf{ }\textbf{данных}\textbf{ }\textbf{на}\textbf{ }\textbf{группы}. Аналог классификации, но без заранее известных классов. Полезно в ритейле и продажах.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}}\textbf{ }\textbf{Построение}\textbf{ }\textbf{иерархии}\textbf{ }\textbf{множества}\textbf{ }\textbf{объектов}.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Кластеризация. Примеры.}
+\SourceRef{P07}{117, 118, 119}
+Примеров задач кластеризации можно придумать массу, например:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Рекомендации и поиск:
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\circ}}В ретейле и нужно проанализировать покупателей, чтобы понять кому предложить скидку/акцию,
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\circ}}Оптимизация поставок товаров,
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\circ}}Кластеризация пользователей по интересам,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} В такси, определяем точки посадки пассажиров,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Кластеризация "похожих" транзакций для выявления подозрительных,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Сегментация клиентов по симптомам/анализам.
+
+Как будем оценивать качество?
+\par\smallskip
+
+
+\Needspace{325.54bp}
+\subsubsection*{Типы кластерных структур}
+\SourceRef{P07}{120}
+\Needspace{272.54bp}
+\SourceStrip{assets/pdf/p07.pdf}{120}{46.1900bp 18.8350bp 46.1862bp 33.0532bp}{463.00}
+
+
+
+\Needspace{355.08bp}
+\subsubsection*{Кластеризация. Форма кластеров}
+\SourceRef{P07}{121}
+\Needspace{302.08bp}
+\SourceStrip{assets/pdf/p07.pdf}{121}{91.0656bp 40.7000bp 91.0656bp 33.1200bp}{434.25}
+
+Синтетические данные. На компактных группах оба подхода могут дать подходящее разбиение. На двух дугах K-means режет пространство на области около центров, а DBSCAN ищет плотные связные группы.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Проблемы задачи кластеризации}
+\SourceRef{P07}{122}
+\textcolor[RGB]{165,74,80}{\textbullet{}} Нет точной постановки задачи кластеризации,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Существует много критериев качества кластеризации,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Существует много эвристических методов кластеризации,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Число кластеров обычно заранее не известно,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Результат кластеризации существенно зависит от выбранной метрики расстояния (схожести) между объектами,
+\par\smallskip
+\Needspace{124.33bp}
+\SourceStrip{assets/pdf/p07.pdf}{122}{46.1900bp 29.9905bp 46.1862bp 137.5056bp}{463.00}
+
+
+
+\Needspace{355.05bp}
+\subsubsection*{Разнообразные алгоритмы кластеризации}
+\SourceRef{P07}{123}
+\Needspace{302.05bp}
+\SourceStrip{assets/pdf/p07.pdf}{123}{82.0651bp 40.7000bp 82.0651bp 33.1200bp}{463.00}
+
+Разные алгоритмы находят кластеры разной формы. Времена на рисунке относятся к демонстрационному запуску из исходной презентации и не являются актуальным бенчмарком.
+\par\smallskip
+
+
+\Needspace{358.15bp}
+\subsubsection*{Посмотрим поближе два алгоритма}
+\SourceRef{P07}{124}
+\Needspace{305.15bp}
+\SourceStrip{assets/pdf/p07.pdf}{124}{95.7960bp 38.8340bp 95.7931bp 33.0645bp}{419.12}
+
+Кто справился с задачей лучше?
+\par\smallskip
+
+
+\Needspace{358.15bp}
+\subsubsection*{Рассмотрим два алгоритма}
+\SourceRef{P07}{125}
+\Needspace{305.15bp}
+\SourceStrip{assets/pdf/p07.pdf}{125}{95.7960bp 38.8340bp 95.7931bp 33.0645bp}{419.12}
+
+А теперь?
+\par\smallskip
+
+
+\Needspace{358.15bp}
+\SourceRef{P07}{126}
+\Needspace{305.15bp}
+\SourceStrip{assets/pdf/p07.pdf}{126}{95.7960bp 42.8190bp 95.7931bp 29.0795bp}{419.12}
+
+А если взять примеры с одинаковым расстоянием от центра?
+\par\smallskip
+
+
+\Needspace{358.15bp}
+\SourceRef{P07}{127}
+\Needspace{305.15bp}
+\SourceStrip{assets/pdf/p07.pdf}{127}{95.7960bp 42.8190bp 95.7931bp 29.0795bp}{419.12}
+
+А если взять примеры с одинаковым расстоянием от центра? Получается, магазины, расположенные очень близко и очень далеко от центра в одном кластере. Это точно то, что мы хотим?
+\par\smallskip
+
+
+\Needspace{358.15bp}
+\SourceRef{P07}{128}
+\Needspace{305.15bp}
+\SourceStrip{assets/pdf/p07.pdf}{128}{95.7960bp 38.8340bp 95.7931bp 33.0645bp}{419.12}
+
+Есть ещё одна проблема! Какая?
+\par\smallskip
+
+
+\Needspace{297.49bp}
+\SourceRef{P07}{129}
+\Needspace{244.49bp}
+\SourceStrip{assets/pdf/p07.pdf}{129}{75.9530bp 70.5890bp 75.9485bp 33.0660bp}{463.00}
+
+Как всегда, при работе алгоритмами, использующими расстояния, важно не сравнивать киллограммы с километрами!
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Суммаризируем информацию}
+\SourceRef{P07}{130}
+Разные алгоритмы кластеризации находят кластера разной формы, поэтому выбор алгоритма напрямую зависит от решаемой задачи. Например:
+\par\smallskip
+\Needspace{43.83bp}
+\SourceStrip{assets/pdf/p07.pdf}{130}{33.5420bp 159.3589bp 33.1854bp 66.9339bp}{427.04}
+
+более компактными кластерами.
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{130}{53.4670bp 132.4599bp 68.7121bp 107.7809bp}{365.82}
+
+иерархические кластеры.
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{130}{33.5420bp 102.5719bp 72.0016bp 137.6689bp}{384.19}
+
+\textbf{ML-алгоритмом}, качество модели первостепеннее формы кластеров.
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{130}{33.5420bp 72.6839bp 73.2188bp 167.5569bp}{382.84}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{130}{33.5420bp 54.7509bp 47.7711bp 185.4899bp}{410.94}
+
+быть стандартизация, в сложном взвешенная стандартизация.
+\par\smallskip
+
+
+\Needspace{95.06bp}
+\subsubsection*{Метрики качества}
+\SourceRef{P07}{134}
+\Needspace{42.06bp}
+\SourceStrip{assets/pdf/p07.pdf}{134}{26.3460bp 194.8276bp 26.3351bp 33.0609bp}{442.55}
+
+Какие метрики качества кластеризации можем придумать?
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Среднее}\textbf{ }\textbf{внутрикластерное}\textbf{ }\textbf{расстояние}:
+\par\smallskip
+\Needspace{58.23bp}
+\SourceStrip{assets/pdf/p07.pdf}{134}{135.2991bp 115.1640bp 136.5089bp 98.0779bp}{200.63}
+
+Смысл: Выделяем в один кластер наиболее близкие друг к другу объекты. Как можно\textbf{ минимизировать} метрику?
+\par\smallskip
+
+
+\Needspace{95.06bp}
+\SourceRef{P07}{137}
+\Needspace{42.06bp}
+\SourceStrip{assets/pdf/p07.pdf}{137}{26.3460bp 194.8276bp 26.3351bp 33.0609bp}{442.55}
+
+Какие метрики качества кластеризации можем придумать?
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Среднее}\textbf{ }\textbf{внутрикластерное}\textbf{ }\textbf{расстояние}:
+\par\smallskip
+\Needspace{58.23bp}
+\SourceStrip{assets/pdf/p07.pdf}{137}{135.2991bp 115.1640bp 136.5089bp 98.0779bp}{200.63}
+
+Смысл: Выделяем в один кластер наиболее близкие друг к другу объекты. Как можно\textbf{ минимизировать} метрику?В каждом кластере оставить по одной точке!
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Среднее}\textbf{ }\textbf{межкластерное}\textbf{ }\textbf{расстояние}:
+\par\smallskip
+\Needspace{58.23bp}
+\SourceStrip{assets/pdf/p07.pdf}{137}{135.2991bp 29.4620bp 136.5089bp 183.7799bp}{200.63}
+
+Смысл: Выделяем в разные кластеры наиболее удаленные друг от друга объекты. Как можно\textbf{ максимизировать} метрику?
+\par\smallskip
+
+
+\Needspace{95.06bp}
+\SourceRef{P07}{132, 133, 135, 136, 138}
+\Needspace{42.06bp}
+\SourceStrip{assets/pdf/p07.pdf}{138}{26.3460bp 194.8276bp 26.3351bp 33.0609bp}{442.55}
+
+Какие метрики качества кластеризации можем придумать?
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Среднее}\textbf{ }\textbf{внутрикластерное}\textbf{ }\textbf{расстояние}:
+\par\smallskip
+\Needspace{58.23bp}
+\SourceStrip{assets/pdf/p07.pdf}{138}{135.2991bp 115.1640bp 136.5089bp 98.0779bp}{200.63}
+
+Смысл: Выделяем в один кластер наиболее близкие друг к другу объекты. Как можно\textbf{ минимизировать} метрику?В каждом кластере оставить по одной точке!
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Среднее}\textbf{ }\textbf{межкластерное}\textbf{ }\textbf{расстояние}:
+\par\smallskip
+\Needspace{58.23bp}
+\SourceStrip{assets/pdf/p07.pdf}{138}{135.2991bp 29.4620bp 136.5089bp 183.7799bp}{200.63}
+
+Смысл: Выделяем в разные кластеры наиболее удаленные друг от друга объекты. Как можно\textbf{ максимизировать} метрику?Ровно также. Одна точка в каждом кластере.
+\par\smallskip
+
+
+\Needspace{95.06bp}
+\SourceRef{P07}{140}
+\Needspace{42.06bp}
+\SourceStrip{assets/pdf/p07.pdf}{140}{26.3460bp 194.8276bp 26.3351bp 33.0609bp}{442.55}
+
+Какие метрики качества кластеризации можем придумать?
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Средний}\textbf{ }\textbf{квадрат}\textbf{ }\textbf{расстояния}\textbf{ }\textbf{до}\textbf{ }\textbf{центра}\textbf{ }\textbf{кластера}:
+\par\smallskip
+\Needspace{52.04bp}
+\SourceStrip{assets/pdf/p07.pdf}{140}{141.8711bp 113.0267bp 141.8764bp 105.8229bp}{187.45}
+
+\Needspace{30.67bp}
+\SourceStrip{assets/pdf/p07.pdf}{140}{26.3461bp 92.6790bp 293.2024bp 145.5319bp}{147.93}
+
+Смысл: Выделяем в один кластер объекты, расположенные ближе к центру.
+
+Как можно\textbf{ }\textbf{минимизировать} метрику?
+\par\smallskip
+
+
+\Needspace{95.06bp}
+\SourceRef{P07}{131, 139, 141}
+\Needspace{42.06bp}
+\SourceStrip{assets/pdf/p07.pdf}{141}{26.3460bp 194.8276bp 26.3351bp 33.0609bp}{442.55}
+
+Какие метрики качества кластеризации можем придумать?
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Средний}\textbf{ }\textbf{квадрат}\textbf{ }\textbf{расстояния}\textbf{ }\textbf{до}\textbf{ }\textbf{центра}\textbf{ }\textbf{кластера}:
+\par\smallskip
+\Needspace{52.04bp}
+\SourceStrip{assets/pdf/p07.pdf}{141}{141.8711bp 113.0267bp 141.8764bp 105.8229bp}{187.45}
+
+\Needspace{30.67bp}
+\SourceStrip{assets/pdf/p07.pdf}{141}{26.3461bp 92.6790bp 293.2024bp 145.5319bp}{147.93}
+
+Смысл: Выделяем в один кластер объекты, расположенные ближе к центру.
+
+Как можно\textbf{ }\textbf{минимизировать} метрику?Такая метрика не спасает от выбросов. Например в одном кластере может быть одна точка, в другом все остальные.
+
+Эти метрики\textbf{ не}\textbf{ }\textbf{стоит}\textbf{ }\textbf{использовать} по-отдельности, но можно использовать их отношение.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Метрики качества. Силуэт.}
+\SourceRef{P07}{142, 143}
+Другая метрика --- коэффициент силуэта (silhouette coefficient).
+
+Для каждого объекта в выборке посчитаем следующие величины:
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Среднее}\textbf{ }\textbf{расстояние}\textbf{ }\textbf{до}\textbf{ }\textbf{всех}\textbf{ }\textbf{других}\textbf{ }\textbf{объектов}\textbf{ }\textbf{из}\textbf{ }\textbf{его}\textbf{ }\textbf{же}\textbf{ }\textbf{класса}:
+\par\smallskip
+\Needspace{52.53bp}
+\SourceStrip{assets/pdf/p07.pdf}{143}{163.2210bp 134.8245bp 163.2266bp 83.5809bp}{140.31}
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Среднее}\textbf{ }\textbf{расстояние}\textbf{ }\textbf{до}\textbf{ }\textbf{всех}\textbf{ }\textbf{объектов}\textbf{ }\textbf{из}\textbf{ }\textbf{ближайшего}\textbf{ }\textbf{другого}\textbf{ }\textbf{кластера}:
+\par\smallskip
+\Needspace{51.98bp}
+\SourceStrip{assets/pdf/p07.pdf}{143}{169.0200bp 79.5905bp 169.0255bp 139.3179bp}{127.51}
+
+\Needspace{88.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{143}{26.3460bp 7.7640bp 32.0522bp 178.1300bp}{436.24}
+
+
+
+\Needspace{334.23bp}
+\subsubsection*{Силуэт. Выбор числа кластеров}
+\SourceRef{P07}{144}
+\Needspace{281.23bp}
+\SourceStrip{assets/pdf/p07.pdf}{144}{78.7884bp 49.9000bp 78.7884bp 33.1200bp}{463.00}
+
+Синтетические данные из трёх компактных групп. Верхние диаграммы: каждая горизонтальная полоска соответствует объекту, её длина --- силуэт; объекты отсортированы внутри своего кластера. Красная пунктирная линия --- среднее по всем объектам. Снизу --- само разбиение.
+\par\smallskip
+
+
+\Needspace{285.18bp}
+\subsubsection*{Коэффициент силуэта. Пример.}
+\SourceRef{P07}{145}
+\Needspace{232.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{145}{46.1900bp 50.3040bp 46.1862bp 33.0610bp}{463.00}
+
+Пример из sklearn [тык].
+
+Что можем сказать?
+\par\smallskip
+
+
+\Needspace{285.18bp}
+\SourceRef{P07}{146}
+\Needspace{232.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{146}{46.1900bp 50.3040bp 46.1862bp 33.0610bp}{463.00}
+
+Пример из sklearn [тык].
+
+Что можем сказать?Разброс значений силуэта между кластерами большой, такая кластеризация считается плохой.
+\par\smallskip
+
+
+\Needspace{285.04bp}
+\SourceRef{P07}{147}
+\Needspace{232.04bp}
+\SourceStrip{assets/pdf/p07.pdf}{147}{36.2680bp 44.8180bp 36.2644bp 29.2267bp}{463.00}
+
+Пример из sklearn [тык].
+
+Что можем сказать? Разброс значений силуэта между кластерами стал ещё больше, такая кластеризация считается плохой.
+\par\smallskip
+
+
+\Needspace{285.18bp}
+\SourceRef{P07}{148}
+\Needspace{232.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{148}{46.1900bp 50.3040bp 46.1862bp 33.0610bp}{463.00}
+
+Пример из sklearn [тык].
+
+Что можем сказать? Разброс значений силуэта между кластерами стал сильно меньше, такая кластеризация считается хорошей.
+\par\smallskip
+
+
+\Needspace{285.18bp}
+\SourceRef{P07}{149}
+\Needspace{232.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{149}{46.1900bp 50.3040bp 46.1862bp 33.0610bp}{463.00}
+
+Пример из sklearn [тык].
+
+Среднее значение силуэта уменьшается, значит кластеризация становится хуже!
+\par\smallskip
+
+
+\Needspace{285.18bp}
+\SourceRef{P07}{150}
+\Needspace{232.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{150}{46.1900bp 50.3040bp 46.1862bp 33.0610bp}{463.00}
+
+Пример из sklearn [тык].
+
+Среднее значение силуэта уменьшается, значит кластеризация становится хуже!
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Метод K средних (K-means)}
+\SourceRef{P07}{151, 152, 153}
+Самый простой и интуитивно понятный алгоритм кластеризации:
+\par\smallskip
+\Needspace{29.11bp}
+\SourceStrip{assets/pdf/p07.pdf}{153}{26.3460bp 189.6216bp 121.9171bp 49.9979bp}{337.03}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{153}{26.3460bp 173.3069bp 47.7971bp 66.9339bp}{418.85}
+
+отнести каждый объект к одному из кластеров. Как можем это реализовать?
+\par\smallskip
+\Needspace{29.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{153}{33.5421bp 136.0337bp 76.2172bp 103.2979bp}{379.53}
+
+\Needspace{42.90bp}
+\SourceStrip{assets/pdf/p07.pdf}{153}{33.5421bp 105.8977bp 26.3432bp 121.2309bp}{434.59}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{153}{45.7181bp 89.1220bp 196.7534bp 151.1189bp}{233.02}
+
+Хотим, чтобы центр являлся средним арифменическим признаков, вошедших в этот кластер.
+\par\smallskip
+\Needspace{56.01bp}
+\SourceStrip{assets/pdf/p07.pdf}{153}{185.1021bp 26.0220bp 146.9432bp 189.2359bp}{134.13}
+
+На новых данных: считаем расстояние до центра кластеров и относим к самому ближайшему.
+\par\smallskip
+
+
+\Needspace{362.70bp}
+\subsubsection*{Метод K средних. Пример.}
+\SourceRef{P07}{154, 155}
+\Needspace{309.70bp}
+\SourceStrip{assets/pdf/p07.pdf}{155}{115.6370bp 35.9990bp 115.6335bp 33.0606bp}{355.63}
+
+Пример из headbook [тык]
+\par\smallskip
+
+
+\Needspace{361.97bp}
+\SourceRef{P07}{156}
+\Needspace{308.97bp}
+\SourceStrip{assets/pdf/p07.pdf}{156}{115.6370bp 36.4510bp 115.6335bp 33.0607bp}{355.63}
+
+Пример из headbook [тык]
+\par\smallskip
+
+
+\Needspace{362.61bp}
+\SourceRef{P07}{157}
+\Needspace{309.61bp}
+\SourceStrip{assets/pdf/p07.pdf}{157}{115.6370bp 36.0550bp 115.6335bp 33.0608bp}{355.63}
+
+Пример из headbook [тык]
+\par\smallskip
+
+
+\Needspace{362.06bp}
+\SourceRef{P07}{158}
+\Needspace{309.06bp}
+\SourceStrip{assets/pdf/p07.pdf}{158}{115.6370bp 36.3940bp 115.6335bp 33.0607bp}{355.63}
+
+Пример из headbook [тык]
+\par\smallskip
+
+
+\Needspace{362.70bp}
+\SourceRef{P07}{159}
+\Needspace{309.70bp}
+\SourceStrip{assets/pdf/p07.pdf}{159}{115.6370bp 35.9990bp 115.6335bp 33.0606bp}{355.63}
+
+Пример из headbook [тык]
+\par\smallskip
+
+
+\Needspace{362.97bp}
+\SourceRef{P07}{160}
+\Needspace{309.97bp}
+\SourceStrip{assets/pdf/p07.pdf}{160}{115.6370bp 35.8300bp 115.6335bp 33.0588bp}{355.63}
+
+Пример из headbook [тык]
+\par\smallskip
+
+
+\Needspace{362.97bp}
+\SourceRef{P07}{161}
+\Needspace{309.97bp}
+\SourceStrip{assets/pdf/p07.pdf}{161}{115.6370bp 35.8300bp 115.6335bp 33.0588bp}{355.63}
+
+Пример из headbook [тык]
+\par\smallskip
+
+
+\Needspace{360.44bp}
+\SourceRef{P07}{162}
+\Needspace{307.44bp}
+\SourceStrip{assets/pdf/p07.pdf}{162}{115.6370bp 37.4110bp 115.6335bp 33.0605bp}{355.63}
+
+Пример из headbook [тык]
+\par\smallskip
+
+
+\Needspace{201.87bp}
+\subsubsection*{Метод K средних. Итерации}
+\SourceRef{P07}{163}
+\Needspace{148.87bp}
+\SourceStrip{assets/pdf/p07.pdf}{163}{26.3460bp 72.1011bp 26.3460bp 64.5210bp}{463.00}
+
+Синтетический пример с фиксированной начальной инициализацией. Чёрные кресты --- центры, цвет --- назначенная группа; под заголовком указан функционал J.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Что оптимизирует K-means}
+\SourceRef{P07}{164, 165}
+\textbf{Утверждение.} K-means находит локальный оптимум суммы квадратов внутрикластерных расстояний до центра кластера:
+\par\smallskip
+\Needspace{51.64bp}
+\SourceStrip{assets/pdf/p07.pdf}{165}{146.7080bp 145.9296bp 146.7123bp 73.2810bp}{176.77}
+
+\Needspace{30.67bp}
+\SourceStrip{assets/pdf/p07.pdf}{165}{26.3461bp 128.2329bp 104.3615bp 109.9779bp}{356.41}
+
+\textbf{Доказательство}.
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{165}{26.3461bp 103.3640bp 116.5151bp 136.8769bp}{342.99}
+
+\textbf{Шаг}\textbf{ }\textbf{1:} Отнести каждый объект к ближайшему центру.
+\par\smallskip
+\Needspace{94.73bp}
+\SourceStrip{assets/pdf/p07.pdf}{165}{26.3461bp 18.9940bp 38.2523bp 161.1869bp}{429.39}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{166}
+\textbf{Утверждение.} K-means находит локальный оптимум суммы квадратов внутрикластерных расстояний до центра кластера:
+\par\smallskip
+\Needspace{51.64bp}
+\SourceStrip{assets/pdf/p07.pdf}{166}{146.7080bp 144.1757bp 146.7123bp 75.0350bp}{176.77}
+
+\Needspace{30.67bp}
+\SourceStrip{assets/pdf/p07.pdf}{166}{26.3461bp 124.7249bp 104.3615bp 113.4849bp}{356.41}
+
+\textbf{Доказательство}.
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{166}{26.3461bp 99.8570bp 116.5151bp 140.3839bp}{342.99}
+
+\textbf{Шаг}\textbf{ }\textbf{2:} Вычислить новые положения центров.
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{166}{26.3461bp 75.9460bp 74.4369bp 164.2949bp}{389.44}
+
+\Needspace{52.75bp}
+\SourceStrip{assets/pdf/p07.pdf}{166}{122.7691bp 34.3555bp 122.7732bp 183.8529bp}{229.63}
+
+\Needspace{46.03bp}
+\SourceStrip{assets/pdf/p07.pdf}{166}{26.3461bp 0.0000bp 56.2115bp 224.2969bp}{409.56}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Метод K средних. Особенности.}
+\SourceRef{P07}{169}
+\textcolor[RGB]{165,74,80}{1.} Алгоритм сильно зависит от начальной инициализации центров (aka. сходится к локальному оптимуму). Поэтому хорошая идея запускать его из разных начальных приближений. Нахождение глобального минимума --- NP-полная задача.
+
+\textcolor[RGB]{165,74,80}{2.} Сходится за конечное число шагов.
+\par\smallskip
+\Needspace{27.23bp}
+\SourceStrip{assets/pdf/p07.pdf}{169}{46.2721bp 140.7209bp 37.0274bp 100.6078bp}{408.75}
+
+отображение объектов в кластеры не меняется.
+
+\textcolor[RGB]{165,74,80}{3.} Кластеры в K-means выпуклые множества. Почему?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{167, 168, 170, 171}
+\textcolor[RGB]{165,74,80}{1.} Алгоритм сильно зависит от начальной инициализации центров (aka. сходится к локальному оптимуму). Поэтому хорошая идея запускать его из разных начальных приближений. Нахождение глобального минимума --- NP-полная задача.
+
+\textcolor[RGB]{165,74,80}{2.} Сходится за конечное число шагов.
+\par\smallskip
+\Needspace{27.23bp}
+\SourceStrip{assets/pdf/p07.pdf}{171}{46.2721bp 140.7209bp 37.0274bp 100.6078bp}{408.75}
+
+отображение объектов в кластеры не меняется.
+
+\textcolor[RGB]{165,74,80}{3.} Кластеры в K-means выпуклые множества. Почему?Из-за оптимизации mse.
+
+\textcolor[RGB]{165,74,80}{4.} Так как K-means --- метрический метод, имеет смысл использовать алгоритмы понижения размерности: PCA, t-SNE, UMAP и тд.
+
+\textcolor[RGB]{165,74,80}{5.} Если данных очень много, можно использовать Mini-batch K-means. Это алгоритм K-means на случайном подмножестве данных.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{K-means++}
+\SourceRef{P07}{173}
+У K-means есть несколько проблем с выбором начального приближения:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Выбирая центры из случайного распределения есть вероятность поставить центр туда, где вообще нет точек. Простое решение --- выбрать в качестве центров какие-то из объектов выборки.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Центры могут оказаться слишком близко друг к другу.
+\par\smallskip
+\Needspace{209.53bp}
+\SourceStrip{assets/pdf/p07.pdf}{173}{155.3221bp 28.0320bp 155.3175bp 103.6336bp}{228.64}
+
+Что делать?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{172, 174}
+У K-means есть несколько проблем с выбором начального приближения:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Выбирая центры из случайного распределения есть вероятность поставить центр туда, где вообще нет точек. Простое решение --- выбрать в качестве центров какие-то из объектов выборки.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Центры могут оказаться слишком близко друг к другу.
+
+Давайте брать\textbf{ максмально}\textbf{ }\textbf{удаленные} друг от друга центры.
+
+\textcolor[RGB]{165,74,80}{1.} Первый центр выбираем случайно из равномерного распределения на точках выборки,
+
+\textcolor[RGB]{165,74,80}{2.} Каждый следующий центр выбираем из случайного распределения на объектах выборки, в котором вероятность выбрать объект пропорциональна квадрату расстояния от него до ближайшего к нему центра кластера.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{EM-алгоритм (краткая справка)}
+\SourceRef{P07}{175}
+Давайте представим, что объект x не строго принадлежит одному кластеру, а имеет\textbf{ вероятность} принадлежности к каждому кластеру.
+\par\smallskip
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{175}{26.3460bp 166.7329bp 49.7285bp 61.9529bp}{416.72}
+
+\Needspace{52.04bp}
+\SourceStrip{assets/pdf/p07.pdf}{175}{125.4470bp 122.1556bp 125.4514bp 96.6940bp}{223.72}
+
+\Needspace{43.32bp}
+\SourceStrip{assets/pdf/p07.pdf}{175}{26.3460bp 87.8914bp 168.3847bp 138.8559bp}{285.73}
+
+Смысл параметров:
+\par\smallskip
+\Needspace{30.67bp}
+\SourceStrip{assets/pdf/p07.pdf}{175}{36.3090bp 50.5379bp 216.0025bp 187.6719bp}{222.16}
+
+\Needspace{30.67bp}
+\SourceStrip{assets/pdf/p07.pdf}{175}{36.3090bp 32.6049bp 196.8402bp 205.6049bp}{243.31}
+
+
+
+\Needspace{102.43bp}
+\SourceRef{P07}{176}
+\Needspace{49.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{176}{26.3460bp 195.6249bp 98.1943bp 25.5889bp}{363.22}
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{E-шаг}(expectation): Оцениваем вероятности принадлежности объектов к кластерам, при фиксированных параметрах распределний.
+\par\smallskip
+\Needspace{51.37bp}
+\SourceStrip{assets/pdf/p07.pdf}{176}{119.7900bp 113.3824bp 120.9915bp 106.0800bp}{234.89}
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{M-шаг}(maximization): Оцениваем параметры распределений при фиксированных вероятностях принадлежности к кластерам.
+\par\smallskip
+\Needspace{56.84bp}
+\SourceStrip{assets/pdf/p07.pdf}{176}{71.7700bp 26.8246bp 72.2675bp 187.6839bp}{341.69}
+
+Повторяем до сходимости
+\par\smallskip
+
+
+\Needspace{387.61bp}
+\subsubsection*{EM пример.}
+\SourceRef{P07}{177}
+\Needspace{334.61bp}
+\SourceStrip{assets/pdf/p07.pdf}{177}{66.0310bp 2.0440bp 66.0267bp 29.0707bp}{463.00}
+
+
+
+\Needspace{195.20bp}
+\subsubsection*{EM алгоритм и K-means}
+\SourceRef{P07}{178}
+\Needspace{142.20bp}
+\SourceStrip{assets/pdf/p07.pdf}{178}{18.2201bp 109.1060bp 48.3121bp 28.0799bp}{427.26}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{179}
+\textcolor[RGB]{165,74,80}{\textbf{Методы}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{понижения}} \textcolor[RGB]{165,74,80}{\textbf{размерности}}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Проклятие размерности}
+\SourceRef{P07}{180}
+Проклятие размерности проблема, связанная с экспоненциальным возрастанием количества данных из-за увеличения размерности пространства. В свою очередь это создает следующие трудности:
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Трудоемкость вычислений,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Необходимость хранения огромного количества данных,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Увеличение доли шумов,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} В метрических классификаторах, при увеличении размерности пространства, расстояния становятся неинформативными,
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} В линейных моделях увеличение числа признаков ведет к проблемам мультиколлинеарности и переобучения.
+\par\smallskip
+\Needspace{143.39bp}
+\SourceStrip{assets/pdf/p07.pdf}{180}{105.7150bp 6.0890bp 105.7118bp 166.9127bp}{387.38}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{181}
+Проклятие размерности проблема, связанная с экспоненциальным возрастанием количества данных из-за увеличения размерности пространства.
+
+Ещё один интересный факт: Если взять шар радиуса 1 и вложенный шар радиуса
+\par\smallskip
+\Needspace{76.67bp}
+\SourceStrip{assets/pdf/p07.pdf}{181}{26.3460bp 122.2335bp 95.4244bp 74.3079bp}{366.27}
+
+Таким образом, видно, что подавляющая часть объема гиперсферы конентрируется в приповерхностном слое, а середина остается пустой. Что это
+
+значит?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P07}{182}
+Проклятие размерности проблема, связанная с экспоненциальным возрастанием количества данных из-за увеличения размерности пространства.
+
+Ещё один интересный факт: Если взять шар радиуса 1 и вложенный шар радиуса
+\par\smallskip
+\Needspace{76.67bp}
+\SourceStrip{assets/pdf/p07.pdf}{182}{26.3460bp 122.2335bp 95.4244bp 74.3079bp}{366.27}
+
+Таким образом, видно, что подавляющая часть объема гиперсферы конентрируется в приповерхностном слое, а середина остается пустой. Что это
+
+значит?Это гарантирует разреженность в данных и решать оптимизационные задачи в такой атмосфере становится очень сложно.
+\par\smallskip
+
+
+\Needspace{119.77bp}
+\subsubsection*{Неинформативность расстояния}
+\SourceRef{P07}{183}
+\Needspace{66.77bp}
+\SourceStrip{assets/pdf/p07.pdf}{183}{26.3460bp 173.6729bp 43.9973bp 31.8370bp}{423.05}
+
+расстояние до 20го соседа:
+\par\smallskip
+\Needspace{258.35bp}
+\SourceStrip{assets/pdf/p07.pdf}{183}{85.8750bp 6.4120bp 85.8703bp 94.7422bp}{450.87}
+
+
+
+\Needspace{229.27bp}
+\subsubsection*{Проклятие размерности. Пример}
+\SourceRef{P07}{184}
+\Needspace{176.27bp}
+\SourceStrip{assets/pdf/p07.pdf}{184}{26.3460bp 64.8425bp 26.3460bp 48.0625bp}{463.00}
+
+Справа --- отдельный синтетический эксперимент: независимые пары точек из равномерного распределения в [0,1]\textasciicircum{}d. Расстояния нормированы на их среднее для каждой размерности. Это иллюстрация при заданном распределении, а не утверждение о любых данных.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Линал. Теормин.}
+\SourceRef{P07}{185, 186, 187, 188}
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Базис}\textbf{ }\textbf{пространства} --- это набор векторов, которые:
+
+\textcolor[RGB]{165,74,80}{1.} Линейно независимы: Ни один вектор нельзя выразить через другие,
+
+\textcolor[RGB]{165,74,80}{2.} Порождают все пространство: Любой вектор в этом пространстве можно выразить через базис,
+
+\textcolor[RGB]{165,74,80}{\ensuremath{\blacktriangleright}}\textbf{Ортонормированный}\textbf{ }\textbf{базис} --- базис где все векторы:
+
+\textcolor[RGB]{165,74,80}{1.} Ортогональны друг другу: Скалярное произведение векторов равно нулю
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{188}{46.2721bp 125.9840bp 342.2309bp 114.2569bp}{71.80}
+
+\textcolor[RGB]{165,74,80}{2.} Имеют единичную длину,
+\par\smallskip
+\Needspace{54.38bp}
+\SourceStrip{assets/pdf/p07.pdf}{188}{26.3461bp 69.6950bp 29.1321bp 147.0349bp}{439.46}
+
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{188}{26.3461bp 40.8040bp 32.3781bp 187.8819bp}{435.88}
+
+вектор, который при преобразовании матрицей A не меняет своего направления, а только растягивается или сжимается:
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{188}{130.2221bp 0.9530bp 130.1955bp 239.2879bp}{213.21}
+
+
+
+\Needspace{94.18bp}
+\SourceRef{P07}{189}
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{189}{26.3460bp 200.2059bp 32.3782bp 28.4799bp}{435.88}
+
+вектор, который при преобразовании матрицей A не меняет своего направления, а только растягивается или сжимается:
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p07.pdf}{189}{130.2220bp 153.3819bp 130.1956bp 86.8589bp}{213.21}
+
+Чутка смысла: Собственный вектор, с самым большим собственным значением показывает направление\textbf{ наибольшей}\textbf{ }\textbf{дисперсии} данных. А значение собственного числа показывает сколько дисперссии "объясняет" этот вектор.
+\par\smallskip
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p07.pdf}{189}{26.3460bp 80.6539bp 106.1284bp 148.0309bp}{354.46}
+
+\Needspace{43.21bp}
+\SourceStrip{assets/pdf/p07.pdf}{189}{180.3970bp 47.7089bp 180.3901bp 179.1419bp}{102.40}
+
+
+
+\Needspace{247.93bp}
+\subsubsection*{Principal component analysis (PCA)}
+\SourceRef{P07}{190, 191, 192, 193}
+\Needspace{194.93bp}
+\SourceStrip{assets/pdf/p07.pdf}{193}{26.3460bp 57.5875bp 34.3776bp 31.8370bp}{433.67}
+
+Тогда, для поиска наилучшего приближения, нужно решить следующую минимизационную задачу:
+\par\smallskip
+\Needspace{39.56bp}
+\SourceStrip{assets/pdf/p07.pdf}{193}{166.8811bp 7.8427bp 166.8782bp 222.3179bp}{132.24}
+
+
+
+\Needspace{259.34bp}
+\subsubsection*{PCA. Проекция и дисперсия}
+\SourceRef{P07}{194}
+\Needspace{206.34bp}
+\SourceStrip{assets/pdf/p07.pdf}{194}{26.3460bp 47.2232bp 26.3460bp 39.6432bp}{463.00}
+
+Синтетические двумерные данные. Оранжевые отрезки --- ошибки ортогонального восстановления; зелёная прямая --- первая главная компонента, проходящая через среднее.
+\par\smallskip
+
+
+\Needspace{98.17bp}
+\subsubsection*{Principal component analysis (PCA)}
+\SourceRef{P07}{195}
+\Needspace{45.17bp}
+\SourceStrip{assets/pdf/p07.pdf}{195}{26.3460bp 195.6249bp 260.3022bp 29.4459bp}{184.25}
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} S --- матрица из d нормированных собственных векторов матрицы XTX,
+\par\smallskip
+\Needspace{78.07bp}
+\SourceStrip{assets/pdf/p07.pdf}{195}{36.3090bp 122.9589bp 42.8410bp 72.3149bp}{413.33}
+
+всех собственных чисел, которые мы отбросили.
+
+Итоговая схема:
+\par\smallskip
+\Needspace{41.30bp}
+\SourceStrip{assets/pdf/p07.pdf}{195}{34.3240bp 68.6514bp 87.5333bp 159.9249bp}{366.18}
+
+\Needspace{42.02bp}
+\SourceStrip{assets/pdf/p07.pdf}{195}{32.7290bp 41.0995bp 125.1820bp 186.8249bp}{326.37}
+
+
+
+\Needspace{174.75bp}
+\subsubsection*{Теорема SVD}
+\SourceRef{P07}{196}
+\Needspace{121.75bp}
+\SourceStrip{assets/pdf/p07.pdf}{196}{26.3460bp 127.6246bp 44.7404bp 28.0799bp}{422.23}
+
+\Needspace{134.68bp}
+\SourceStrip{assets/pdf/p07.pdf}{196}{125.5590bp 43.9600bp 125.5553bp 134.4866bp}{323.88}
+
+Для получения PCA фактически остается "обрезать" матрицы.
+\par\smallskip
+
+
+\Needspace{282.14bp}
+\subsubsection*{Интерпритация PCA}
+\SourceRef{P07}{197}
+\Needspace{229.14bp}
+\SourceStrip{assets/pdf/p07.pdf}{197}{18.2201bp 28.5430bp 28.1380bp 35.6159bp}{463.00}
+
+
+
+\Needspace{277.20bp}
+\SourceRef{P07}{198}
+\Needspace{224.20bp}
+\SourceStrip{assets/pdf/p07.pdf}{198}{26.1981bp 28.5430bp 28.1380bp 43.6183bp}{463.00}
+
+
+
+\Needspace{276.35bp}
+\SourceRef{P07}{199}
+\Needspace{223.35bp}
+\SourceStrip{assets/pdf/p07.pdf}{199}{24.6021bp 28.5430bp 28.1380bp 43.6183bp}{463.00}
+
+
+
+\Needspace{276.35bp}
+\SourceRef{P07}{200, 201}
+\Needspace{223.35bp}
+\SourceStrip{assets/pdf/p07.pdf}{201}{24.6021bp 28.5430bp 28.1380bp 43.6183bp}{463.00}
+
+
+
+\Needspace{276.35bp}
+\subsubsection*{Свойства PCA}
+\SourceRef{P07}{202}
+\Needspace{223.35bp}
+\SourceStrip{assets/pdf/p07.pdf}{202}{24.6021bp 28.5430bp 28.1380bp 43.6183bp}{463.00}
+
+
+
+\Needspace{335.92bp}
+\subsubsection*{PCA. Среднее лицо и главные компоненты}
+\SourceRef{P07}{203}
+\Needspace{282.92bp}
+\SourceStrip{assets/pdf/p07.pdf}{203}{71.8517bp 40.7000bp 71.8517bp 33.1200bp}{463.00}
+
+Среднее лицо и первые 50 главных компонент в виде изображений. Значения каждой компоненты при отображении растянуты на шкалу яркости. Фрагмент видеозаписи лекции, 03:19:50.
+\par\smallskip
+
+
+\Needspace{176.76bp}
+\subsubsection*{PCA. Коэффициенты разложения}
+\SourceRef{P07}{204}
+\Needspace{123.76bp}
+\SourceStrip{assets/pdf/p07.pdf}{204}{26.3460bp 82.9692bp 26.3460bp 75.3892bp}{463.00}
+
+Изображения котов и коэффициенты их разложения по главным компонентам. Среднее изображение добавляется отдельно. Фрагмент видеозаписи лекции, 03:28:05.
+\par\smallskip
+
+
+\Needspace{232.52bp}
+\subsubsection*{Дополнение. Квантильная регрессия}
+\SourceRef{P07}{205}
+\Needspace{179.52bp}
+\SourceStrip{assets/pdf/p07.pdf}{205}{26.3460bp 63.4347bp 26.3460bp 46.6548bp}{463.00}
+
+Резервный блок. Слева --- функция потерь. Справа --- синтетическая зависимость с растущим разбросом; границы показаны по известному порождающему нормальному распределению, а не оценены обученным бустингом.
+\par\smallskip
+
+
+\section{SHAP\_value\_TreeSHAP}
+\label{src:n02}
+\SourceFile{SHAP\_value\_TreeSHAP.md}{N02}
+\subsection*{SHAP: математическая основа и роль в ML}
+
+\subsubsection*{Часть 1. Математическая основа}
+
+\subsubsection*{Кооперативная игра}
+
+Есть множество игроков $N = \{1,\dots,p\}$ и функция выигрыша коалиции\par\smallskip
+
+\begin{adjustbox}{max width=\linewidth}
+$\displaystyle
+v: 2^N \to \mathbb{R}, \qquad v(\varnothing)=0.
+$
+\end{adjustbox}\par\smallskip
+
+Значение Шепли игрока $i$ --- единственное распределение $v(N)$ между игроками, удовлетворяющее аксиомам:\par\smallskip
+
+\noindent\textbullet\enspace \textbf{Эффективность:} $\sum_{i\in N}\phi_i = v(N)$\par\smallskip
+\noindent\textbullet\enspace \textbf{Симметрия:} если $v(S\cup\{i\}) = v(S\cup\{j\})$ для всех $S\subseteq N\setminus\{i,j\}$, то $\phi_i=\phi_j$\par\smallskip
+\noindent\textbullet\enspace \textbf{Нулевой игрок:} если $v(S\cup\{i\})=v(S)$ для всех $S$, то $\phi_i=0$\par\smallskip
+\noindent\textbullet\enspace \textbf{Аддитивность:} $\phi_i(v+w) = \phi_i(v)+\phi_i(w)$\par\smallskip
+
+\subsubsection*{Формула Шепли}
+\begin{adjustbox}{max width=\linewidth}
+$\displaystyle
+\phi_i(v) = \sum_{S \subseteq N\setminus\{i\}} \frac{|S|!\,(p-|S|-1)!}{p!}\Big[v(S\cup\{i\}) - v(S)\Big]
+$
+\end{adjustbox}\par\smallskip
+
+\subsubsection*{Доказательство}
+\textbf{Существование.} Проверим, что формула удовлетворяет всем четырём аксиомам.\par\smallskip
+\emph{Эффективность.} Подставим и перегруппируем сумму по парам $(S, i)$ с $i\notin S$:\par\smallskip
+
+\begin{adjustbox}{max width=\linewidth}
+$\displaystyle
+\sum_{i\in N}\phi_i = \sum_{i\in N}\sum_{S\subseteq N\setminus\{i\}} w(S)\big[v(S\cup\{i\})-v(S)\big], \quad w(S)=\frac{|S|!(p-|S|-1)!}{p!}.
+$
+\end{adjustbox}\par\smallskip
+
+Каждая коалиция $T$ встречается в сумме дважды: как $T=S\cup\{i\}$ (с $+w(T\setminus\{i\})$) и как $T=S$ (с $-w(T)$). Собираем коэффициент при $v(T)$ для $T\notin\{\varnothing, N\}$:\par\smallskip
+
+\begin{adjustbox}{max width=\linewidth}
+$\displaystyle
+\sum_{i\in T} w(T\setminus\{i\}) - \sum_{i\notin T} w(T)
+= |T|\cdot w(T\setminus\{i\}) - (p-|T|)\cdot w(T).
+$
+\end{adjustbox}\par\smallskip
+
+При $|T|=k$: $w(T\setminus\{i\}) = \frac{(k-1)!(p-k)!}{p!}$, $w(T)=\frac{k!(p-k-1)!}{p!}$, значит коэффициент $= k\cdot\frac{(k-1)!(p-k)!}{p!} - (p-k)\cdot\frac{k!(p-k-1)!}{p!} = \frac{k!(p-k)!}{p!} - \frac{k!(p-k)!}{p!} = 0$. Остаются только $T=\varnothing$ (коэффициент $-p\cdot w(\varnothing) = -1$) и $T=N$ (коэффициент $+1$), т.е. $\sum_i\phi_i = v(N)-v(\varnothing)=v(N)$.\par\smallskip
+
+\emph{Симметрия.} Если $i,j$ взаимозаменяемы, биекция $S\mapsto S\triangle\{i,j\}$ между подмножествами даёт равенство соответствующих слагаемых.\par\smallskip
+\emph{Нулевой игрок.} Если $v(S\cup\{i\})=v(S)$ для всех $S$, каждое слагаемое в формуле для $\phi_i$ равно нулю.\par\smallskip
+\emph{Аддитивность.} Линейность формулы по $v$.\par\smallskip
+\textbf{Единственность.} Пусть $\phi$ удовлетворяет A1--A4. Для $T\subseteq N$ определим игру-индикатор $u_T(S)=\mathbb{1}[T\subseteq S]$. Любая $v$ раскладывается по индикаторам через обращение Мёбиуса:\par\smallskip
+
+\begin{adjustbox}{max width=\linewidth}
+$\displaystyle
+v = \sum_{T\subseteq N} c_T\, u_T, \qquad c_T = \sum_{S\subseteq T}(-1)^{|T|-|S|}\,v(S).
+$
+\end{adjustbox}\par\smallskip
+
+По аддитивности достаточно знать $\phi_i(u_T)$. В игре $u_T$:\par\smallskip
+\noindent\textbullet\enspace если $i\notin T$, то $i$ --- нулевой игрок, $\phi_i(u_T)=0$;\par\smallskip
+\noindent\textbullet\enspace если $i\in T$, все игроки из $T$ симметричны, значит по эффективности $\phi_i(u_T)=1/|T|$.\par\smallskip
+Итого $\phi_i(u_T)$ определено однозначно, значит и $\phi_i(v)=\sum_{T\ni i} c_T/|T|$ единственно. Подстановка $c_T$ и перегруппировка дают в точности формулу Шепли. $\blacksquare$\par\smallskip
+
+\subsubsection*{Переход к модели (SHAP)}
+
+\begin{center}\begin{tabularx}{\linewidth}{XX}
+\toprule
+Теория игр & ML \\
+\midrule
+игроки $N$ & признаки \\
+коалиция $S$ & подмножество известных признаков \\
+выигрыш $v(S)$ & $\mathbb{E}\big[f(X)\mid X_S=x_S\big]$ \\
+вклад $\phi_i$ & SHAP-значение признака \\
+\bottomrule\end{tabularx}\end{center}
+
+SHAP-значение признака $j$ для объекта $x$:\par\smallskip
+
+\begin{adjustbox}{max width=\linewidth}
+$\displaystyle
+\phi_j = \sum_{S\subseteq F\setminus\{j\}} \frac{|S|!\,(p-|S|-1)!}{p!}\Big(\mathbb{E}[f\mid X_{S\cup\{j\}}=x_{S\cup\{j\}}] - \mathbb{E}[f\mid X_S=x_S]\Big)
+$
+\end{adjustbox}\par\smallskip
+
+Из аксиомы эффективности:\par\smallskip
+
+\begin{adjustbox}{max width=\linewidth}
+$\displaystyle
+f(x) = \phi_0 + \sum_{j=1}^p \phi_j, \qquad \phi_0 = \mathbb{E}[f(X)]
+$
+\end{adjustbox}\par\smallskip
+
+\subsubsection*{Сложность}
+Перебор $2^{p-1}$ подмножеств \ensuremath{\to} экспоненциально. Отсюда алгоритмы: \textbf{KernelSHAP} (взвешенный МНК по сэмплированным коалициям), \textbf{LinearSHAP} (точная формула для линейных), \textbf{DeepSHAP} (для сетей), \textbf{TreeSHAP} (точный и полиномиальный для деревьев).\par\smallskip
+
+\medskip\hrule\medskip
+\subsubsection*{Часть 2. Роль в ML}
+
+\subsubsection*{Зачем нужен SHAP}
+
+\noindent\textbullet\enspace \textbf{Интерпретация предсказаний} --- разложить $f(x)$ на вклады.\par\smallskip
+\noindent\textbullet\enspace \textbf{Глобальная важность} --- усреднить $|\phi_j|$ по объектам \ensuremath{\to} рейтинг признаков.\par\smallskip
+\noindent\textbullet\enspace \textbf{Локальные объяснения} --- почему модель приняла \emph{именно это} решение.\par\smallskip
+\noindent\textbullet\enspace \textbf{Диагностика} --- ?\par\smallskip
+
+\subsubsection*{TreeSHAP: формальный алгоритм}
+
+\textbf{Вход:} дерево $T$ с узлами $V$, объясняемый объект $x$, множество признаков $F$.\par\smallskip
+
+\textbf{Определения.} Для узла $u$ пусть $F(u)\subseteq F$ --- множество признаков, использованных на пути от корня до $u$ (сплиты). Для листа $l$ обозначим $v_l$ --- его значение, $n_l$ --- долю обучающих объектов, дошедших до $l$ ($\sum_l n_l = 1$).\par\smallskip
+
+\textbf{Функция выигрыша} (path-dependent):\par\smallskip
+
+\begin{adjustbox}{max width=\linewidth}
+$\displaystyle
+v(S) = \sum_{\text{листья } l} n_l^{(S)}\, v_l,
+$
+\end{adjustbox}\par\smallskip
+
+где $n_l^{(S)}$ --- доля объектов, дошедших до $l$ при условии, что признаки из $S$ зафиксированы как $x_S$, а остальные --- свободны. Формально: при обходе узла $u$ со сплитом по признаку $k$ ---\par\smallskip
+\noindent\textbullet\enspace если $k\in S$: идём только в ветвь, куда попадает $x_k$, с весом $1$;\par\smallskip
+\noindent\textbullet\enspace если $k\notin S$: идём в обе ветви, умножая вес на долю $n_{\text{ребёнок}}/n_u$.\par\smallskip
+
+\textbf{Рекурсивная процедура \texttt{EXTEND}.} Обход дерева сверху вниз. Для каждого узла $u$ поддерживается структура:\par\smallskip
+
+\begin{adjustbox}{max width=\linewidth}
+$\displaystyle
+m_u = \{(\text{путь } P,\ \text{вес } w) : P\subseteq F(u),\ w\in\mathbb{R}\},
+$
+\end{adjustbox}\par\smallskip
+
+где $P$ --- множество признаков, «включённых» в коалицию на текущем участке пути, $w$ --- накопленный вес. Стартуем с $m_{\text{root}}=\{(\varnothing, 1)\}$.\par\smallskip
+
+В узле $u$ со сплитом по признаку $k$:\par\smallskip
+\noindent\textbullet\enspace для каждого $(P,w)\in m_u$: если $k\notin P$, ребёнку передаётся $(P\cup\{k\}, w)$ для «горячей» ветви (по $x_k$) и $(P, w\cdot n_{\text{other}}/n_u)$ для «холодной»;\par\smallskip
+\noindent\textbullet\enspace если $k\in P$, вес $w$ умножается на $n_{\text{branch}}/n_u$ (горячая ветвь) или на $0$ (холодная --- признак уже зафиксирован).\par\smallskip
+
+\textbf{Процедура \texttt{UNWIND}.} Дойдя до листа $l$ с накопленным $m_l$, для каждого $(P,w)\in m_l$ распределяем вклад $w\cdot v_l$ по признакам пути. Для признака $j\in P$ его доля вычисляется через «вынимание» $j$ из $P$:\par\smallskip
+
+\begin{adjustbox}{max width=\linewidth}
+$\displaystyle
+\text{contrib}(j) = \sum_{(P,w)\in m_l}\, w\cdot v_l\cdot \frac{|P\setminus\{j\}|!\,(p-|P\setminus\{j\}|-1)!}{p!}.
+$
+\end{adjustbox}\par\smallskip
+
+Это и есть шепли-вес коалиции $P\setminus\{j\}$. Суммируя по всем листьям, получаем $\phi_j$ для всех $j\in F$.\par\smallskip
+
+\textbf{Сложность.} На каждый лист ($L$ штук) \texttt{UNWIND} проходит по пути длины $\le D$, пересчитывая веса для $\le D$ признаков; итого $O(L\cdot D^2)$ на дерево, $O(T\cdot L\cdot D^2)$ на ансамбль из $T$ деревьев.\par\smallskip
+
+\textbf{Режимы $v(S)$:}\par\smallskip
+\noindent\textbullet\enspace \emph{Path-dependent} --- как выше, по долям $n_l$; быстро, но зависит от структуры дерева.\par\smallskip
+\noindent\textbullet\enspace \emph{Interventional} --- $v(S)$ усредняется по фоновому набору $B$: $\hat v(S)=\frac{1}{|B|}\sum_{b\in B}f(x_S, b_{\bar S})$; чище, но медленнее.\par\smallskip
+
+\textbf{Свойства:}\par\smallskip
+\noindent\textbullet\enspace Даёт \textbf{точные} $\phi_j$ при фиксированном $v(S)$ (не аппроксимацию).\par\smallskip
+\noindent\textbullet\enspace Для ансамбля $\phi_j$ --- сумма (или среднее) по деревьям (аддитивность игры).\par\smallskip
+\noindent\textbullet\enspace Реализация: \texttt{shap.TreeExplainer}.\par\smallskip

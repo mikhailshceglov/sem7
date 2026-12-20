@@ -1,0 +1,1248 @@
+\chapter{Линейная регрессия и основы оптимизации}
+\label{lec:2}
+\section{Линейная регрессия и основы оптимизации}
+\label{src:p09}
+\SourceFile{02\_linreg\_2026\_full.pdf}{P09}
+\Needspace{113.15bp}
+\subsubsection*{Сведения об источнике}
+\SourceRef{P09}{1}
+\Needspace{60.15bp}
+\SourceStrip{assets/pdf/p09.pdf}{1}{3.9626bp 162.1200bp 0.0000bp 46.2475bp}{463.00}
+
+Сергей Овчаров
+
+по мотивам лекции Никиты Волкова
+
+ШАД СПб 2026
+\par\smallskip
+
+
+\Needspace{88.01bp}
+\subsubsection*{План}
+\SourceRef{P09}{2}
+\Needspace{35.01bp}
+\SourceStrip{assets/pdf/p09.pdf}{2}{12.0000bp 202.7417bp 260.9945bp 38.0000bp}{288.87}
+
+\Needspace{34.89bp}
+\SourceStrip{assets/pdf/p09.pdf}{2}{12.0000bp 183.8127bp 382.6782bp 57.0000bp}{94.18}
+
+\Needspace{34.78bp}
+\SourceStrip{assets/pdf/p09.pdf}{2}{12.0000bp 164.8838bp 291.8389bp 76.0000bp}{239.52}
+
+\Needspace{34.66bp}
+\SourceStrip{assets/pdf/p09.pdf}{2}{12.0000bp 145.9548bp 277.2237bp 95.0000bp}{262.91}
+
+\Needspace{34.55bp}
+\SourceStrip{assets/pdf/p09.pdf}{2}{12.0000bp 127.0258bp 216.3220bp 114.0000bp}{360.35}
+
+\Needspace{34.44bp}
+\SourceStrip{assets/pdf/p09.pdf}{2}{12.0000bp 108.0968bp 217.1091bp 133.0000bp}{359.09}
+
+
+
+\Needspace{80.68bp}
+\subsubsection*{Объекты, признаки, ответы}
+\SourceRef{P09}{3}
+\Needspace{27.68bp}
+\SourceStrip{assets/pdf/p09.pdf}{3}{7.9627bp 205.3305bp 155.6956bp 35.5889bp}{320.03}
+
+\Needspace{30.87bp}
+\SourceStrip{assets/pdf/p09.pdf}{3}{90.0961bp 182.0902bp 90.1005bp 55.9392bp}{301.77}
+
+\Needspace{27.68bp}
+\SourceStrip{assets/pdf/p09.pdf}{3}{7.9627bp 161.4949bp 272.7366bp 79.4245bp}{190.82}
+
+\Needspace{31.39bp}
+\SourceStrip{assets/pdf/p09.pdf}{3}{129.5170bp 137.7854bp 129.5212bp 99.7748bp}{214.73}
+
+\Needspace{55.98bp}
+\SourceStrip{assets/pdf/p09.pdf}{3}{3.0000bp 73.1200bp 0.0000bp 139.2040bp}{463.00}
+
+
+
+\Needspace{94.49bp}
+\subsubsection*{Обучение --- выбор модели}
+\SourceRef{P09}{4}
+\Needspace{41.49bp}
+\SourceStrip{assets/pdf/p09.pdf}{4}{123.0944bp 187.3969bp 119.7116bp 41.0082bp}{232.65}
+
+\Needspace{29.27bp}
+\SourceStrip{assets/pdf/p09.pdf}{4}{109.6456bp 160.5131bp 109.6497bp 78.9659bp}{258.61}
+
+\Needspace{34.07bp}
+\SourceStrip{assets/pdf/p09.pdf}{4}{158.0197bp 129.0519bp 158.0238bp 106.0741bp}{151.80}
+
+\Needspace{30.75bp}
+\SourceStrip{assets/pdf/p09.pdf}{4}{139.6767bp 102.1777bp 139.6809bp 135.9621bp}{192.30}
+
+
+
+\Needspace{82.31bp}
+\subsubsection*{Обучение через loss}
+\SourceRef{P09}{5}
+\Needspace{29.31bp}
+\SourceStrip{assets/pdf/p09.pdf}{5}{88.1816bp 192.5878bp 88.1859bp 46.8514bp}{306.00}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{5}{127.9706bp 145.8475bp 127.9746bp 73.7134bp}{218.14}
+
+\Needspace{43.49bp}
+\SourceStrip{assets/pdf/p09.pdf}{5}{186.4362bp 113.7118bp 187.5471bp 112.8884bp}{87.83}
+
+\Needspace{37.54bp}
+\SourceStrip{assets/pdf/p09.pdf}{5}{145.7513bp 86.5562bp 145.7555bp 145.4313bp}{178.88}
+
+
+
+\Needspace{86.81bp}
+\subsubsection*{Самое простое семейство: константы}
+\SourceRef{P09}{6}
+\Needspace{33.81bp}
+\SourceStrip{assets/pdf/p09.pdf}{6}{143.3247bp 191.9349bp 143.3291bp 43.4306bp}{184.24}
+
+\Needspace{29.27bp}
+\SourceStrip{assets/pdf/p09.pdf}{6}{179.8974bp 162.0470bp 179.9016bp 77.4319bp}{103.49}
+
+\textbf{Пример:}
+\par\smallskip
+\Needspace{28.34bp}
+\SourceStrip{assets/pdf/p09.pdf}{6}{140.5985bp 132.8121bp 140.6027bp 107.5039bp}{190.26}
+
+\Needspace{30.31bp}
+\SourceStrip{assets/pdf/p09.pdf}{6}{136.1529bp 102.9242bp 136.1570bp 135.6141bp}{200.08}
+
+Какую константу выберет каждый loss?
+\par\smallskip
+
+
+\Needspace{104.26bp}
+\subsubsection*{Квадратичный loss (MSE): среднее}
+\SourceRef{P09}{7}
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{7}{133.5579bp 175.7353bp 133.5623bp 43.8255bp}{205.81}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{7}{177.4173bp 137.4894bp 177.4214bp 82.0714bp}{108.97}
+
+\Needspace{31.52bp}
+\SourceStrip{assets/pdf/p09.pdf}{7}{200.6509bp 115.1274bp 200.6551bp 122.3136bp}{57.67}
+
+\Needspace{56.88bp}
+\SourceStrip{assets/pdf/p09.pdf}{7}{185.1690bp 63.3336bp 185.1732bp 151.1344bp}{91.85}
+
+\Needspace{30.16bp}
+\SourceStrip{assets/pdf/p09.pdf}{7}{163.8683bp 40.5345bp 163.8725bp 198.1350bp}{138.88}
+
+\textbf{Крупные отклонения имеют больший вес.}
+\par\smallskip
+
+
+\Needspace{104.26bp}
+\subsubsection*{MAE: медиана}
+\SourceRef{P09}{8}
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{8}{136.0694bp 175.7353bp 136.0737bp 43.8255bp}{200.26}
+
+\Needspace{55.39bp}
+\SourceStrip{assets/pdf/p09.pdf}{8}{3.0000bp 123.1200bp 0.0000bp 89.7788bp}{463.00}
+
+\Needspace{34.94bp}
+\SourceStrip{assets/pdf/p09.pdf}{8}{131.6764bp 94.3785bp 135.0679bp 139.9627bp}{206.22}
+
+\textbf{То же семейство и те же данные --- другой оптимум.}
+\par\smallskip
+
+
+\Needspace{120.80bp}
+\subsection{Линейная регрессия}
+\SourceRef{P09}{9}
+\Needspace{67.80bp}
+\SourceStrip{assets/pdf/p09.pdf}{9}{3.9626bp 129.1200bp 0.0000bp 71.8142bp}{463.00}
+
+
+
+\Needspace{85.64bp}
+\subsubsection*{Линейная модель}
+\SourceRef{P09}{10}
+\Needspace{32.64bp}
+\SourceStrip{assets/pdf/p09.pdf}{10}{7.9627bp 204.4508bp 40.4767bp 31.9736bp}{447.23}
+
+\Needspace{34.45bp}
+\SourceStrip{assets/pdf/p09.pdf}{10}{149.3920bp 177.5734bp 149.3965bp 57.2078bp}{170.85}
+
+\Needspace{41.83bp}
+\SourceStrip{assets/pdf/p09.pdf}{10}{7.9628bp 143.4701bp 182.3115bp 84.6255bp}{290.65}
+
+Для краткой записи добавим к признакам единицу:
+\par\smallskip
+\Needspace{36.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{10}{126.2960bp 98.0473bp 129.6997bp 135.1004bp}{218.09}
+
+\Needspace{27.43bp}
+\SourceStrip{assets/pdf/p09.pdf}{10}{7.9628bp 77.3959bp 156.1177bp 163.7449bp}{319.56}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Матричная запись}
+\SourceRef{P09}{11}
+Данные для линейной регрессии:
+\par\smallskip
+\Needspace{31.39bp}
+\SourceStrip{assets/pdf/p09.pdf}{11}{140.6389bp 181.6209bp 140.6433bp 55.9392bp}{190.17}
+
+\Needspace{72.03bp}
+\SourceStrip{assets/pdf/p09.pdf}{11}{135.4525bp 119.3836bp 135.4566bp 81.3572bp}{201.62}
+
+\Needspace{97.53bp}
+\SourceStrip{assets/pdf/p09.pdf}{11}{17.9254bp 33.6374bp 130.6169bp 144.0127bp}{336.72}
+
+
+
+\Needspace{81.86bp}
+\subsubsection*{Метод наименьших квадратов}
+\SourceRef{P09}{12}
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p09.pdf}{12}{7.9627bp 205.3305bp 130.9183bp 34.5196bp}{347.38}
+
+\Needspace{33.28bp}
+\SourceStrip{assets/pdf/p09.pdf}{12}{177.9452bp 180.9942bp 177.9619bp 54.8487bp}{107.79}
+
+\Needspace{29.42bp}
+\SourceStrip{assets/pdf/p09.pdf}{12}{186.4226bp 149.5563bp 186.4268bp 89.7860bp}{89.08}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{12}{130.9970bp 102.0119bp 131.0012bp 117.5490bp}{211.46}
+
+\Needspace{42.44bp}
+\SourceStrip{assets/pdf/p09.pdf}{12}{181.2328bp 72.3873bp 181.2370bp 155.1590bp}{100.54}
+
+\Needspace{43.65bp}
+\SourceStrip{assets/pdf/p09.pdf}{12}{187.9999bp 37.6405bp 188.0041bp 188.8132bp}{85.60}
+
+\Needspace{31.41bp}
+\SourceStrip{assets/pdf/p09.pdf}{12}{7.9628bp 18.4765bp 108.6091bp 219.0656bp}{372.01}
+
+
+
+\Needspace{95.04bp}
+\subsubsection*{Производная линейной формы}
+\SourceRef{P09}{13}
+\Needspace{42.04bp}
+\SourceStrip{assets/pdf/p09.pdf}{13}{7.9627bp 193.3919bp 215.4725bp 34.5196bp}{254.04}
+
+\Needspace{31.00bp}
+\SourceStrip{assets/pdf/p09.pdf}{13}{170.9111bp 162.0470bp 170.9153bp 75.8645bp}{123.33}
+
+\Needspace{44.81bp}
+\SourceStrip{assets/pdf/p09.pdf}{13}{161.9813bp 121.4977bp 160.7899bp 103.8990bp}{144.37}
+
+\Needspace{36.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{13}{161.9141bp 94.3412bp 161.9182bp 138.8065bp}{143.20}
+
+\Needspace{29.33bp}
+\SourceStrip{assets/pdf/p09.pdf}{13}{10.7307bp 76.6355bp 229.1136bp 162.7896bp}{235.92}
+
+
+
+\Needspace{85.38bp}
+\subsubsection*{Производная квадратичной формы}
+\SourceRef{P09}{14}
+\Needspace{32.38bp}
+\SourceStrip{assets/pdf/p09.pdf}{14}{7.9627bp 204.4508bp 200.3814bp 32.2115bp}{270.70}
+
+\Needspace{29.39bp}
+\SourceStrip{assets/pdf/p09.pdf}{14}{212.1458bp 182.2750bp 212.1500bp 57.0935bp}{32.29}
+
+\Needspace{39.59bp}
+\SourceStrip{assets/pdf/p09.pdf}{14}{174.8065bp 140.0230bp 174.8106bp 90.1093bp}{114.73}
+
+\Needspace{24.14bp}
+\SourceStrip{assets/pdf/p09.pdf}{14}{211.9514bp 129.4515bp 208.9354bp 114.6684bp}{36.05}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{14}{117.7918bp 88.4643bp 116.6005bp 131.0965bp}{241.94}
+
+\Needspace{36.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{14}{173.5333bp 61.4290bp 173.5375bp 171.7188bp}{117.54}
+
+\Needspace{32.91bp}
+\SourceStrip{assets/pdf/p09.pdf}{14}{156.9274bp 34.1756bp 156.9315bp 202.0006bp}{154.21}
+
+
+
+\Needspace{84.41bp}
+\subsubsection*{Раскрываем квадрат ошибки}
+\SourceRef{P09}{15}
+\Needspace{31.41bp}
+\SourceStrip{assets/pdf/p09.pdf}{15}{7.9627bp 205.3305bp 212.7156bp 32.2115bp}{257.08}
+
+\Needspace{42.44bp}
+\SourceStrip{assets/pdf/p09.pdf}{15}{181.2328bp 172.4143bp 181.2370bp 55.1320bp}{100.54}
+
+\Needspace{32.10bp}
+\SourceStrip{assets/pdf/p09.pdf}{15}{153.7724bp 142.9497bp 153.7766bp 93.9671bp}{161.17}
+
+\Needspace{32.10bp}
+\SourceStrip{assets/pdf/p09.pdf}{15}{125.2941bp 113.0617bp 125.3105bp 123.8550bp}{224.04}
+
+\Needspace{32.02bp}
+\SourceStrip{assets/pdf/p09.pdf}{15}{131.2759bp 85.5828bp 131.2801bp 151.4071bp}{210.85}
+
+\Needspace{36.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{15}{140.3926bp 50.7127bp 140.4089bp 182.4350bp}{190.70}
+
+
+
+\Needspace{109.17bp}
+\subsubsection*{Дифференцируем loss}
+\SourceRef{P09}{16}
+\Needspace{56.17bp}
+\SourceStrip{assets/pdf/p09.pdf}{16}{7.9627bp 180.9213bp 145.1692bp 34.1861bp}{331.65}
+
+\Needspace{44.11bp}
+\SourceStrip{assets/pdf/p09.pdf}{16}{152.5145bp 148.8321bp 152.5187bp 77.2002bp}{163.95}
+
+\Needspace{45.53bp}
+\SourceStrip{assets/pdf/p09.pdf}{16}{160.5940bp 112.3815bp 160.5982bp 112.3684bp}{146.11}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p09.pdf}{16}{10.7307bp 94.3705bp 255.7762bp 145.4796bp}{206.48}
+
+
+
+\Needspace{80.43bp}
+\subsubsection*{Нормальные уравнения}
+\SourceRef{P09}{17}
+\Needspace{27.43bp}
+\SourceStrip{assets/pdf/p09.pdf}{17}{7.9627bp 205.3305bp 265.0495bp 35.8103bp}{199.30}
+
+\Needspace{31.25bp}
+\SourceStrip{assets/pdf/p09.pdf}{17}{198.7293bp 182.6253bp 198.7335bp 55.0616bp}{61.91}
+
+\Needspace{30.36bp}
+\SourceStrip{assets/pdf/p09.pdf}{17}{189.4697bp 149.5563bp 189.4740bp 88.9346bp}{82.35}
+
+\Needspace{34.00bp}
+\SourceStrip{assets/pdf/p09.pdf}{17}{196.2215bp 116.7184bp 196.2257bp 118.4780bp}{67.45}
+
+\Needspace{36.75bp}
+\SourceStrip{assets/pdf/p09.pdf}{17}{186.9991bp 82.3638bp 187.0033bp 150.3419bp}{87.81}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p09.pdf}{17}{10.7307bp 64.3529bp 249.3468bp 175.4972bp}{213.58}
+
+\Needspace{27.68bp}
+\SourceStrip{assets/pdf/p09.pdf}{17}{7.9628bp 43.4586bp 161.5525bp 197.4608bp}{313.56}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p09.pdf}{17}{7.9628bp 28.0165bp 77.7949bp 211.8336bp}{406.03}
+
+
+
+\Needspace{82.56bp}
+\subsubsection*{Когда матрица обратима?}
+\SourceRef{P09}{18}
+\Needspace{29.56bp}
+\SourceStrip{assets/pdf/p09.pdf}{18}{165.0114bp 193.3919bp 165.0158bp 45.8216bp}{136.36}
+
+\Needspace{47.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{18}{7.9628bp 161.0785bp 178.2047bp 62.0993bp}{295.18}
+
+Нулевая норма означает:
+\par\smallskip
+\Needspace{27.46bp}
+\SourceStrip{assets/pdf/p09.pdf}{18}{208.4425bp 133.6161bp 208.4467bp 107.5039bp}{40.46}
+
+\Needspace{42.06bp}
+\SourceStrip{assets/pdf/p09.pdf}{18}{7.9628bp 103.7117bp 52.8452bp 124.1833bp}{433.58}
+
+
+
+\Needspace{81.86bp}
+\subsubsection*{Почти одинаковые признаки}
+\SourceRef{P09}{19}
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p09.pdf}{19}{7.9627bp 205.3305bp 60.8488bp 34.5196bp}{424.74}
+
+\Needspace{77.34bp}
+\SourceStrip{assets/pdf/p09.pdf}{19}{7.9628bp 142.2339bp 108.6182bp 53.7056bp}{372.00}
+
+\Needspace{59.24bp}
+\SourceStrip{assets/pdf/p09.pdf}{19}{186.4165bp 90.9479bp 186.9100bp 121.3839bp}{88.56}
+
+\Needspace{27.47bp}
+\SourceStrip{assets/pdf/p09.pdf}{19}{10.7307bp 74.4857bp 197.7297bp 166.6178bp}{270.57}
+
+\Needspace{69.18bp}
+\SourceStrip{assets/pdf/p09.pdf}{19}{3.0000bp 15.1200bp 0.0000bp 184.3575bp}{463.00}
+
+
+
+\Needspace{120.61bp}
+\subsection{Оптимизация: GD и SGD}
+\SourceRef{P09}{20}
+\Needspace{67.61bp}
+\SourceStrip{assets/pdf/p09.pdf}{20}{3.9626bp 129.1200bp 0.0000bp 72.0010bp}{463.00}
+
+
+
+\Needspace{84.67bp}
+\subsubsection*{Градиентный спуск (GD)}
+\SourceRef{P09}{21}
+\Needspace{31.67bp}
+\SourceStrip{assets/pdf/p09.pdf}{21}{7.9627bp 205.3305bp 135.7133bp 31.9736bp}{342.09}
+
+\Needspace{51.70bp}
+\SourceStrip{assets/pdf/p09.pdf}{21}{153.7126bp 167.5864bp 153.7171bp 51.5720bp}{161.31}
+
+\Needspace{33.32bp}
+\SourceStrip{assets/pdf/p09.pdf}{21}{7.9628bp 144.5364bp 122.8600bp 91.2733bp}{356.28}
+
+\Needspace{36.52bp}
+\SourceStrip{assets/pdf/p09.pdf}{21}{171.2092bp 116.7958bp 171.2133bp 116.1135bp}{122.67}
+
+\Needspace{27.68bp}
+\SourceStrip{assets/pdf/p09.pdf}{21}{7.9628bp 96.1542bp 115.9044bp 144.7653bp}{363.96}
+
+
+
+\Needspace{342.67bp}
+\subsubsection*{Градиент. Геометрия в двух координатах}
+\SourceRef{P09}{22}
+\Needspace{289.67bp}
+\SourceStrip{assets/pdf/p09.pdf}{22}{57.0663bp 19.5982bp 57.0622bp 31.9736bp}{463.00}
+
+
+
+\Needspace{81.89bp}
+\subsubsection*{Размер шага: от производной до формулы}
+\SourceRef{P09}{23}
+\Needspace{28.89bp}
+\SourceStrip{assets/pdf/p09.pdf}{23}{7.9627bp 205.3305bp 250.6401bp 34.4934bp}{215.21}
+
+\Needspace{29.56bp}
+\SourceStrip{assets/pdf/p09.pdf}{23}{202.0591bp 183.4293bp 202.0632bp 55.7842bp}{54.56}
+
+\Needspace{32.20bp}
+\SourceStrip{assets/pdf/p09.pdf}{23}{175.0019bp 149.5563bp 175.0060bp 87.2661bp}{114.30}
+
+\Needspace{32.20bp}
+\SourceStrip{assets/pdf/p09.pdf}{23}{179.1671bp 119.6684bp 179.1712bp 117.1541bp}{105.10}
+
+\Needspace{36.52bp}
+\SourceStrip{assets/pdf/p09.pdf}{23}{179.9036bp 84.5434bp 179.9077bp 148.3659bp}{103.48}
+
+
+
+\Needspace{103.20bp}
+\subsubsection*{Размер шага: посчитаем}
+\SourceRef{P09}{24}
+\Needspace{50.20bp}
+\SourceStrip{assets/pdf/p09.pdf}{24}{7.9627bp 188.3573bp 175.5633bp 32.1576bp}{298.10}
+
+\Needspace{35.55bp}
+\SourceStrip{assets/pdf/p09.pdf}{24}{174.8686bp 159.2037bp 174.8728bp 74.5887bp}{114.59}
+
+\Needspace{35.75bp}
+\SourceStrip{assets/pdf/p09.pdf}{24}{173.4877bp 129.8660bp 173.4919bp 103.7424bp}{117.64}
+
+\Needspace{39.60bp}
+\SourceStrip{assets/pdf/p09.pdf}{24}{184.9054bp 101.3653bp 184.9096bp 128.7557bp}{92.43}
+
+\Needspace{27.41bp}
+\SourceStrip{assets/pdf/p09.pdf}{24}{129.3732bp 70.5934bp 155.8221bp 170.5640bp}{185.85}
+
+\Needspace{48.45bp}
+\SourceStrip{assets/pdf/p09.pdf}{24}{129.3732bp 36.1410bp 129.3625bp 185.9620bp}{215.06}
+
+\Needspace{31.65bp}
+\SourceStrip{assets/pdf/p09.pdf}{24}{129.3732bp 18.7439bp 178.1882bp 218.5767bp}{161.16}
+
+
+
+\Needspace{85.11bp}
+\subsubsection*{Градиент МНК: вклад одного объекта}
+\SourceRef{P09}{25}
+\Needspace{32.11bp}
+\SourceStrip{assets/pdf/p09.pdf}{25}{7.9627bp 202.4138bp 241.7808bp 34.4934bp}{224.99}
+
+\Needspace{43.43bp}
+\SourceStrip{assets/pdf/p09.pdf}{25}{175.1108bp 169.9921bp 173.9195bp 56.6579bp}{115.38}
+
+\Needspace{43.43bp}
+\SourceStrip{assets/pdf/p09.pdf}{25}{182.8596bp 133.4197bp 181.6682bp 93.2303bp}{98.27}
+
+\Needspace{32.08bp}
+\SourceStrip{assets/pdf/p09.pdf}{25}{176.3162bp 108.8269bp 176.3203bp 128.1065bp}{111.40}
+
+\Needspace{56.88bp}
+\SourceStrip{assets/pdf/p09.pdf}{25}{166.3142bp 57.6956bp 166.3184bp 156.7724bp}{133.48}
+
+
+
+\Needspace{84.67bp}
+\subsubsection*{GD для линейной регрессии}
+\SourceRef{P09}{26}
+\Needspace{31.67bp}
+\SourceStrip{assets/pdf/p09.pdf}{26}{7.9627bp 205.3305bp 290.0009bp 31.9736bp}{171.76}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{26}{159.5970bp 163.7929bp 159.6012bp 55.7679bp}{148.31}
+
+\Needspace{42.44bp}
+\SourceStrip{assets/pdf/p09.pdf}{26}{174.7218bp 130.1832bp 174.7260bp 97.3630bp}{114.92}
+
+\Needspace{33.12bp}
+\SourceStrip{assets/pdf/p09.pdf}{26}{170.7034bp 106.2942bp 170.7076bp 129.6933bp}{123.79}
+
+\Needspace{45.53bp}
+\SourceStrip{assets/pdf/p09.pdf}{26}{155.2242bp 63.8447bp 155.2284bp 160.9052bp}{157.97}
+
+\Needspace{27.43bp}
+\SourceStrip{assets/pdf/p09.pdf}{26}{10.7307bp 47.1395bp 265.5731bp 194.0014bp}{195.67}
+
+
+
+\Needspace{80.43bp}
+\subsubsection*{Идея SGD: считать по части выборки}
+\SourceRef{P09}{27}
+\Needspace{27.43bp}
+\SourceStrip{assets/pdf/p09.pdf}{27}{7.9627bp 205.3305bp 149.9593bp 35.8103bp}{326.36}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{27}{177.0504bp 164.3085bp 177.0548bp 55.2524bp}{109.78}
+
+\Needspace{29.07bp}
+\SourceStrip{assets/pdf/p09.pdf}{27}{7.9628bp 142.9394bp 94.5124bp 96.7188bp}{387.58}
+
+\Needspace{51.52bp}
+\SourceStrip{assets/pdf/p09.pdf}{27}{105.5953bp 105.4626bp 105.5995bp 113.8639bp}{267.55}
+
+\Needspace{33.94bp}
+\SourceStrip{assets/pdf/p09.pdf}{27}{171.3387bp 78.8282bp 171.3429bp 156.4209bp}{122.39}
+
+Шаг дешевле; направление меняется из-за случайного выбора объектов.
+\par\smallskip
+
+
+\Needspace{274.95bp}
+\subsubsection*{GD и SGD: траектории}
+\SourceRef{P09}{28}
+\Needspace{221.95bp}
+\SourceStrip{assets/pdf/p09.pdf}{28}{13.5980bp 29.1918bp 13.5937bp 32.5997bp}{463.00}
+
+GD идёт по полному градиенту; SGD получает шумное направление.
+\par\smallskip
+
+
+\Needspace{82.07bp}
+\subsubsection*{Стохастический градиентный спуск (SGD)}
+\SourceRef{P09}{29}
+\Needspace{29.07bp}
+\SourceStrip{assets/pdf/p09.pdf}{29}{7.9627bp 204.0693bp 83.5742bp 35.5889bp}{399.65}
+
+\Needspace{51.52bp}
+\SourceStrip{assets/pdf/p09.pdf}{29}{153.6916bp 166.5925bp 153.6957bp 52.7340bp}{161.35}
+
+\Needspace{36.78bp}
+\SourceStrip{assets/pdf/p09.pdf}{29}{171.3387bp 136.0609bp 171.3429bp 96.6150bp}{122.39}
+
+\Needspace{45.55bp}
+\SourceStrip{assets/pdf/p09.pdf}{29}{17.9254bp 91.9220bp 180.7328bp 132.8082bp}{281.39}
+
+
+
+\Needspace{94.85bp}
+\subsubsection*{Градиент мини-батча: индикаторы}
+\SourceRef{P09}{30}
+\Needspace{41.85bp}
+\SourceStrip{assets/pdf/p09.pdf}{30}{7.9627bp 192.4956bp 36.7167bp 35.5889bp}{451.38}
+
+\Needspace{56.88bp}
+\SourceStrip{assets/pdf/p09.pdf}{30}{158.2859bp 145.3051bp 158.2901bp 69.1629bp}{151.21}
+
+\Needspace{27.47bp}
+\SourceStrip{assets/pdf/p09.pdf}{30}{7.9628bp 124.4445bp 196.1142bp 116.6589bp}{275.41}
+
+\Needspace{42.40bp}
+\SourceStrip{assets/pdf/p09.pdf}{30}{173.2026bp 90.3063bp 173.2068bp 137.2774bp}{118.27}
+
+
+
+\Needspace{81.65bp}
+\subsubsection*{Градиент мини-батча: математическое ожидание}
+\SourceRef{P09}{31}
+\Needspace{28.65bp}
+\SourceStrip{assets/pdf/p09.pdf}{31}{7.9627bp 204.4508bp 216.2114bp 35.5889bp}{253.22}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{31}{158.2858bp 163.2820bp 158.2902bp 56.2788bp}{151.21}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{31}{142.8969bp 121.0511bp 142.9011bp 98.5098bp}{185.19}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{31}{159.2274bp 82.8051bp 159.2316bp 136.7558bp}{149.13}
+
+\Needspace{34.45bp}
+\SourceStrip{assets/pdf/p09.pdf}{31}{183.1142bp 58.7508bp 183.1184bp 176.0305bp}{96.39}
+
+\Needspace{47.25bp}
+\SourceStrip{assets/pdf/p09.pdf}{31}{7.9628bp 24.2509bp 40.6354bp 198.9363bp}{447.06}
+
+
+
+\Needspace{80.43bp}
+\subsubsection*{Мини-батчи и эпохи}
+\SourceRef{P09}{32}
+\Needspace{27.43bp}
+\SourceStrip{assets/pdf/p09.pdf}{32}{7.9627bp 205.3305bp 204.3159bp 35.8103bp}{266.35}
+
+\Needspace{77.24bp}
+\SourceStrip{assets/pdf/p09.pdf}{32}{3.0000bp 138.1200bp 0.0000bp 53.5126bp}{463.00}
+
+\Needspace{67.22bp}
+\SourceStrip{assets/pdf/p09.pdf}{32}{3.0000bp 81.1200bp 0.0000bp 120.2630bp}{463.00}
+
+\Needspace{29.13bp}
+\SourceStrip{assets/pdf/p09.pdf}{32}{7.9628bp 65.6646bp 152.6676bp 173.9397bp}{323.37}
+
+
+
+\Needspace{120.61bp}
+\subsection{Свойства оценки МНК}
+\SourceRef{P09}{33}
+\Needspace{67.61bp}
+\SourceStrip{assets/pdf/p09.pdf}{33}{3.9626bp 129.1200bp 0.0000bp 72.0033bp}{463.00}
+
+
+
+\Needspace{84.41bp}
+\subsubsection*{От оптимизации к статистической модели}
+\SourceRef{P09}{34}
+\Needspace{31.41bp}
+\SourceStrip{assets/pdf/p09.pdf}{34}{7.9627bp 205.3305bp 210.3007bp 32.2115bp}{259.75}
+
+\Needspace{30.14bp}
+\SourceStrip{assets/pdf/p09.pdf}{34}{68.1207bp 182.7540bp 68.1251bp 55.9392bp}{350.29}
+
+\Needspace{33.73bp}
+\SourceStrip{assets/pdf/p09.pdf}{34}{185.1876bp 147.0878bp 185.1918bp 88.3502bp}{91.81}
+
+\Needspace{40.15bp}
+\SourceStrip{assets/pdf/p09.pdf}{34}{7.9628bp 118.6093bp 187.0033bp 111.0094bp}{285.47}
+
+\Needspace{46.87bp}
+\SourceStrip{assets/pdf/p09.pdf}{34}{7.9628bp 84.6368bp 134.9260bp 138.8936bp}{342.96}
+
+\textcolor[RGB]{51,51,179}{\textbullet{}} Каков её разброс при повторении эксперимента?
+\par\smallskip
+\Needspace{27.47bp}
+\SourceStrip{assets/pdf/p09.pdf}{34}{7.9628bp 54.7489bp 169.4096bp 186.3546bp}{304.89}
+
+
+
+\Needspace{267.38bp}
+\subsubsection*{Случайная ошибка на графике}
+\SourceRef{P09}{35}
+\Needspace{214.38bp}
+\SourceStrip{assets/pdf/p09.pdf}{35}{7.9628bp 38.4954bp 35.2815bp 37.2858bp}{463.00}
+
+
+
+\Needspace{85.57bp}
+\subsubsection*{Ожидание и ковариация}
+\SourceRef{P09}{36}
+\Needspace{32.57bp}
+\SourceStrip{assets/pdf/p09.pdf}{36}{7.9627bp 204.5168bp 80.7912bp 31.9736bp}{402.72}
+
+\Needspace{33.12bp}
+\SourceStrip{assets/pdf/p09.pdf}{36}{164.0351bp 182.5990bp 164.0396bp 53.3932bp}{138.51}
+
+\Needspace{28.65bp}
+\SourceStrip{assets/pdf/p09.pdf}{36}{7.9626bp 160.6151bp 267.1991bp 79.4245bp}{196.93}
+
+\Needspace{29.58bp}
+\SourceStrip{assets/pdf/p09.pdf}{36}{135.4549bp 139.5772bp 135.4591bp 99.6198bp}{201.62}
+
+\Needspace{29.34bp}
+\SourceStrip{assets/pdf/p09.pdf}{36}{117.7621bp 104.1976bp 117.7663bp 135.2153bp}{240.68}
+
+\Needspace{29.20bp}
+\SourceStrip{assets/pdf/p09.pdf}{36}{7.9628bp 86.2110bp 257.4130bp 153.3320bp}{207.73}
+
+
+
+\Needspace{84.41bp}
+\subsubsection*{Линейные преобразования случайного вектора}
+\SourceRef{P09}{37}
+\Needspace{31.41bp}
+\SourceStrip{assets/pdf/p09.pdf}{37}{7.9627bp 205.3305bp 133.7574bp 32.2115bp}{344.25}
+
+\Needspace{27.66bp}
+\SourceStrip{assets/pdf/p09.pdf}{37}{194.6065bp 183.4292bp 194.6109bp 57.5067bp}{71.01}
+
+\Needspace{29.41bp}
+\SourceStrip{assets/pdf/p09.pdf}{37}{172.0186bp 149.5398bp 172.0227bp 89.8121bp}{120.89}
+
+
+
+\Needspace{92.21bp}
+\subsubsection*{След ковариации и квадрат нормы}
+\SourceRef{P09}{38}
+\Needspace{39.21bp}
+\SourceStrip{assets/pdf/p09.pdf}{38}{7.9627bp 202.3582bp 137.5953bp 28.1169bp}{340.01}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{38}{186.5428bp 162.7839bp 186.5470bp 56.7769bp}{88.82}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{38}{156.1279bp 120.5529bp 156.1320bp 99.0080bp}{155.97}
+
+\Needspace{35.71bp}
+\SourceStrip{assets/pdf/p09.pdf}{38}{163.8502bp 95.4625bp 163.8544bp 138.1830bp}{138.92}
+
+
+
+\Needspace{95.05bp}
+\subsubsection*{МНК. Несмещённость}
+\SourceRef{P09}{39}
+\Needspace{42.05bp}
+\SourceStrip{assets/pdf/p09.pdf}{39}{7.9627bp 192.3126bp 187.0034bp 35.5889bp}{285.47}
+
+\Needspace{31.10bp}
+\SourceStrip{assets/pdf/p09.pdf}{39}{170.0852bp 161.7495bp 170.0893bp 76.0662bp}{125.16}
+
+\Needspace{31.10bp}
+\SourceStrip{assets/pdf/p09.pdf}{39}{177.2820bp 131.8616bp 177.2894bp 105.9541bp}{109.26}
+
+\Needspace{35.65bp}
+\SourceStrip{assets/pdf/p09.pdf}{39}{206.3202bp 98.2045bp 206.3244bp 135.4975bp}{45.15}
+
+\textbf{Несмещённость} --- точность в среднем по повторным выборкам.
+\par\smallskip
+
+
+\Needspace{86.32bp}
+\subsubsection*{МНК. Ковариация}
+\SourceRef{P09}{40}
+\Needspace{33.32bp}
+\SourceStrip{assets/pdf/p09.pdf}{40}{7.9627bp 203.8361bp 152.6329bp 31.9736bp}{323.41}
+
+\Needspace{30.34bp}
+\SourceStrip{assets/pdf/p09.pdf}{40}{192.8585bp 182.6893bp 192.8630bp 55.8228bp}{74.87}
+
+Одинаковые дисперсии; ошибки некоррелированы.
+\par\smallskip
+\Needspace{32.20bp}
+\SourceStrip{assets/pdf/p09.pdf}{40}{171.1655bp 139.8644bp 171.1696bp 96.9581bp}{122.77}
+
+\Needspace{30.36bp}
+\SourceStrip{assets/pdf/p09.pdf}{40}{186.9991bp 106.0816bp 187.0033bp 132.4093bp}{87.81}
+
+\Needspace{31.10bp}
+\SourceStrip{assets/pdf/p09.pdf}{40}{197.9075bp 75.5726bp 197.9148bp 162.2430bp}{63.72}
+
+\Needspace{30.38bp}
+\SourceStrip{assets/pdf/p09.pdf}{40}{176.6270bp 46.3976bp 176.6311bp 192.0768bp}{110.71}
+
+\Needspace{30.38bp}
+\SourceStrip{assets/pdf/p09.pdf}{40}{187.2530bp 16.5638bp 187.2572bp 221.9106bp}{87.25}
+
+
+
+\Needspace{84.41bp}
+\subsubsection*{МНК. Ковариация: раскрываем матрицы}
+\SourceRef{P09}{41}
+\Needspace{31.41bp}
+\SourceStrip{assets/pdf/p09.pdf}{41}{7.9627bp 205.3305bp 225.7354bp 32.2115bp}{242.71}
+
+\Needspace{32.00bp}
+\SourceStrip{assets/pdf/p09.pdf}{41}{189.4758bp 183.4292bp 189.4803bp 53.5772bp}{82.34}
+
+\Needspace{32.00bp}
+\SourceStrip{assets/pdf/p09.pdf}{41}{162.2055bp 149.5563bp 162.2097bp 87.4501bp}{142.55}
+
+\Needspace{32.00bp}
+\SourceStrip{assets/pdf/p09.pdf}{41}{189.4760bp 119.6684bp 189.4801bp 117.3381bp}{82.34}
+
+\Needspace{36.75bp}
+\SourceStrip{assets/pdf/p09.pdf}{41}{178.0306bp 84.3398bp 178.0348bp 148.3659bp}{107.61}
+
+
+
+\Needspace{83.64bp}
+\subsubsection*{Неопределённость предсказания}
+\SourceRef{P09}{42}
+\Needspace{30.64bp}
+\SourceStrip{assets/pdf/p09.pdf}{42}{7.9627bp 204.6718bp 15.8407bp 33.1439bp}{463.00}
+
+\Needspace{28.55bp}
+\SourceStrip{assets/pdf/p09.pdf}{42}{192.3964bp 183.4292bp 192.4007bp 56.6973bp}{75.89}
+
+\Needspace{29.58bp}
+\SourceStrip{assets/pdf/p09.pdf}{42}{163.7393bp 149.5398bp 163.7434bp 89.6572bp}{139.17}
+
+\Needspace{30.27bp}
+\SourceStrip{assets/pdf/p09.pdf}{42}{7.9628bp 130.3506bp 127.4166bp 108.2169bp}{351.25}
+
+\Needspace{29.27bp}
+\SourceStrip{assets/pdf/p09.pdf}{42}{170.9691bp 108.2488bp 170.9732bp 131.2302bp}{123.20}
+
+\Needspace{36.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{42}{137.1666bp 70.8341bp 137.1707bp 162.3136bp}{197.84}
+
+У нового ответа есть дополнительный собственный шум.
+\par\smallskip
+
+
+\Needspace{235.57bp}
+\subsubsection*{Оценка дисперсии шума: идея}
+\SourceRef{P09}{43}
+\Needspace{182.57bp}
+\SourceStrip{assets/pdf/p09.pdf}{43}{19.2591bp 68.0183bp 22.0226bp 32.5997bp}{455.13}
+
+\Needspace{58.17bp}
+\SourceStrip{assets/pdf/p09.pdf}{43}{3.0000bp 19.1200bp 0.0000bp 191.0754bp}{463.00}
+
+
+
+\Needspace{82.79bp}
+\subsubsection*{Оценка дисперсии шума: раскрываем остатки}
+\SourceRef{P09}{44}
+\Needspace{29.79bp}
+\SourceStrip{assets/pdf/p09.pdf}{44}{7.9627bp 204.5168bp 207.5139bp 34.4934bp}{262.82}
+
+\Needspace{40.15bp}
+\SourceStrip{assets/pdf/p09.pdf}{44}{7.9626bp 175.4591bp 187.0034bp 54.1596bp}{285.47}
+
+\Needspace{30.36bp}
+\SourceStrip{assets/pdf/p09.pdf}{44}{186.6196bp 145.5713bp 186.6238bp 92.9197bp}{88.65}
+
+\Needspace{29.56bp}
+\SourceStrip{assets/pdf/p09.pdf}{44}{175.0839bp 115.6833bp 175.0880bp 123.5302bp}{114.12}
+
+\Needspace{37.97bp}
+\SourceStrip{assets/pdf/p09.pdf}{44}{170.2679bp 84.5224bp 170.2720bp 147.0707bp}{124.75}
+
+
+
+\Needspace{105.37bp}
+\subsubsection*{Оценка дисперсии шума: убираем сигнал}
+\SourceRef{P09}{45}
+\Needspace{52.37bp}
+\SourceStrip{assets/pdf/p09.pdf}{45}{7.9627bp 182.7757bp 153.3582bp 35.7729bp}{322.61}
+
+\Needspace{37.97bp}
+\SourceStrip{assets/pdf/p09.pdf}{45}{128.0486bp 149.5223bp 128.0528bp 82.0708bp}{217.97}
+
+\Needspace{37.97bp}
+\SourceStrip{assets/pdf/p09.pdf}{45}{150.0611bp 120.0061bp 150.0653bp 111.5871bp}{169.37}
+
+\Needspace{37.97bp}
+\SourceStrip{assets/pdf/p09.pdf}{45}{171.2675bp 90.4899bp 171.2748bp 141.1033bp}{122.54}
+
+Обозначим матрицу, которая появилась в выкладке:
+\par\smallskip
+\Needspace{32.20bp}
+\SourceStrip{assets/pdf/p09.pdf}{45}{167.8430bp 52.9035bp 167.8472bp 183.9189bp}{130.11}
+
+\Needspace{34.45bp}
+\SourceStrip{assets/pdf/p09.pdf}{45}{195.9073bp 16.1853bp 195.9146bp 218.5960bp}{68.14}
+
+
+
+\Needspace{82.03bp}
+\subsubsection*{Оценка дисперсии шума: свойства матрицы}
+\SourceRef{P09}{46}
+\Needspace{29.03bp}
+\SourceStrip{assets/pdf/p09.pdf}{46}{7.9627bp 205.3305bp 239.7676bp 34.3646bp}{227.21}
+
+\Needspace{36.57bp}
+\SourceStrip{assets/pdf/p09.pdf}{46}{176.8290bp 180.9001bp 176.8335bp 51.9660bp}{110.26}
+
+\Needspace{36.57bp}
+\SourceStrip{assets/pdf/p09.pdf}{46}{176.8292bp 147.0272bp 176.8333bp 85.8389bp}{110.26}
+
+\Needspace{32.00bp}
+\SourceStrip{assets/pdf/p09.pdf}{46}{207.7224bp 117.1393bp 207.7265bp 119.8672bp}{42.05}
+
+\Needspace{32.00bp}
+\SourceStrip{assets/pdf/p09.pdf}{46}{152.7740bp 87.2514bp 152.7782bp 149.7551bp}{163.38}
+
+\Needspace{32.00bp}
+\SourceStrip{assets/pdf/p09.pdf}{46}{207.8667bp 57.3635bp 207.8709bp 179.6430bp}{41.73}
+
+\Needspace{31.47bp}
+\SourceStrip{assets/pdf/p09.pdf}{46}{7.9628bp 39.4142bp 86.5027bp 198.0739bp}{396.42}
+
+
+
+\Needspace{96.47bp}
+\subsubsection*{Оценка дисперсии шума: ковариация остатков}
+\SourceRef{P09}{47}
+\Needspace{43.47bp}
+\SourceStrip{assets/pdf/p09.pdf}{47}{7.9627bp 192.1189bp 189.2730bp 34.4934bp}{282.96}
+
+\Needspace{27.66bp}
+\SourceStrip{assets/pdf/p09.pdf}{47}{209.2760bp 163.5040bp 209.2802bp 77.4319bp}{38.62}
+
+\Needspace{30.80bp}
+\SourceStrip{assets/pdf/p09.pdf}{47}{150.3752bp 132.3431bp 150.3793bp 105.7524bp}{168.68}
+
+\Needspace{30.82bp}
+\SourceStrip{assets/pdf/p09.pdf}{47}{178.0029bp 102.4552bp 178.0070bp 135.6141bp}{107.67}
+
+\Needspace{30.82bp}
+\SourceStrip{assets/pdf/p09.pdf}{47}{166.1015bp 72.5673bp 166.1057bp 165.5020bp}{133.95}
+
+\Needspace{35.71bp}
+\SourceStrip{assets/pdf/p09.pdf}{47}{180.2376bp 39.4514bp 180.2418bp 194.1941bp}{102.74}
+
+
+
+\Needspace{97.74bp}
+\subsubsection*{Оценка дисперсии шума: считаем след}
+\SourceRef{P09}{48}
+\Needspace{44.74bp}
+\SourceStrip{assets/pdf/p09.pdf}{48}{7.9627bp 190.9663bp 168.0064bp 34.4934bp}{306.44}
+
+\Needspace{34.62bp}
+\SourceStrip{assets/pdf/p09.pdf}{48}{178.5605bp 161.0785bp 178.5646bp 73.5564bp}{106.44}
+
+\Needspace{39.25bp}
+\SourceStrip{assets/pdf/p09.pdf}{48}{173.9956bp 131.1906bp 173.9997bp 99.2501bp}{116.52}
+
+\Needspace{43.33bp}
+\SourceStrip{assets/pdf/p09.pdf}{48}{7.9628bp 101.3026bp 179.3665bp 125.4366bp}{293.90}
+
+
+
+\Needspace{84.70bp}
+\subsubsection*{Оценка дисперсии шума: след матрицы}
+\SourceRef{P09}{49}
+\Needspace{31.70bp}
+\SourceStrip{assets/pdf/p09.pdf}{49}{7.9627bp 202.9116bp 270.7512bp 34.3646bp}{193.01}
+
+\Needspace{27.47bp}
+\SourceStrip{assets/pdf/p09.pdf}{49}{7.9626bp 187.3978bp 188.1198bp 53.7057bp}{284.23}
+
+\Needspace{36.59bp}
+\SourceStrip{assets/pdf/p09.pdf}{49}{175.5015bp 165.4800bp 175.5059bp 67.3697bp}{113.20}
+
+\Needspace{36.59bp}
+\SourceStrip{assets/pdf/p09.pdf}{49}{175.5016bp 131.6071bp 175.5058bp 101.2426bp}{113.20}
+
+\Needspace{29.14bp}
+\SourceStrip{assets/pdf/p09.pdf}{49}{192.6935bp 100.2126bp 192.6977bp 139.3843bp}{75.24}
+
+\Needspace{32.10bp}
+\SourceStrip{assets/pdf/p09.pdf}{49}{183.7875bp 69.4222bp 183.7917bp 167.4946bp}{94.90}
+
+
+
+\Needspace{87.14bp}
+\subsubsection*{Оценка дисперсии шума: поправка}
+\SourceRef{P09}{50}
+\Needspace{34.14bp}
+\SourceStrip{assets/pdf/p09.pdf}{50}{7.9627bp 202.9116bp 63.0294bp 32.1575bp}{422.33}
+
+\Needspace{42.44bp}
+\SourceStrip{assets/pdf/p09.pdf}{50}{192.0041bp 171.9035bp 192.0082bp 55.6428bp}{76.76}
+
+\Needspace{42.64bp}
+\SourceStrip{assets/pdf/p09.pdf}{50}{178.1799bp 135.1182bp 178.1841bp 92.2441bp}{107.28}
+
+\Needspace{27.68bp}
+\SourceStrip{assets/pdf/p09.pdf}{50}{7.9628bp 120.9963bp 126.3023bp 119.9231bp}{352.48}
+
+\Needspace{43.85bp}
+\SourceStrip{assets/pdf/p09.pdf}{50}{197.2784bp 86.2740bp 197.2826bp 139.9927bp}{65.11}
+
+\Needspace{33.07bp}
+\SourceStrip{assets/pdf/p09.pdf}{50}{202.9059bp 57.2247bp 202.9101bp 178.8077bp}{52.69}
+
+
+
+\Needspace{81.20bp}
+\subsubsection*{Теорема Гаусса --- Маркова}
+\SourceRef{P09}{51}
+\Needspace{28.20bp}
+\SourceStrip{assets/pdf/p09.pdf}{51}{158.5859bp 192.7166bp 158.5904bp 47.7281bp}{150.55}
+
+\Needspace{30.34bp}
+\SourceStrip{assets/pdf/p09.pdf}{51}{165.9059bp 174.6289bp 165.9102bp 63.8832bp}{134.38}
+
+\Needspace{54.80bp}
+\SourceStrip{assets/pdf/p09.pdf}{51}{3.0000bp 114.1200bp 0.0000bp 99.3535bp}{463.00}
+
+\Needspace{46.28bp}
+\SourceStrip{assets/pdf/p09.pdf}{51}{17.9254bp 82.2883bp 211.6409bp 141.7831bp}{247.27}
+
+\textcolor[RGB]{51,51,179}{\textbullet{}} Наилучшая: минимальная ковариация в этом классе. \textcolor[RGB]{255,0,0}{Нормальность шума не требуется.}
+\par\smallskip
+
+
+\Needspace{105.00bp}
+\subsubsection*{Идея доказательства BLUE: ограничения}
+\SourceRef{P09}{52}
+\Needspace{52.00bp}
+\SourceStrip{assets/pdf/p09.pdf}{52}{7.9626bp 186.9112bp 34.1337bp 31.9736bp}{454.23}
+
+нужно:
+\par\smallskip
+\Needspace{27.66bp}
+\SourceStrip{assets/pdf/p09.pdf}{52}{191.2796bp 163.6761bp 191.2841bp 77.2599bp}{78.36}
+
+\Needspace{28.40bp}
+\SourceStrip{assets/pdf/p09.pdf}{52}{192.7396bp 133.3713bp 192.7438bp 106.8895bp}{75.13}
+
+\Needspace{28.20bp}
+\SourceStrip{assets/pdf/p09.pdf}{52}{169.7235bp 103.7416bp 169.7277bp 136.7032bp}{125.95}
+
+\Needspace{28.45bp}
+\SourceStrip{assets/pdf/p09.pdf}{52}{206.5291bp 73.8908bp 206.5332bp 166.3328bp}{44.69}
+
+\Needspace{30.45bp}
+\SourceStrip{assets/pdf/p09.pdf}{52}{180.5963bp 44.3534bp 180.6005bp 194.0561bp}{101.95}
+
+\Needspace{28.45bp}
+\SourceStrip{assets/pdf/p09.pdf}{52}{204.2944bp 14.6315bp 204.2986bp 225.5922bp}{49.62}
+
+
+
+\Needspace{81.45bp}
+\subsubsection*{Идея доказательства BLUE: разность матриц}
+\SourceRef{P09}{53}
+\Needspace{28.45bp}
+\SourceStrip{assets/pdf/p09.pdf}{53}{7.9627bp 204.4508bp 110.9356bp 35.7729bp}{369.44}
+
+\Needspace{30.97bp}
+\SourceStrip{assets/pdf/p09.pdf}{53}{180.1454bp 182.1562bp 180.1498bp 55.7843bp}{102.94}
+
+\Needspace{28.55bp}
+\SourceStrip{assets/pdf/p09.pdf}{53}{187.9366bp 148.7523bp 187.9408bp 91.3796bp}{85.74}
+
+\Needspace{29.34bp}
+\SourceStrip{assets/pdf/p09.pdf}{53}{187.7362bp 118.1453bp 187.7404bp 121.2676bp}{86.18}
+
+\Needspace{32.88bp}
+\SourceStrip{assets/pdf/p09.pdf}{53}{174.3429bp 88.9765bp 174.3471bp 147.2260bp}{115.75}
+
+\Needspace{32.88bp}
+\SourceStrip{assets/pdf/p09.pdf}{53}{202.9970bp 59.0885bp 203.0012bp 177.1139bp}{52.49}
+
+
+
+\Needspace{97.66bp}
+\subsubsection*{Идея доказательства BLUE: сравнение}
+\SourceRef{P09}{54}
+\Needspace{44.66bp}
+\SourceStrip{assets/pdf/p09.pdf}{54}{7.9627bp 193.3754bp 183.0891bp 32.1576bp}{289.79}
+
+\Needspace{31.03bp}
+\SourceStrip{assets/pdf/p09.pdf}{54}{152.0452bp 162.0470bp 152.0493bp 75.8383bp}{164.99}
+
+\Needspace{47.63bp}
+\SourceStrip{assets/pdf/p09.pdf}{54}{161.8617bp 117.1193bp 161.8659bp 105.7262bp}{143.31}
+
+\Needspace{34.47bp}
+\SourceStrip{assets/pdf/p09.pdf}{54}{147.3429bp 92.5564bp 147.3471bp 142.2085bp}{175.37}
+
+Разность ковариаций неотрицательно определена.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Границы теоремы BLUE}
+\SourceRef{P09}{55}
+\textcolor[RGB]{51,51,179}{\textbullet{}} Класс сравнения:\textbf{ линейные несмещённые} оценки.
+
+\textcolor[RGB]{51,51,179}{\textbullet{}} Смещённая оценка может иметь меньшую среднюю ошибку.
+
+\textcolor[RGB]{51,51,179}{\textbullet{}} Теорема не гарантирует правильность выбранного семейства.
+
+\textcolor[RGB]{51,51,179}{\textbullet{}} Качество на новых объектах проверяем на отложенных данных.
+\par\smallskip
+
+
+\Needspace{82.05bp}
+\subsubsection*{Если предположения нарушены}
+\SourceRef{P09}{56}
+\Needspace{29.05bp}
+\SourceStrip{assets/pdf/p09.pdf}{56}{17.9253bp 202.3417bp 264.1994bp 37.3324bp}{189.24}
+
+\Needspace{29.95bp}
+\SourceStrip{assets/pdf/p09.pdf}{56}{17.9254bp 180.6066bp 106.9442bp 58.2538bp}{362.85}
+
+\textcolor[RGB]{51,51,179}{\textbullet{}} Почти зависимые признаки: большой разброс коэффициентов.
+
+\textcolor[RGB]{51,51,179}{\textbullet{}} Проверяем признаки, модель и качество на отложенных данных.
+\par\smallskip
+
+
+\Needspace{120.89bp}
+\subsection{Работа с признаками}
+\SourceRef{P09}{57}
+\Needspace{67.89bp}
+\SourceStrip{assets/pdf/p09.pdf}{57}{3.9626bp 129.1200bp 0.0000bp 71.7325bp}{463.00}
+
+
+
+\Needspace{84.41bp}
+\subsubsection*{Линейность по параметрам}
+\SourceRef{P09}{58}
+\Needspace{31.41bp}
+\SourceStrip{assets/pdf/p09.pdf}{58}{7.9627bp 205.3305bp 33.0117bp 32.2115bp}{455.47}
+
+\Needspace{30.38bp}
+\SourceStrip{assets/pdf/p09.pdf}{58}{121.5377bp 182.5330bp 121.5421bp 55.9392bp}{232.35}
+
+\Needspace{51.43bp}
+\SourceStrip{assets/pdf/p09.pdf}{58}{167.4954bp 130.6058bp 167.4996bp 88.8001bp}{130.87}
+
+\Needspace{30.48bp}
+\SourceStrip{assets/pdf/p09.pdf}{58}{7.9628bp 110.9577bp 295.5874bp 127.4258bp}{165.59}
+
+\Needspace{34.16bp}
+\SourceStrip{assets/pdf/p09.pdf}{58}{146.7887bp 88.7243bp 146.7929bp 146.3256bp}{176.59}
+
+\Needspace{27.47bp}
+\SourceStrip{assets/pdf/p09.pdf}{58}{7.9628bp 68.5625bp 180.4049bp 172.5409bp}{292.75}
+
+
+
+\Needspace{194.70bp}
+\subsubsection*{Категориальные признаки. One-hot encoding}
+\SourceRef{P09}{59}
+\Needspace{141.70bp}
+\SourceStrip{assets/pdf/p09.pdf}{59}{7.9627bp 101.8143bp 33.5548bp 35.8268bp}{454.87}
+
+
+
+\Needspace{120.87bp}
+\subsection{Оценка качества регрессии}
+\SourceRef{P09}{60}
+\Needspace{67.87bp}
+\SourceStrip{assets/pdf/p09.pdf}{60}{3.9626bp 129.1200bp 0.0000bp 71.7535bp}{463.00}
+
+
+
+\Needspace{85.57bp}
+\subsubsection*{Полиномы разной степени}
+\SourceRef{P09}{61}
+\Needspace{32.57bp}
+\SourceStrip{assets/pdf/p09.pdf}{61}{7.9627bp 204.5168bp 96.9683bp 31.9736bp}{384.86}
+
+\Needspace{35.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{61}{161.8246bp 180.9352bp 161.8291bp 53.1169bp}{143.39}
+
+\Needspace{173.83bp}
+\SourceStrip{assets/pdf/p09.pdf}{61}{7.9627bp 22.2014bp 7.9748bp 79.9615bp}{463.00}
+
+кривая проходит через каждую.
+\par\smallskip
+
+
+\Needspace{80.68bp}
+\subsubsection*{Метрики качества: ответы и предсказания}
+\SourceRef{P09}{62}
+\Needspace{27.68bp}
+\SourceStrip{assets/pdf/p09.pdf}{62}{7.9627bp 205.3305bp 179.1487bp 35.5889bp}{294.14}
+
+\Needspace{42.13bp}
+\SourceStrip{assets/pdf/p09.pdf}{62}{7.9626bp 174.1200bp 135.2753bp 53.7057bp}{342.57}
+
+\Needspace{32.41bp}
+\SourceStrip{assets/pdf/p09.pdf}{62}{105.6766bp 144.0482bp 105.6808bp 92.5851bp}{267.37}
+
+\Needspace{30.16bp}
+\SourceStrip{assets/pdf/p09.pdf}{62}{7.9628bp 126.0615bp 287.8999bp 112.6047bp}{174.08}
+
+
+
+\Needspace{151.75bp}
+\subsubsection*{MSE, RMSE и MAE}
+\SourceRef{P09}{63}
+\Needspace{98.75bp}
+\SourceStrip{assets/pdf/p09.pdf}{63}{166.1587bp 131.4203bp 166.1629bp 45.1195bp}{133.83}
+
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{63}{177.5256bp 90.6670bp 177.5298bp 128.8938bp}{108.73}
+
+MSE сильнее реагирует на крупные промахи; RMSE измеряется в единицах ответа; MAE усредняет модуль ошибки.
+\par\smallskip
+
+
+\Needspace{104.26bp}
+\subsubsection*{Относительная ошибка: MAPE}
+\SourceRef{P09}{64}
+\Needspace{51.26bp}
+\SourceStrip{assets/pdf/p09.pdf}{64}{163.5969bp 174.4414bp 163.6014bp 45.1195bp}{139.48}
+
+\Needspace{30.51bp}
+\SourceStrip{assets/pdf/p09.pdf}{64}{17.9254bp 149.5241bp 306.1919bp 88.8275bp}{142.88}
+
+\textcolor[RGB]{51,51,179}{\textbullet{}} Ответы около нуля дают очень большой вес.
+\par\smallskip
+\Needspace{30.11bp}
+\SourceStrip{assets/pdf/p09.pdf}{64}{111.9151bp 114.4708bp 111.9193bp 124.2493bp}{253.60}
+
+
+
+\Needspace{92.21bp}
+\subsubsection*{Коэффициент детерминации}
+\SourceRef{P09}{65}
+\Needspace{39.21bp}
+\SourceStrip{assets/pdf/p09.pdf}{65}{7.9627bp 202.3582bp 238.2247bp 28.1169bp}{228.92}
+
+\Needspace{55.90bp}
+\SourceStrip{assets/pdf/p09.pdf}{65}{169.2046bp 162.8475bp 169.2090bp 52.5124bp}{127.10}
+
+\Needspace{64.46bp}
+\SourceStrip{assets/pdf/p09.pdf}{65}{17.9254bp 107.3112bp 218.1487bp 100.2890bp}{240.08}
+
+Если все ответы одинаковы, знаменатель нулевой.
+\par\smallskip
+
+
+\Needspace{88.01bp}
+\subsubsection*{Итоги}
+\SourceRef{P09}{66}
+\Needspace{35.01bp}
+\SourceStrip{assets/pdf/p09.pdf}{66}{12.0000bp 202.7417bp 180.0480bp 38.0000bp}{418.39}
+
+\Needspace{33.35bp}
+\SourceStrip{assets/pdf/p09.pdf}{66}{12.0000bp 182.8165bp 131.2808bp 58.0000bp}{463.00}
+
+\Needspace{33.42bp}
+\SourceStrip{assets/pdf/p09.pdf}{66}{12.0000bp 162.8912bp 133.9707bp 78.0000bp}{463.00}
+
+\Needspace{31.21bp}
+\SourceStrip{assets/pdf/p09.pdf}{66}{12.0000bp 142.9659bp 100.3468bp 98.0000bp}{463.00}
+
+\Needspace{34.53bp}
+\SourceStrip{assets/pdf/p09.pdf}{66}{12.0000bp 123.0406bp 165.5125bp 118.0000bp}{441.64}
+
+\Needspace{33.81bp}
+\SourceStrip{assets/pdf/p09.pdf}{66}{12.0000bp 103.1152bp 144.2322bp 138.0000bp}{463.00}
+
+
+
+\clearpage
+\section{Рукописный конспект}
+\label{src:n04}
+\SourceFile{lec2\_МЛ1.md}{N04}
+\subsection*{Общий вид}
+\noindent Исходное расположение записей. Далее приведены увеличенные фрагменты; соседние фрагменты перекрываются по краям.\par
+\SourceOverview{assets/drawings/n04.pdf}
+\clearpage
+\subsection*{Фрагмент 1.1}
+\SourceRef{N04}{1.1}
+\SourceTile{assets/drawings/n04.pdf}{0.0000bp 1129.7202bp 160.5983bp 0.0000bp}
+\clearpage
+\subsection*{Фрагмент 2.1}
+\SourceRef{N04}{2.1}
+\SourceTile{assets/drawings/n04.pdf}{52.3346bp 0.0000bp 0.0000bp 1641.0001bp}
+\clearpage

@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "all_85_original_files_byte_identical": {
+      "passed": true,
+      "details": []
+    },
+    "all_929_source_pages_accounted_for": {
+      "passed": true,
+      "details": 929
+    },
+    "all_original_math_and_text_geometry_unchanged": {
+      "passed": true,
+      "details": []
+    },
+    "all_original_PDF_images_and_resolutions_unchanged": {
+      "passed": true,
+      "details": []
+    },
+    "every_original_PDF_text_line_accounted_for": {
+      "passed": true,
+      "details": []
+    },
+    "all_vector_fragments_have_valid_complete_clips": {
+      "passed": true,
+      "details": []
+    },
+    "all_63_PNGs_used": {
+      "passed": true,
+      "details": []
+    },
+    "all_10_notes_used": {
+      "passed": true,
+      "details": null
+    },
+    "all_8173_handwritten_scene_elements_exported": {
+      "passed": true,
+      "details": {
+        "elements": 8173,
+        "freehand_strokes": 8123,
+        "issues": []
+      }
+    },
+    "all_standalone_PNG_captions_present_in_final_PDF": {
+      "passed": true,
+      "details": []
+    },
+    "all_13_chapters_in_final_bookmarks": {
+      "passed": true,
+      "details": [
+        [
+          1,
+          "О материалах",
+          2
+        ],
+        [
+          1,
+          "1 Обзор задач машинного обучения",
+          6
+        ],
+        [
+          2,
+          "1.1 Обзор задач машинного обучения",
+          6
+        ],
+        [
+          3,
+          "Задача Регрессии",
+          8
+        ],
+        [
+          3,
+          "Задача Классификации",
+          23
+        ]
+      ]
+    },
+    "final_PDF_no_replacement_characters": {
+      "passed": true,
+      "details": null
+    },
+    "final_PDF_no_unresolved_source_refs": {
+      "passed": true,
+      "details": null
+    },
+    "final_compilation_no_missing_glyphs": {
+      "passed": true,
+      "details": []
+    }
+  },
+  "issues": [],
+  "final_pdf": {
+    "pages": 341,
+    "bytes": 62112552,
+    "bookmarks": 88
+  },
+  "typesetting_warnings": []
+}

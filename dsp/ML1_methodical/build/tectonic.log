@@ -1,0 +1,7 @@
+
+thread 'main' (2) panicked at src/config.rs:154:18:
+called `Result::unwrap()` on an `Err` value: failed to create directory `/home/misha/.cache/tectonic/bundles/hashes` or one of its parents
+
+Caused by:
+    Read-only file system (os error 30)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

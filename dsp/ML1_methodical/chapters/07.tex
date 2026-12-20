@@ -1,0 +1,904 @@
+\chapter{Статистика 2. Решающие деревья и GLM}
+\label{lec:7}
+{\small\color{muted}2026-09-27\par\smallskip
+\noindent\textbullet\enspace Статистика 2\par\smallskip
+\noindent\textbullet\enspace Решающие деревья\par\smallskip}
+\section{Решающие деревья}
+\label{src:p03}
+\SourceFile{decision\_trees\_complete.pdf}{P03}
+\Needspace{116.98bp}
+\subsubsection*{Сведения об источнике}
+\SourceRef{P03}{1}
+\Needspace{63.98bp}
+\SourceStrip{assets/pdf/p03.pdf}{1}{17.8430bp 143.6530bp 17.8420bp 64.3820bp}{461.32}
+
+Машинное обучение
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{2}
+Обозначения: данные и задача
+\par\smallskip
+\Needspace{34.00bp}
+\SourceStrip{assets/pdf/p03.pdf}{2}{23.8200bp 188.0564bp 141.9933bp 47.1360bp}{317.65}
+
+\Needspace{31.32bp}
+\SourceStrip{assets/pdf/p03.pdf}{2}{23.8200bp 170.7746bp 153.5499bp 66.8394bp}{304.90}
+
+\Needspace{51.43bp}
+\SourceStrip{assets/pdf/p03.pdf}{2}{23.8200bp 133.7136bp 116.0507bp 85.6927bp}{346.29}
+
+\Needspace{29.06bp}
+\SourceStrip{assets/pdf/p03.pdf}{2}{23.8200bp 115.7826bp 176.9023bp 123.8788bp}{279.11}
+
+\Needspace{27.49bp}
+\SourceStrip{assets/pdf/p03.pdf}{2}{23.8200bp 99.2165bp 83.4678bp 141.8724bp}{382.27}
+
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p03.pdf}{2}{17.8430bp 95.6370bp 27.0410bp 155.4810bp}{451.16}
+
+\Needspace{66.76bp}
+\SourceStrip{assets/pdf/p03.pdf}{2}{14.5220bp 36.0769bp 14.5230bp 168.8311bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{3}
+Обозначения: узлы, листья и разбиения
+\par\smallskip
+\Needspace{91.93bp}
+\SourceStrip{assets/pdf/p03.pdf}{3}{23.9490bp 117.7665bp 16.6596bp 64.9517bp}{455.88}
+
+--- лучше.
+\par\smallskip
+\Needspace{67.19bp}
+\SourceStrip{assets/pdf/p03.pdf}{3}{14.5220bp 52.4801bp 14.5230bp 152.0409bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{4}
+От чего отталкиваемся: линейная регрессия
+\par\smallskip
+\Needspace{51.02bp}
+\SourceStrip{assets/pdf/p03.pdf}{4}{179.7200bp 144.6285bp 179.7174bp 75.1437bp}{103.89}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{4}{27.8050bp 119.7720bp 262.7844bp 120.0758bp}{179.90}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{4}{27.8050bp 104.8280bp 296.7070bp 135.0198bp}{142.45}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{4}{27.8050bp 89.8840bp 258.9986bp 149.9638bp}{184.08}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{4}{27.8050bp 74.9400bp 253.1804bp 164.9078bp}{190.50}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{4}{27.8050bp 59.9960bp 173.3799bp 179.8508bp}{278.60}
+
+
+
+\Needspace{284.61bp}
+\SourceRef{P03}{5}
+\Needspace{231.61bp}
+\SourceStrip{assets/pdf/p03.pdf}{5}{6.5040bp 47.2730bp 20.8482bp 5.6966bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{6}
+Идея построения регрессионного дерева
+\par\smallskip
+\Needspace{27.49bp}
+\SourceStrip{assets/pdf/p03.pdf}{6}{17.8420bp 179.3525bp 47.0950bp 61.7364bp}{429.02}
+
+\Needspace{43.35bp}
+\SourceStrip{assets/pdf/p03.pdf}{6}{17.8420bp 146.6526bp 135.6984bp 80.0694bp}{331.20}
+
+\Needspace{48.05bp}
+\SourceStrip{assets/pdf/p03.pdf}{6}{59.0800bp 114.3687bp 59.0775bp 108.0924bp}{370.27}
+
+\Needspace{67.19bp}
+\SourceStrip{assets/pdf/p03.pdf}{6}{14.5220bp 53.9160bp 14.5230bp 150.6050bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{7}
+Регрессионное дерево: глубина 1
+\par\smallskip
+\Needspace{32.10bp}
+\SourceStrip{assets/pdf/p03.pdf}{7}{84.7410bp 199.7775bp 84.7255bp 37.1348bp}{313.62}
+
+\Needspace{215.33bp}
+\SourceStrip{assets/pdf/p03.pdf}{7}{26.1160bp 10.3270bp 26.1116bp 60.6186bp}{443.05}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{8}
+Регрессионное дерево: глубина 2
+\par\smallskip
+\Needspace{32.10bp}
+\SourceStrip{assets/pdf/p03.pdf}{8}{84.7410bp 199.7775bp 84.7255bp 37.1348bp}{313.62}
+
+\Needspace{215.33bp}
+\SourceStrip{assets/pdf/p03.pdf}{8}{26.1160bp 10.3270bp 26.1116bp 60.6186bp}{443.05}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{9}
+Регрессионное дерево: глубина 3
+\par\smallskip
+\Needspace{32.10bp}
+\SourceStrip{assets/pdf/p03.pdf}{9}{84.7410bp 199.7775bp 84.7255bp 37.1348bp}{313.62}
+
+\Needspace{215.33bp}
+\SourceStrip{assets/pdf/p03.pdf}{9}{26.1160bp 10.3270bp 26.1116bp 60.6186bp}{443.05}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{10}
+Регрессионное дерево: глубина 4
+\par\smallskip
+\Needspace{32.10bp}
+\SourceStrip{assets/pdf/p03.pdf}{10}{84.7410bp 199.7775bp 84.7255bp 37.1348bp}{313.62}
+
+\Needspace{215.33bp}
+\SourceStrip{assets/pdf/p03.pdf}{10}{26.1160bp 10.3270bp 26.1116bp 60.6186bp}{443.05}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{11}
+Регрессионное дерево: глубина 5
+\par\smallskip
+\Needspace{32.10bp}
+\SourceStrip{assets/pdf/p03.pdf}{11}{84.7410bp 199.7775bp 84.7255bp 37.1348bp}{313.62}
+
+\Needspace{215.33bp}
+\SourceStrip{assets/pdf/p03.pdf}{11}{26.1160bp 10.3270bp 26.1116bp 60.6186bp}{443.05}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{12}
+Выбросы: дерево может выучить отдельные наблюдения
+\par\smallskip
+\Needspace{159.30bp}
+\SourceStrip{assets/pdf/p03.pdf}{12}{26.1200bp 56.6130bp 26.1174bp 65.0772bp}{443.04}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{13}
+Деревья --- рекордсмены в переобучении
+
+При различных векторах признаков можно построить дерево с одним объектом в каждом листе. Тогда обучающая ошибка классификации или MSE равна нулю.
+\par\smallskip
+\Needspace{67.64bp}
+\SourceStrip{assets/pdf/p03.pdf}{13}{14.5220bp 109.6600bp 14.5230bp 94.4460bp}{463.00}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{13}{27.8050bp 89.6170bp 57.5049bp 150.2308bp}{406.53}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{13}{27.8050bp 74.6730bp 144.2592bp 165.1748bp}{310.75}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{13}{27.8050bp 59.7290bp 52.0255bp 180.1188bp}{412.58}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{14}
+Решающее дерево в общем случае
+\par\smallskip
+\Needspace{30.88bp}
+\SourceStrip{assets/pdf/p03.pdf}{14}{165.9580bp 193.5934bp 165.9561bp 44.4203bp}{134.28}
+
+\Needspace{24.21bp}
+\SourceStrip{assets/pdf/p03.pdf}{14}{202.0270bp 182.7175bp 221.5386bp 61.3364bp}{33.10}
+
+\Needspace{62.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{14}{27.8050bp 126.6775bp 116.1216bp 82.3748bp}{341.82}
+
+\Needspace{127.31bp}
+\SourceStrip{assets/pdf/p03.pdf}{14}{68.9960bp 18.3420bp 68.9951bp 132.3255bp}{348.37}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{15}
+Почему обучение дерева целиком --- сложная задача
+\par\smallskip
+\Needspace{51.02bp}
+\SourceStrip{assets/pdf/p03.pdf}{15}{67.0170bp 140.8364bp 67.0093bp 78.9357bp}{352.75}
+
+Нужно совместно выбрать структуру, признаки и пороги всех узлов, ответы листьев.
+\par\smallskip
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{15}{27.8050bp 110.1430bp 106.0228bp 129.7048bp}{352.97}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{15}{27.8050bp 95.1990bp 121.3652bp 144.6488bp}{336.03}
+
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{15}{27.8050bp 80.2550bp 26.4516bp 159.5928bp}{440.81}
+
+решения об оптимальной глубине NP-полны.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{16}
+Жадное построение: выбираем лучший разрез сейчас
+\par\smallskip
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p03.pdf}{16}{17.8420bp 175.9705bp 304.6794bp 64.2148bp}{144.65}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{16}{25.8140bp 162.3340bp 216.6974bp 79.6214bp}{232.98}
+
+\Needspace{27.49bp}
+\SourceStrip{assets/pdf/p03.pdf}{16}{25.8140bp 146.9235bp 84.7328bp 94.1654bp}{378.67}
+
+\Needspace{29.13bp}
+\SourceStrip{assets/pdf/p03.pdf}{16}{25.8140bp 130.5520bp 127.4324bp 109.0468bp}{331.53}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{16}{25.8140bp 117.5020bp 200.2591bp 124.4534bp}{251.13}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{16}{25.8140bp 102.5580bp 189.0611bp 139.3974bp}{263.49}
+
+\Needspace{54.15bp}
+\SourceStrip{assets/pdf/p03.pdf}{16}{14.5220bp 57.7270bp 14.5230bp 158.7490bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{17}
+Функционал качества разбиения
+\par\smallskip
+\Needspace{43.33bp}
+\SourceStrip{assets/pdf/p03.pdf}{17}{130.7110bp 160.8415bp 130.7084bp 65.8989bp}{212.10}
+
+\Needspace{27.49bp}
+\SourceStrip{assets/pdf/p03.pdf}{17}{17.8430bp 145.5575bp 26.8499bp 95.5314bp}{451.37}
+
+\Needspace{34.67bp}
+\SourceStrip{assets/pdf/p03.pdf}{17}{143.9040bp 117.2005bp 143.9014bp 117.3858bp}{182.97}
+
+\Needspace{65.10bp}
+\SourceStrip{assets/pdf/p03.pdf}{17}{14.5220bp 52.2370bp 14.5230bp 154.1930bp}{463.00}
+
+
+
+\Needspace{294.39bp}
+\SourceRef{P03}{18}
+\Needspace{241.39bp}
+\SourceStrip{assets/pdf/p03.pdf}{18}{6.5040bp 41.6450bp 79.0539bp 5.6966bp}{406.26}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{19}
+Классификация: три меры неоднородности
+\par\smallskip
+\Needspace{47.99bp}
+\SourceStrip{assets/pdf/p03.pdf}{19}{170.9070bp 185.8647bp 170.9030bp 36.6574bp}{123.35}
+
+\Needspace{34.02bp}
+\SourceStrip{assets/pdf/p03.pdf}{19}{133.5890bp 155.0644bp 211.0674bp 80.1118bp}{120.21}
+
+\Needspace{51.09bp}
+\SourceStrip{assets/pdf/p03.pdf}{19}{132.5170bp 115.8234bp 128.9450bp 103.8848bp}{212.06}
+
+\Needspace{51.09bp}
+\SourceStrip{assets/pdf/p03.pdf}{19}{128.2840bp 76.5824bp 128.2799bp 143.1247bp}{217.46}
+
+\Needspace{78.14bp}
+\SourceStrip{assets/pdf/p03.pdf}{19}{14.5220bp 4.6690bp 14.5230bp 189.8060bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{20}
+Сравнение критериев для двух классов
+\par\smallskip
+\Needspace{164.31bp}
+\SourceStrip{assets/pdf/p03.pdf}{20}{26.1150bp 53.8910bp 26.1125bp 63.2625bp}{443.05}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{21}
+Регрессия: дисперсия и абсолютное отклонение
+\par\smallskip
+\Needspace{89.31bp}
+\SourceStrip{assets/pdf/p03.pdf}{21}{14.5220bp 124.2470bp 14.5230bp 59.9880bp}{463.00}
+
+\Needspace{89.77bp}
+\SourceStrip{assets/pdf/p03.pdf}{21}{14.5220bp 46.9850bp 14.5230bp 136.8340bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{22}
+Критерии остановки: размер и сложность
+\par\smallskip
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{22}{25.8140bp 169.8200bp 110.6555bp 72.1354bp}{350.05}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{22}{25.8140bp 154.8760bp 164.1148bp 87.0794bp}{291.03}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{22}{25.8140bp 139.9320bp 150.2169bp 102.0234bp}{306.37}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{22}{25.8140bp 124.9880bp 241.1755bp 116.9674bp}{205.96}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{22}{25.8140bp 110.0440bp 119.9706bp 131.9114bp}{339.77}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{22}{25.8140bp 95.1000bp 93.6892bp 146.8554bp}{368.78}
+
+\Needspace{44.98bp}
+\SourceStrip{assets/pdf/p03.pdf}{22}{25.8140bp 63.9044bp 22.2442bp 161.3368bp}{447.66}
+
+
+
+\Needspace{286.58bp}
+\SourceRef{P03}{23}
+\Needspace{233.58bp}
+\SourceStrip{assets/pdf/p03.pdf}{23}{6.5040bp 42.4321bp 14.5230bp 5.6966bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{24}
+Пропуски: сначала распознать кодирование
+\par\smallskip
+\Needspace{28.09bp}
+\SourceStrip{assets/pdf/p03.pdf}{24}{17.8420bp 178.4869bp 28.7239bp 62.0608bp}{449.30}
+
+описанием данных, а не самой константой.
+\par\smallskip
+\Needspace{125.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{24}{26.1220bp 59.4780bp 26.1162bp 92.5102bp}{443.04}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{25}
+Пропуски
+\par\smallskip
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{25}{25.8140bp 158.8390bp 18.7206bp 83.1164bp}{451.55}
+
+на train; дерево сможет отделить пропуски. Это эвристика: диапазон новых данных может измениться.
+\par\smallskip
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{25}{25.8140bp 119.9840bp 53.2311bp 121.9714bp}{413.45}
+
+результат получает дополнительную случайность.
+\par\smallskip
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{25}{25.8140bp 93.0850bp 37.6595bp 148.8704bp}{430.64}
+
+прогнозы.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{26}
+Пропуски: выбор разреза на известных значениях
+\par\smallskip
+\Needspace{31.55bp}
+\SourceStrip{assets/pdf/p03.pdf}{26}{17.8420bp 179.4315bp 45.9319bp 57.9808bp}{430.31}
+
+\Needspace{45.81bp}
+\SourceStrip{assets/pdf/p03.pdf}{26}{147.4460bp 144.6045bp 147.4429bp 79.8877bp}{175.15}
+
+\Needspace{102.62bp}
+\SourceStrip{assets/pdf/p03.pdf}{26}{14.5220bp 50.1030bp 14.5230bp 121.9270bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{27}
+Пропуски: дробные веса при обучении
+
+После выбора разреза оценим вероятности ветвей:
+\par\smallskip
+\Needspace{45.81bp}
+\SourceStrip{assets/pdf/p03.pdf}{27}{154.6790bp 149.1314bp 154.6764bp 75.3607bp}{159.18}
+
+\Needspace{41.62bp}
+\SourceStrip{assets/pdf/p03.pdf}{27}{17.8420bp 117.5294bp 40.6215bp 110.7624bp}{436.17}
+
+\Needspace{90.46bp}
+\SourceStrip{assets/pdf/p03.pdf}{27}{14.5220bp 44.1420bp 14.5230bp 139.0390bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{28}
+Пропуски: прогноз как смесь ответов ветвей
+
+Известный признак направляет объект в одну ветвь. При пропуске:
+\par\smallskip
+\Needspace{29.21bp}
+\SourceStrip{assets/pdf/p03.pdf}{28}{136.8440bp 165.4695bp 136.8358bp 74.0628bp}{198.57}
+
+\Needspace{92.70bp}
+\SourceStrip{assets/pdf/p03.pdf}{28}{104.9651bp 86.3954bp 104.9656bp 95.6269bp}{268.95}
+
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p03.pdf}{28}{143.4180bp 63.2544bp 143.3843bp 176.9308bp}{184.08}
+
+Для регрессии аналогично усредняем числовые прогнозы. Для классификации смешиваем вероятности, а не номера классов.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{29}
+Категории: разбиение множества значений
+\par\smallskip
+\Needspace{32.48bp}
+\SourceStrip{assets/pdf/p03.pdf}{29}{17.8420bp 162.5124bp 228.9552bp 74.0578bp}{228.25}
+
+\Needspace{32.10bp}
+\SourceStrip{assets/pdf/p03.pdf}{29}{136.1320bp 141.4355bp 136.1179bp 95.4768bp}{200.15}
+
+\Needspace{45.36bp}
+\SourceStrip{assets/pdf/p03.pdf}{29}{27.8050bp 89.6960bp 44.6519bp 135.2068bp}{420.72}
+
+разбиений.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{30}
+Категории: когда можно заменить перебор сортировкой
+\par\smallskip
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{30}{27.8050bp 164.4820bp 18.5512bp 75.3658bp}{449.53}
+
+Джини и энтропии достаточно проверить соседние границы этого порядка.
+\par\smallskip
+\Needspace{28.86bp}
+\SourceStrip{assets/pdf/p03.pdf}{30}{27.8050bp 137.5830bp 65.5845bp 102.2648bp}{397.61}
+
+\Needspace{61.69bp}
+\SourceStrip{assets/pdf/p03.pdf}{30}{133.8530bp 87.7780bp 133.8268bp 122.3280bp}{205.19}
+
+\Needspace{27.56bp}
+\SourceStrip{assets/pdf/p03.pdf}{30}{17.8430bp 69.1635bp 256.9062bp 171.8628bp}{197.39}
+
+
+
+\Needspace{261.48bp}
+\SourceRef{P03}{31}
+\Needspace{208.48bp}
+\SourceStrip{assets/pdf/p03.pdf}{31}{6.5040bp 71.4480bp 38.9900bp 5.6966bp}{450.49}
+
+
+
+\Needspace{284.84bp}
+\SourceRef{P03}{32}
+\Needspace{231.84bp}
+\SourceStrip{assets/pdf/p03.pdf}{32}{6.5040bp 49.5650bp 26.1203bp 5.6966bp}{463.00}
+
+
+
+\Needspace{281.94bp}
+\SourceRef{P03}{33}
+\Needspace{228.94bp}
+\SourceStrip{assets/pdf/p03.pdf}{33}{6.5040bp 52.9160bp 39.0347bp 5.6966bp}{450.44}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{34}
+Итоги: от правил к обучаемой модели
+\par\smallskip
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{34}{25.8140bp 156.4480bp 60.9621bp 85.5074bp}{404.91}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{34}{25.8140bp 141.5040bp 105.3254bp 100.4514bp}{355.93}
+
+последовательность локальных задач.
+\par\smallskip
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{34}{25.8140bp 114.6040bp 252.8317bp 127.3514bp}{193.09}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{34}{25.8140bp 99.6610bp 72.6083bp 142.2944bp}{392.05}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{34}{25.8140bp 84.7170bp 17.8838bp 157.2384bp}{452.47}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{35}
+Приложение: вывод мер неоднородности
+\par\smallskip
+\Needspace{47.54bp}
+\SourceStrip{assets/pdf/p03.pdf}{35}{162.1860bp 149.3147bp 162.1800bp 73.6074bp}{142.61}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{35}{25.8140bp 125.7790bp 292.5925bp 116.1764bp}{149.19}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{35}{25.8140bp 110.8350bp 229.7982bp 131.1204bp}{218.52}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{35}{25.8140bp 95.8910bp 207.5716bp 146.0644bp}{243.05}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{35}{25.8140bp 80.9470bp 199.8705bp 161.0084bp}{251.56}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{35}{25.8140bp 66.0030bp 198.6252bp 175.9524bp}{252.93}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{36}
+Вывод: MSE
+\par\smallskip
+\Needspace{66.48bp}
+\SourceStrip{assets/pdf/p03.pdf}{36}{17.8430bp 157.9014bp 104.6700bp 47.8709bp}{365.46}
+
+\Needspace{47.99bp}
+\SourceStrip{assets/pdf/p03.pdf}{36}{156.8020bp 120.7267bp 156.7994bp 101.7954bp}{154.50}
+
+\Needspace{105.52bp}
+\SourceStrip{assets/pdf/p03.pdf}{36}{14.5220bp 21.1461bp 14.5230bp 148.2329bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{37}
+Вывод: MAE
+\par\smallskip
+\Needspace{47.99bp}
+\SourceStrip{assets/pdf/p03.pdf}{37}{174.6160bp 163.7518bp 174.6045bp 58.7704bp}{115.17}
+
+\Needspace{28.42bp}
+\SourceStrip{assets/pdf/p03.pdf}{37}{17.8430bp 146.3805bp 113.1121bp 93.8674bp}{356.14}
+
+\Needspace{43.40bp}
+\SourceStrip{assets/pdf/p03.pdf}{37}{91.4420bp 112.8034bp 91.4368bp 113.8704bp}{298.81}
+
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p03.pdf}{37}{17.8430bp 92.8784bp 52.4029bp 147.3058bp}{423.16}
+
+\Needspace{47.99bp}
+\SourceStrip{assets/pdf/p03.pdf}{37}{129.4240bp 55.1507bp 129.4199bp 167.3714bp}{214.95}
+
+При чётном размере выборки минимум может достигаться на целом отрезке.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{38}
+Вывод: ошибка классификации
+\par\smallskip
+\Needspace{27.56bp}
+\SourceStrip{assets/pdf/p03.pdf}{38}{17.8420bp 179.9345bp 213.8687bp 61.0918bp}{244.90}
+
+\Needspace{47.99bp}
+\SourceStrip{assets/pdf/p03.pdf}{38}{111.4330bp 141.3647bp 110.2344bp 81.1574bp}{255.99}
+
+\Needspace{40.70bp}
+\SourceStrip{assets/pdf/p03.pdf}{38}{124.6460bp 113.0614bp 124.6434bp 116.0638bp}{225.50}
+
+\Needspace{65.53bp}
+\SourceStrip{assets/pdf/p03.pdf}{38}{14.5220bp 53.0430bp 14.5230bp 152.9990bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{39}
+Вывод: log loss и энтропия
+\par\smallskip
+\Needspace{28.42bp}
+\SourceStrip{assets/pdf/p03.pdf}{39}{17.8420bp 194.2914bp 148.8882bp 45.9564bp}{316.64}
+
+\Needspace{47.99bp}
+\SourceStrip{assets/pdf/p03.pdf}{39}{135.1010bp 156.5638bp 135.0984bp 65.9584bp}{202.41}
+
+\Needspace{29.07bp}
+\SourceStrip{assets/pdf/p03.pdf}{39}{17.8430bp 135.1750bp 223.6775bp 104.4854bp}{234.07}
+
+\Needspace{42.46bp}
+\SourceStrip{assets/pdf/p03.pdf}{39}{97.6690bp 101.9164bp 97.6622bp 125.6083bp}{285.07}
+
+\Needspace{32.04bp}
+\SourceStrip{assets/pdf/p03.pdf}{39}{17.8430bp 79.5685bp 72.2859bp 157.3954bp}{401.21}
+
+\Needspace{42.46bp}
+\SourceStrip{assets/pdf/p03.pdf}{39}{163.8330bp 46.8184bp 163.8304bp 180.7053bp}{138.97}
+
+Это минимальная средняя log loss постоянного вероятностного прогноза в узле.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{40}
+Вывод: Brier score и индекс Джини
+\par\smallskip
+\Needspace{27.49bp}
+\SourceStrip{assets/pdf/p03.pdf}{40}{17.8420bp 211.9805bp 177.8838bp 29.1084bp}{284.63}
+
+\Needspace{39.51bp}
+\SourceStrip{assets/pdf/p03.pdf}{40}{158.2820bp 180.5574bp 158.2794bp 49.6398bp}{151.23}
+
+\Needspace{24.13bp}
+\SourceStrip{assets/pdf/p03.pdf}{40}{200.6590bp 170.0684bp 235.0620bp 74.0655bp}{19.68}
+
+\Needspace{47.54bp}
+\SourceStrip{assets/pdf/p03.pdf}{40}{122.6840bp 124.6987bp 146.9195bp 98.2234bp}{203.07}
+
+\Needspace{42.46bp}
+\SourceStrip{assets/pdf/p03.pdf}{40}{189.4160bp 96.8384bp 121.4864bp 130.6864bp}{157.48}
+
+\Needspace{42.46bp}
+\SourceStrip{assets/pdf/p03.pdf}{40}{139.3790bp 63.5994bp 139.3774bp 163.9254bp}{192.96}
+
+\Needspace{67.19bp}
+\SourceStrip{assets/pdf/p03.pdf}{40}{14.5220bp 4.7420bp 14.5230bp 199.7791bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{41}
+Почему оптимизация потомков не увеличивает риск
+\par\smallskip
+\Needspace{30.93bp}
+\SourceStrip{assets/pdf/p03.pdf}{41}{17.8420bp 178.4245bp 138.3714bp 59.5504bp}{328.25}
+
+\Needspace{43.08bp}
+\SourceStrip{assets/pdf/p03.pdf}{41}{130.0400bp 144.4648bp 130.0370bp 82.5023bp}{213.59}
+
+\Needspace{29.06bp}
+\SourceStrip{assets/pdf/p03.pdf}{41}{17.8420bp 122.5836bp 68.3375bp 117.0778bp}{405.57}
+
+оптимальные ответы листьев, отсутствие штрафа за сложность в этом неравенстве.
+\par\smallskip
+\Needspace{67.29bp}
+\SourceStrip{assets/pdf/p03.pdf}{41}{14.5220bp 52.5931bp 14.5230bp 151.8359bp}{463.00}
+
+
+
+\Needspace{314.74bp}
+\SourceRef{P03}{42}
+\Needspace{261.74bp}
+\SourceStrip{assets/pdf/p03.pdf}{42}{6.5040bp 17.8262bp 17.6764bp 5.6966bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{43}
+Выбор глубины по кросс-валидации
+\par\smallskip
+\Needspace{177.58bp}
+\SourceStrip{assets/pdf/p03.pdf}{43}{26.1150bp 60.5300bp 26.1162bp 44.6100bp}{443.05}
+
+Здесь допускаются листья из одного объекта. Глубину выбираем по пяти фолдам внутри train; test не участвует. Результаты относятся к этому эксперименту, а не задают универсальную оптимальную глубину.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P03}{44}
+Обрезка: штраф за число листьев
+\par\smallskip
+\Needspace{28.41bp}
+\SourceStrip{assets/pdf/p03.pdf}{44}{17.8420bp 188.1737bp 260.7174bp 52.0844bp}{193.18}
+
+\Needspace{47.79bp}
+\SourceStrip{assets/pdf/p03.pdf}{44}{122.8840bp 153.2244bp 122.8559bp 69.4739bp}{229.41}
+
+\Needspace{40.69bp}
+\SourceStrip{assets/pdf/p03.pdf}{44}{17.8420bp 119.7235bp 28.2158bp 109.4094bp}{449.86}
+
+\Needspace{67.79bp}
+\SourceStrip{assets/pdf/p03.pdf}{44}{14.5220bp 65.2850bp 14.5230bp 138.6830bp}{463.00}
+
+Силу штрафа выбираем по CV. Обрезка удаляет ветви, но не заменяет корневой разрез другим.
+\par\smallskip
+
+
+\section{Обобщённая модель линейной регрессии}
+\label{src:p04}
+\SourceFile{glm\_complete 1.pdf}{P04}
+\Needspace{130.61bp}
+\subsubsection*{Сведения об источнике}
+\SourceRef{P04}{1}
+\Needspace{77.61bp}
+\SourceStrip{assets/pdf/p04.pdf}{1}{17.8430bp 132.7350bp 17.8420bp 62.9510bp}{461.32}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P04}{2}
+Вспомним простую линейную регрессию с норм. шумом
+\par\smallskip
+\Needspace{42.04bp}
+\SourceStrip{assets/pdf/p04.pdf}{2}{17.8420bp 194.3565bp 277.7756bp 33.5545bp}{174.35}
+
+\Needspace{80.68bp}
+\SourceStrip{assets/pdf/p04.pdf}{2}{14.5220bp 128.1010bp 14.5230bp 64.0500bp}{463.00}
+
+\textbf{Итог}
+\par\smallskip
+\Needspace{59.26bp}
+\SourceStrip{assets/pdf/p04.pdf}{2}{17.8430bp 66.3795bp 251.1877bp 145.9314bp}{203.70}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P04}{3}
+Пуассоновское распределение
+\par\smallskip
+\Needspace{106.26bp}
+\SourceStrip{assets/pdf/p04.pdf}{3}{16.7460bp 144.1089bp 47.1017bp 31.6710bp}{463.00}
+
+Условия:
+\par\smallskip
+\Needspace{27.49bp}
+\SourceStrip{assets/pdf/p04.pdf}{3}{25.8140bp 113.0975bp 159.0139bp 127.9914bp}{296.66}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p04.pdf}{3}{25.8140bp 98.6200bp 296.1093bp 143.3354bp}{145.31}
+
+\Needspace{27.49bp}
+\SourceStrip{assets/pdf/p04.pdf}{3}{17.8430bp 83.2095bp 129.7634bp 157.8794bp}{337.75}
+
+Примеры:
+\par\smallskip
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p04.pdf}{3}{25.8140bp 50.8000bp 317.7281bp 191.1554bp}{121.44}
+
+\Needspace{26.53bp}
+\SourceStrip{assets/pdf/p04.pdf}{3}{25.8140bp 35.8560bp 252.7221bp 206.0994bp}{193.21}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P04}{4}
+События разной интенсивности
+
+Интенсивность может зависеть от каких-то факторов.
+\par\smallskip
+\Needspace{42.26bp}
+\SourceStrip{assets/pdf/p04.pdf}{4}{17.8420bp 174.9960bp 141.9562bp 52.7104bp}{324.29}
+
+\Needspace{42.19bp}
+\SourceStrip{assets/pdf/p04.pdf}{4}{17.8420bp 145.1706bp 128.3199bp 82.5984bp}{339.35}
+
+\Needspace{81.28bp}
+\SourceStrip{assets/pdf/p04.pdf}{4}{14.5219bp 79.7260bp 14.5231bp 111.8710bp}{463.00}
+
+\Needspace{27.49bp}
+\SourceStrip{assets/pdf/p04.pdf}{4}{17.8429bp 62.6055bp 211.8853bp 178.4834bp}{247.09}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P04}{5}
+Определимся с требованиями
+\par\smallskip
+\Needspace{58.08bp}
+\SourceStrip{assets/pdf/p04.pdf}{5}{17.8420bp 179.8185bp 41.6736bp 33.5647bp}{435.01}
+
+\Needspace{80.83bp}
+\SourceStrip{assets/pdf/p04.pdf}{5}{14.5219bp 115.9150bp 14.5231bp 76.0970bp}{463.00}
+
+\Needspace{79.33bp}
+\SourceStrip{assets/pdf/p04.pdf}{5}{17.8419bp 51.4400bp 245.4783bp 142.6944bp}{210.01}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P04}{6}
+Случай бинарной классификации
+\par\smallskip
+\Needspace{42.26bp}
+\SourceStrip{assets/pdf/p04.pdf}{6}{17.8420bp 192.9280bp 294.7825bp 34.7774bp}{155.57}
+
+\Needspace{42.19bp}
+\SourceStrip{assets/pdf/p04.pdf}{6}{17.8420bp 163.1026bp 146.3024bp 64.6654bp}{319.50}
+
+\Needspace{55.20bp}
+\SourceStrip{assets/pdf/p04.pdf}{6}{14.5219bp 121.5690bp 14.5231bp 93.9380bp}{463.00}
+
+\Needspace{27.49bp}
+\SourceStrip{assets/pdf/p04.pdf}{6}{17.8429bp 104.4484bp 212.5428bp 136.6405bp}{246.37}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P04}{7}
+Определимся с требованиями
+\par\smallskip
+\Needspace{81.62bp}
+\SourceStrip{assets/pdf/p04.pdf}{7}{17.8420bp 158.4905bp 151.3267bp 33.5647bp}{313.95}
+
+\Needspace{73.10bp}
+\SourceStrip{assets/pdf/p04.pdf}{7}{14.5221bp 100.4299bp 14.5229bp 98.6700bp}{463.00}
+
+\Needspace{101.48bp}
+\SourceStrip{assets/pdf/p04.pdf}{7}{17.8430bp 15.8894bp 117.8240bp 158.1795bp}{350.94}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P04}{8}
+Бинарный таргет
+\par\smallskip
+\Needspace{201.34bp}
+\SourceStrip{assets/pdf/p04.pdf}{8}{19.5050bp 36.5470bp 19.5149bp 49.0510bp}{463.00}
+
+
+
+\Needspace{321.35bp}
+\SourceRef{P04}{9}
+\Needspace{268.35bp}
+\SourceStrip{assets/pdf/p04.pdf}{9}{6.5040bp 8.5760bp 12.0461bp 5.6966bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P04}{10}
+Свойства GLM
+\par\smallskip
+\Needspace{73.04bp}
+\SourceStrip{assets/pdf/p04.pdf}{10}{17.8420bp 165.0475bp 116.0525bp 34.7774bp}{352.89}
+
+\Needspace{43.54bp}
+\SourceStrip{assets/pdf/p04.pdf}{10}{17.8420bp 128.1370bp 169.3470bp 98.4118bp}{294.05}
+
+\Needspace{69.20bp}
+\SourceStrip{assets/pdf/p04.pdf}{10}{25.8140bp 76.3104bp 104.4301bp 126.9973bp}{356.92}
+
+Частные случаи:
+\par\smallskip
+\Needspace{66.07bp}
+\SourceStrip{assets/pdf/p04.pdf}{10}{25.8140bp 8.8365bp 151.8921bp 197.3074bp}{304.52}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P04}{11}
+Асимпт. доверительные интервалы в GLM
+\par\smallskip
+\Needspace{29.14bp}
+\SourceStrip{assets/pdf/p04.pdf}{11}{17.8420bp 204.8165bp 191.1567bp 34.7774bp}{269.98}
+
+\Needspace{42.00bp}
+\SourceStrip{assets/pdf/p04.pdf}{11}{156.2830bp 175.3144bp 156.2835bp 52.6283bp}{155.64}
+
+Для преобразованного ожидаемого таргета
+\par\smallskip
+\Needspace{66.30bp}
+\SourceStrip{assets/pdf/p04.pdf}{11}{17.8420bp 106.3091bp 157.8784bp 99.6243bp}{306.72}
+
+Для ожидаемого таргета
+\par\smallskip
+\Needspace{80.57bp}
+\SourceStrip{assets/pdf/p04.pdf}{11}{17.8430bp 28.2944bp 20.0554bp 164.7173bp}{458.87}
+
+

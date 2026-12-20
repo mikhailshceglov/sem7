@@ -1,0 +1,89 @@
+\selectlanguage *{russian}
+\contentsline {chapter}{О материалах}{i}{chapter*.1}%
+\contentsline {chapter}{\numberline {1}Обзор задач машинного обучения}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Обзор задач машинного обучения}{1}{section.1.1}%
+\contentsline {subsection}{Задача Регрессии}{3}{subsection*.3}%
+\contentsline {subsection}{Задача Классификации}{18}{subsection*.4}%
+\contentsline {subsection}{Задача Кластеризации}{19}{subsection*.5}%
+\contentsline {subsection}{А теперь решим задачу сами}{20}{subsection*.6}%
+\contentsline {subsection}{Оценка качества классификации}{30}{subsection*.7}%
+\contentsline {subsection}{Примеры применения ML в реальной жизни}{33}{subsection*.8}%
+\contentsline {subsection}{Примеры применения DL моделей в реальной жизни}{35}{subsection*.9}%
+\contentsline {section}{\numberline {1.2}Рукописный конспект}{40}{section.1.2}%
+\contentsline {chapter}{\numberline {2}Линейная регрессия и основы оптимизации}{45}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Линейная регрессия и основы оптимизации}{45}{section.2.1}%
+\contentsline {subsection}{Линейная регрессия}{47}{subsection*.10}%
+\contentsline {subsection}{Оптимизация: GD и SGD}{51}{subsection*.11}%
+\contentsline {subsection}{Свойства оценки МНК}{56}{subsection*.12}%
+\contentsline {subsection}{Работа с признаками}{64}{subsection*.13}%
+\contentsline {subsection}{Оценка качества регрессии}{65}{subsection*.14}%
+\contentsline {section}{\numberline {2.2}Рукописный конспект}{68}{section.2.2}%
+\contentsline {chapter}{\numberline {3}Логистическая регрессия и классификация}{71}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Логистическая регрессия и классификация}{71}{section.3.1}%
+\contentsline {subsection}{Задача классификации}{72}{subsection*.15}%
+\contentsline {subsection}{Правдоподобие и обучение}{77}{subsection*.16}%
+\contentsline {subsection}{Калибровка вероятностей}{88}{subsection*.17}%
+\contentsline {subsection}{Пропуски в данных}{94}{subsection*.18}%
+\contentsline {subsection}{Метрики классификации}{95}{subsection*.19}%
+\contentsline {chapter}{\numberline {4}Регуляризация в линейных моделях}{99}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Регуляризация в линейных моделях}{99}{section.4.1}%
+\contentsline {subsection}{Регуляризация в линейных моделях}{100}{subsection*.20}%
+\contentsline {section}{\numberline {4.2}Рукописный конспект}{111}{section.4.2}%
+\contentsline {chapter}{\numberline {5}Статистические свойства линейных моделей}{116}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Статистические свойства линейных моделей}{116}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Рукописный конспект}{135}{section.5.2}%
+\contentsline {chapter}{\numberline {6}Статистические свойства моделей}{144}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Стат гипотезы и ОБОБЩ линрег}{144}{section.6.1}%
+\contentsline {subsection}{Проверка гипотез: записи с доски}{144}{subsection*.21}%
+\contentsline {subsection}{Значим ли признак?}{147}{subsection*.22}%
+\contentsline {subsection}{Пример: AB-тест}{148}{subsection*.23}%
+\contentsline {subsection}{Обобщённая модель линейной регрессии}{149}{subsection*.24}%
+\contentsline {subsection}{Асимптотические доверительные интервалы в GLM}{153}{subsection*.25}%
+\contentsline {chapter}{\numberline {7}Статистика 2. Решающие деревья и GLM}{154}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Решающие деревья}{154}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Обобщённая модель линейной регрессии}{169}{section.7.2}%
+\contentsline {chapter}{\numberline {8}Статистические гипотезы}{175}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Рукописный конспект}{176}{section.8.1}%
+\contentsline {chapter}{\numberline {9}Градиентный бустинг и XGBoost}{181}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Градиентный бустинг}{181}{section.9.1}%
+\contentsline {subsection}{Бустинг}{182}{subsection*.26}%
+\contentsline {subsection}{Градиентный бустинг}{184}{subsection*.27}%
+\contentsline {subsection}{Классификация}{187}{subsection*.28}%
+\contentsline {subsection}{XGBoost}{189}{subsection*.29}%
+\contentsline {subsection}{Обзор LightGBM}{192}{subsection*.30}%
+\contentsline {subsection}{Обзор CatBoost}{193}{subsection*.31}%
+\contentsline {section}{\numberline {9.2}Вывод XGBoost}{193}{section.9.2}%
+\contentsline {chapter}{\numberline {10}Работа с признаками, ансамбли и обучение без учителя}{196}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Работа с признаками и обучение без учителя}{196}{section.10.1}%
+\contentsline {subsection}{Важность признаков: PFI и SHAP}{208}{subsection*.32}%
+\contentsline {subsection}{Стекинг и блендинг}{213}{subsection*.33}%
+\contentsline {section}{\numberline {10.2}SHAP\_value\_TreeSHAP}{250}{section.10.2}%
+\contentsline {chapter}{\numberline {11}Продвинутые темы классического ML. Временные ряды}{254}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Продвинутые темы классического ML}{254}{section.11.1}%
+\contentsline {subsection}{Понижение размерности}{254}{subsection*.34}%
+\contentsline {subsection}{Как выбрать схему валидации}{261}{subsection*.35}%
+\contentsline {subsection}{Несбалансированные данные}{265}{subsection*.36}%
+\contentsline {subsection}{Подбор гиперпараметров}{268}{subsection*.37}%
+\contentsline {subsection}{Анализ времени до события}{272}{subsection*.38}%
+\contentsline {subsection}{Дополнительные материалы}{277}{subsection*.39}%
+\contentsline {section}{\numberline {11.2}Временные Ряды}{280}{section.11.2}%
+\contentsline {subsection}{Постановка задачи}{281}{subsection*.40}%
+\contentsline {subsection}{Базовые модели}{283}{subsection*.41}%
+\contentsline {subsection}{Признаки}{284}{subsection*.42}%
+\contentsline {subsection}{Построение прогноза}{293}{subsection*.43}%
+\contentsline {subsection}{Прямая стратегия}{296}{subsection*.44}%
+\contentsline {subsection}{Гибридная стратегия}{298}{subsection*.45}%
+\contentsline {subsection}{Несколько рядов}{300}{subsection*.46}%
+\contentsline {subsection}{Оценка качества прогнозирования}{306}{subsection*.47}%
+\contentsline {subsection}{Кросс-валидация: расширяющееся окно}{310}{subsection*.48}%
+\contentsline {subsection}{Декомпозиция временных рядов}{311}{subsection*.49}%
+\contentsline {subsection}{STL-декомпозиция: идея LOESS}{312}{subsection*.50}%
+\contentsline {chapter}{\numberline {12}Нейронные сети}{314}{chapter.12}%
+\contentsline {section}{\numberline {12.1}Нейронные сети}{314}{section.12.1}%
+\contentsline {subsection}{Постановка задачи}{315}{subsection*.51}%
+\contentsline {subsection}{Функции активации}{320}{subsection*.52}%
+\contentsline {subsection}{Инициализация весов}{321}{subsection*.53}%
+\contentsline {chapter}{\numberline {13}BatchNorm, Dropout и оптимизация}{325}{chapter.13}%
+\contentsline {section}{\numberline {13.1}Рукописный конспект}{326}{section.13.1}%
+\contentsline {chapter}{\numberline {A}Главная страница курса}{333}{appendix.A}%
+\contentsline {chapter}{\numberline {B}Указатель источников}{335}{appendix.B}%

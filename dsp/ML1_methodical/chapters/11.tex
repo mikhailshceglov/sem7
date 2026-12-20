@@ -1,0 +1,1197 @@
+\chapter{Продвинутые темы классического ML. Временные ряды}
+\label{lec:11}
+{\small\color{muted}2026-11-24\par\smallskip
+\noindent\textbullet\enspace Продвинутые темы классического ML\par\smallskip
+\noindent\textbullet\enspace Временные ряды\par\smallskip
+\noindent\textbullet\enspace tsfresh\par\smallskip}
+\section{Продвинутые темы классического ML}
+\label{src:p01}
+\SourceFile{10\_ml\_advanced.pdf}{P01}
+\Needspace{65.00bp}
+\subsubsection*{Лекция 10.}
+\SourceRef{P01}{1}
+\textcolor[RGB]{165,74,80}{Продвинутые темы} \textcolor[RGB]{165,74,80}{классического ML}
+
+Станислав Михайлов
+
+2026
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Оглавление}
+\SourceRef{P01}{2}
+\textcolor[RGB]{165,74,80}{1.} Понижение размерности: PCA, t-SNE и UMAP
+
+\textcolor[RGB]{165,74,80}{2.} Выбор схемы валидации
+
+\textcolor[RGB]{165,74,80}{3.} Несбалансированные данные
+
+\textcolor[RGB]{165,74,80}{4.} Подбор гиперпараметров
+
+\textcolor[RGB]{165,74,80}{5.} Анализ времени до события
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsection{Понижение размерности}
+\SourceRef{P01}{3}
+\textcolor[RGB]{165,74,80}{\textbf{Понижение}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{размерности}}
+\par\smallskip
+
+
+\Needspace{81.43bp}
+\subsubsection*{Что потеряется на плоскости?}
+\SourceRef{P01}{4, 5, 6}
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p01.pdf}{6}{26.3460bp 212.1609bp 28.1528bp 28.0799bp}{440.54}
+
+показать все изображения на одном рисунке.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Для сжатия важно, насколько точно восстановятся пиксели.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Для карты интересно, останутся ли рядом похожие изображения.
+
+\textcolor[RGB]{165,74,80}{\textbf{Как}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{проверить}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{каждое}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{из}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{этих}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{требований?}} Для первого можно посчитать ошибку восстановления, для второго сравнить соседей до и после преобразования.
+\par\smallskip
+
+
+\Needspace{94.25bp}
+\subsubsection*{PCA: прямая через среднее}
+\SourceRef{P01}{7, 8, 9}
+\Needspace{41.25bp}
+\SourceStrip{assets/pdf/p01.pdf}{9}{26.3460bp 200.6059bp 117.2258bp 28.0201bp}{342.20}
+
+\Needspace{33.11bp}
+\SourceStrip{assets/pdf/p01.pdf}{9}{167.2160bp 174.9805bp 167.2204bp 61.0149bp}{131.49}
+
+\Needspace{43.96bp}
+\SourceStrip{assets/pdf/p01.pdf}{9}{26.3460bp 141.9540bp 54.7839bp 84.2169bp}{411.14}
+
+\Needspace{42.53bp}
+\SourceStrip{assets/pdf/p01.pdf}{9}{26.3460bp 112.0660bp 26.3387bp 115.3959bp}{442.54}
+
+
+
+\Needspace{314.27bp}
+\subsubsection*{Ошибка восстановления}
+\SourceRef{P01}{10}
+\Needspace{261.27bp}
+\SourceStrip{assets/pdf/p01.pdf}{10}{107.6910bp 76.1150bp 107.6870bp 23.2100bp}{381.06}
+
+Каждая серая линия соединяет наблюдение с его ортогональной проекцией. Длина отрезка даёт ошибку для одной точки.
+\par\smallskip
+
+
+\Needspace{162.98bp}
+\subsubsection*{Как выглядит главная компонента лица?}
+\SourceRef{P01}{11}
+\Needspace{109.98bp}
+\SourceStrip{assets/pdf/p01.pdf}{11}{2.5360bp 137.0050bp 2.5324bp 23.2107bp}{463.00}
+
+Слева среднее по 280 изображениям. Цвет на каждой из пяти осей показывает, в каких пикселях яркость растёт или падает при увеличении координаты. Знак оси можно поменять вместе со знаком координат.
+\par\smallskip
+
+
+\Needspace{277.21bp}
+\subsubsection*{Восстановление по первым компонентам}
+\SourceRef{P01}{12}
+\Needspace{224.21bp}
+\SourceStrip{assets/pdf/p01.pdf}{12}{56.8080bp 76.1100bp 56.8029bp 23.2107bp}{463.00}
+
+Числа над столбцами обозначают количество компонент. Все варианты получены из одного PCA на 512 фотографиях. Сравните контур ушей и детали глаз.
+\par\smallskip
+
+
+\Needspace{94.25bp}
+\subsubsection*{t-SNE: какие точки считаем соседями?}
+\SourceRef{P01}{13, 14}
+\Needspace{41.25bp}
+\SourceStrip{assets/pdf/p01.pdf}{14}{26.3460bp 200.6059bp 26.7992bp 28.0201bp}{442.04}
+
+\Needspace{46.91bp}
+\SourceStrip{assets/pdf/p01.pdf}{14}{102.3660bp 162.6622bp 102.3704bp 60.8338bp}{274.68}
+
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p01.pdf}{14}{26.3460bp 130.0860bp 40.3291bp 98.5999bp}{427.10}
+
+\Needspace{35.53bp}
+\SourceStrip{assets/pdf/p01.pdf}{14}{159.7700bp 107.0725bp 159.7744bp 126.7309bp}{147.93}
+
+Равномерное распределение по восьми соседям имеет perplexity 8. У реальной точки веса соседей различаются.
+\par\smallskip
+
+
+\Needspace{83.14bp}
+\subsubsection*{Как t-SNE размещает точки на карте}
+\SourceRef{P01}{15, 16, 17}
+\Needspace{30.14bp}
+\SourceStrip{assets/pdf/p01.pdf}{17}{26.3460bp 210.6669bp 27.7182bp 28.0201bp}{441.02}
+
+\Needspace{84.28bp}
+\SourceStrip{assets/pdf/p01.pdf}{17}{26.3460bp 140.9030bp 56.3963bp 48.7500bp}{409.36}
+
+На плоскости меньше места для соседей, чем в 64 измерениях. Тяжёлый хвост позволяет разместить умеренно похожие точки дальше друг от друга и оставить место ближайшим.
+\par\smallskip
+
+
+\Needspace{297.03bp}
+\subsubsection*{Что меняет perplexity?}
+\SourceRef{P01}{18}
+\Needspace{244.03bp}
+\SourceStrip{assets/pdf/p01.pdf}{18}{71.3290bp 76.1130bp 71.3252bp 23.2101bp}{463.00}
+
+Обе карты построены по тем же 1 437 изображениям. Выберите один цвет и проследите, какие его группы сохраняются при переходе от 8 к 80.
+\par\smallskip
+
+
+\Needspace{201.32bp}
+\subsubsection*{UMAP: граф в исходном пространстве}
+\SourceRef{P01}{19, 20}
+\Needspace{148.32bp}
+\SourceStrip{assets/pdf/p01.pdf}{20}{26.3460bp 100.7645bp 26.3456bp 30.8735bp}{442.54}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Как UMAP укладывает граф}
+\SourceRef{P01}{21, 22, 23}
+На плоскости вес пары убывает с расстоянием:
+\par\smallskip
+\Needspace{43.85bp}
+\SourceStrip{assets/pdf/p01.pdf}{23}{176.9790bp 177.8045bp 176.9834bp 48.4689bp}{109.93}
+
+В целевой функции с точностью до постоянной есть два слагаемых:
+\par\smallskip
+\Needspace{50.28bp}
+\SourceStrip{assets/pdf/p01.pdf}{23}{139.2130bp 122.2005bp 139.2174bp 98.2459bp}{193.32}
+
+Сильная связь притягивает концы ребра. Для слабосвязанных пар выгодна меньшая близость. На практике отталкивание оценивается по выборке пар.
+\par\smallskip
+\Needspace{54.82bp}
+\SourceStrip{assets/pdf/p01.pdf}{23}{26.3460bp 45.9530bp 40.5815bp 170.3769bp}{426.82}
+
+
+
+\Needspace{221.23bp}
+\subsubsection*{Граф соседей и плотность укладки}
+\SourceRef{P01}{24}
+\Needspace{168.23bp}
+\SourceStrip{assets/pdf/p01.pdf}{24}{2.5310bp 80.5780bp 2.5273bp 23.2098bp}{463.00}
+
+\Needspace{40.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{24}{26.3460bp 38.6988bp 40.9812bp 190.6749bp}{426.38}
+
+
+
+\Needspace{220.87bp}
+\subsubsection*{Три карты до раскраски}
+\SourceRef{P01}{25}
+\Needspace{167.87bp}
+\SourceStrip{assets/pdf/p01.pdf}{25}{2.5330bp 80.9310bp 2.5289bp 23.2102bp}{463.00}
+
+У каждого метода одинаковые 64 входных признака. Выберите группу, которая кажется обособленной. Какие цифры там окажутся?
+\par\smallskip
+
+
+\Needspace{221.23bp}
+\subsubsection*{Открываем метки цифр}
+\SourceRef{P01}{26}
+\Needspace{168.23bp}
+\SourceStrip{assets/pdf/p01.pdf}{26}{2.5310bp 80.5780bp 2.5273bp 23.2098bp}{463.00}
+
+Координаты остались прежними. Цвет используется только для проверки интерпретации. Рассмотрите области, в которых смешиваются разные цифры.
+\par\smallskip
+
+
+\Needspace{287.28bp}
+\subsubsection*{PCA, t-SNE и UMAP: что сравнивать}
+\SourceRef{P01}{27}
+\Needspace{234.28bp}
+\SourceStrip{assets/pdf/p01.pdf}{27}{26.3460bp 22.3630bp 33.1772bp 31.4139bp}{434.99}
+
+
+
+\Needspace{282.94bp}
+\subsubsection*{Куда попадут новые изображения?}
+\SourceRef{P01}{28}
+\Needspace{229.94bp}
+\SourceStrip{assets/pdf/p01.pdf}{28}{61.2800bp 76.1090bp 61.2766bp 23.2105bp}{463.00}
+
+\Needspace{40.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{28}{26.3460bp 34.2308bp 48.5264bp 195.1429bp}{418.05}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Как проверить сохранность соседства}
+\SourceRef{P01}{29, 30}
+У каждой точки берём десять ближайших соседей на карте. Если новый сосед занимал в исходном пространстве 80-е место, штраф выше, чем если он был 11-м. На этом строится trustworthiness: 1 означает отсутствие ложных соседей в первой десятке.
+\par\smallskip
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{30}{93.7420bp 161.0360bp 93.7380bp 90.0840bp}{293.73}
+
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{30}{99.7190bp 144.1919bp 99.7100bp 95.9891bp}{280.54}
+
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{30}{93.7420bp 140.3980bp 93.7380bp 110.7220bp}{293.73}
+
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{30}{99.7190bp 123.7039bp 100.5152bp 116.4771bp}{279.65}
+
+Первое обучение в ядре, с 0,003 3,070 4,109 Повторное обучение, с 0,003 2,955 0,966
+\par\smallskip
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{30}{93.7420bp 91.0680bp 93.7380bp 160.0520bp}{293.73}
+
+Замеры из одного запуска на CPU. Импорт библиотек исключён из замера. Время первого обучения UMAP зависит от компиляции и кэша Numba.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsection{Как выбрать схему валидации}
+\SourceRef{P01}{31}
+\textcolor[RGB]{165,74,80}{\textbf{Как}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{выбрать}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{схему}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{валидации}}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Что встретится модели после обучения?}
+\SourceRef{P01}{32, 33, 34}
+Сервис прогнозирует следующую покупку. В таблице одна строка на визит, у каждого клиента несколько визитов.
+
+\textcolor[RGB]{165,74,80}{1.} Завтра придёт\textbf{ новый}\textbf{ }\textbf{клиент}. Его строки должны целиком попасть в одну часть.
+
+\textcolor[RGB]{165,74,80}{2.} Завтра придёт\textbf{ знакомый}\textbf{ }\textbf{клиент}. Можем использовать его историю, известную к моменту прогноза.
+
+\textcolor[RGB]{165,74,80}{3.} Откроется\textbf{ новый}\textbf{ }\textbf{магазин}. Проверочную часть составят целые магазины.
+
+\textcolor[RGB]{165,74,80}{\textbf{Что}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{будет}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{единицей}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{разбиения}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{в}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{каждом}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{случае?}}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\Needspace{34.67bp}
+\SourceStrip{assets/pdf/p01.pdf}{36}{7.5040bp 228.3105bp 216.7728bp 6.2794bp}{253.11}
+
+\SourceRef{P01}{35, 36}
+\textbf{Holdout.} Обучаемся один раз. Проверяемся на отдельной части, соответствующей применению. Быстро, но редкому событию или небольшой группе может достаться слишком мало строк.
+\par\smallskip
+\Needspace{41.69bp}
+\SourceStrip{assets/pdf/p01.pdf}{36}{26.3460bp 158.3630bp 38.9718bp 69.8631bp}{428.60}
+
+строк за обучение.
+\par\smallskip
+\Needspace{51.68bp}
+\SourceStrip{assets/pdf/p01.pdf}{36}{154.4580bp 113.4157bp 154.4624bp 105.7641bp}{159.66}
+
+Формула усредняет ошибки объектов. Для AUC или F1 сначала решают, что именно оценивать: метрику отдельных фолдов или метрику объединённых прогнозов.
+\par\smallskip
+
+
+\Needspace{295.91bp}
+\subsubsection*{Где окажутся шесть положительных строк?}
+\SourceRef{P01}{37}
+\Needspace{242.91bp}
+\SourceStrip{assets/pdf/p01.pdf}{37}{70.5750bp 76.1110bp 70.5714bp 23.2105bp}{463.00}
+
+В примере первые 18 меток равны нулю, последние шесть равны единице. В трёх последовательных фолдах проверка содержит 0, 0 и 6 положительных. При стратификации получается 2, 2 и 2.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Стратификация и повторные разбиения}
+\SourceRef{P01}{38, 39, 40}
+\textcolor[RGB]{165,74,80}{\textbullet{}}\textbf{ }\textbf{StratifiedKFold} приближает долю каждого класса на фолде к исходной. Если положительных строк три, на пять фолдов их не хватит.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}}\textbf{ }\textbf{ShuffleSplit} несколько раз независимо выбирает проверочную часть заданного размера. Некоторые строки проверяются неоднократно, другие могут ни разу в неё не попасть.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}}\textbf{ }\textbf{RepeatedKFold} строит новое полное разбиение при каждом повторе. При двух повторах у каждой строки два отложенных прогноза.
+
+Разброс по фолдам полезен для сравнения разбиений. Обучающие выборки пересекаются, поэтому обычная формула стандартной ошибки для независимых измерений здесь неприменима.
+\par\smallskip
+
+
+\Needspace{107.38bp}
+\subsubsection*{Leave-One-Out и Leave-P-Out}
+\SourceRef{P01}{41, 42, 43}
+\Needspace{54.38bp}
+\SourceStrip{assets/pdf/p01.pdf}{43}{26.3460bp 188.6509bp 38.3287bp 28.0799bp}{429.31}
+
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{43}{26.3460bp 170.3180bp 82.8040bp 69.8631bp}{380.21}
+
+рассмотреть на малой выборке с дешёвой моделью, когда важен размер обучающей части.
+
+\textcolor[RGB]{165,74,80}{\textbf{Можно}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{ли}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{посчитать}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{ROC-AUC}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{внутри}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{LOO-фолда?}} Одна строка не образует пару из положительного и отрицательного объектов. Для MAE такой трудности нет: абсолютную ошибку можно посчитать для каждой строки.
+\par\smallskip
+
+
+\Needspace{235.10bp}
+\subsubsection*{Групповые разбиения}
+\SourceRef{P01}{44}
+\Needspace{182.10bp}
+\SourceStrip{assets/pdf/p01.pdf}{44}{26.3460bp 69.5860bp 38.3145bp 31.4539bp}{429.32}
+
+
+
+\Needspace{314.28bp}
+\subsubsection*{Можно ли угадать случайную метку клиента?}
+\SourceRef{P01}{45}
+\Needspace{261.28bp}
+\SourceStrip{assets/pdf/p01.pdf}{45}{84.9970bp 76.1090bp 84.9930bp 23.2102bp}{453.68}
+
+120 клиентов, по пять измерений с небольшим шумом. Случайная метка постоянна для клиента. Точность 1-NN равна 0,992 по строкам и 0,465 по клиентам. При первом разбиении модель часто узнаёт того же человека.
+\par\smallskip
+
+
+\Needspace{301.18bp}
+\subsubsection*{Прогноз из прошлого в будущее}
+\SourceRef{P01}{46}
+\Needspace{248.18bp}
+\SourceStrip{assets/pdf/p01.pdf}{46}{74.0610bp 76.1140bp 74.0569bp 23.2107bp}{463.00}
+
+Один столбец соответствует одному дню. Серое поле между обучением и проверкой оставляет время на появление меток. Скользящее окно дополнительно отбрасывает старую историю.
+\par\smallskip
+
+
+\Needspace{81.49bp}
+\subsubsection*{Когда заканчивается обучение по времени?}
+\SourceRef{P01}{47, 48, 49}
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{49}{26.3460bp 212.1609bp 29.2695bp 28.0201bp}{439.31}
+
+два дня. Хотим сделать первый проверочный прогноз 18 января.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Срез 15 января размечен к концу 17 января: его можно взять в обучение.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Срез 16 января требует наблюдений за 17 и 18 января. Утром 18-го ответ ещё неизвестен.
+\par\smallskip
+\Needspace{54.82bp}
+\SourceStrip{assets/pdf/p01.pdf}{49}{26.3460bp 113.5310bp 41.1534bp 102.7999bp}{426.19}
+
+
+
+\Needspace{228.25bp}
+\subsubsection*{OOF: откуда пришёл прогноз для строки?}
+\SourceRef{P01}{50, 51}
+\Needspace{175.25bp}
+\SourceStrip{assets/pdf/p01.pdf}{51}{26.3460bp 73.7930bp 45.8407bp 33.4600bp}{421.01}
+
+
+
+\Needspace{198.24bp}
+\subsubsection*{Вложенная проверка: что оценивает внешний фолд?}
+\SourceRef{P01}{52, 53}
+\Needspace{145.24bp}
+\SourceStrip{assets/pdf/p01.pdf}{53}{26.3460bp 101.1750bp 40.9689bp 33.2604bp}{426.39}
+
+
+
+\Needspace{65.00bp}
+\subsection{Несбалансированные данные}
+\SourceRef{P01}{54}
+\textcolor[RGB]{165,74,80}{\textbf{Несбалансированные}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{данные}}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Сколько из сигналов окажутся верными?}
+\SourceRef{P01}{55, 56, 57}
+За день прошло 10 000 транзакций. Из них 100 мошеннических. Модель обнаруживает 80\% мошеннических операций и подаёт ложный сигнал по 5\% обычных.
+\par\smallskip
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{57}{119.9630bp 181.3430bp 119.9590bp 69.7770bp}{235.83}
+
+Сигнал Пропуск
+\par\smallskip
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{57}{119.9630bp 160.7050bp 119.9590bp 90.4150bp}{235.83}
+
+Мошенничество 80 20 Обычная транзакция 495 9 405
+\par\smallskip
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{57}{119.9630bp 125.7210bp 119.9590bp 125.3990bp}{235.83}
+
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{57}{26.3460bp 105.6390bp 61.0041bp 134.5421bp}{404.27}
+
+accuracy составит 99\%, а пойманных событий будет ноль.
+\par\smallskip
+
+
+\Needspace{117.83bp}
+\subsubsection*{Почему precision зависит от доли событий}
+\SourceRef{P01}{58, 59, 60}
+\Needspace{64.83bp}
+\SourceStrip{assets/pdf/p01.pdf}{60}{26.3460bp 179.2435bp 38.4930bp 28.0201bp}{429.13}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p01.pdf}{60}{26.3460bp 161.0580bp 55.3394bp 79.1829bp}{410.53}
+
+precision вырастет с 13,9\% до 64\%.
+
+Для очереди проверок полезны PR-кривая, число сигналов за смену и precision
+\par\smallskip
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{60}{26.3460bp 119.2150bp 43.0514bp 120.9661bp}{424.09}
+
+доля положительного класса.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Выбор порога: цена ошибки и лимит проверок}
+\SourceRef{P01}{61, 62, 63}
+Предположим, пропуск мошенничества стоит 20 условных единиц, ложный сигнал стоит одну. Остальные решения стоят ноль. Для хорошо оценённой
+\par\smallskip
+\Needspace{63.10bp}
+\SourceStrip{assets/pdf/p01.pdf}{63}{26.3460bp 156.8996bp 136.0484bp 51.9301bp}{321.42}
+
+На размеченной валидации можно прямо сравнить пороги по стоимости
+\par\smallskip
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{63}{26.3460bp 126.5510bp 28.2252bp 113.6301bp}{440.46}
+
+отсутствии сигналов.
+
+Если команда может проверить только 100 операций, берём верхние 100 по ожидаемому выигрышу и оцениваем результат при таком же лимите.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Что меняет взвешенное обучение}
+\SourceRef{P01}{64, 65}
+У редкого класса мало слагаемых в средней функции потерь. Можно изменить
+\par\smallskip
+\Needspace{56.24bp}
+\SourceStrip{assets/pdf/p01.pdf}{65}{26.3460bp 174.6161bp 150.3884bp 40.4349bp}{305.59}
+
+\Needspace{41.69bp}
+\SourceStrip{assets/pdf/p01.pdf}{65}{26.3460bp 145.3789bp 60.9153bp 82.8471bp}{404.37}
+
+Порог меняет решение уже обученной модели. Веса могут изменить и саму границу, и порядок объектов. Сравниваем оба подхода на естественной доле классов: например, сколько из 100 истинных случаев попадут в первые 100 проверок.
+\par\smallskip
+
+
+\Needspace{258.86bp}
+\subsubsection*{Когда уменьшать или увеличивать класс}
+\SourceRef{P01}{66}
+\Needspace{205.86bp}
+\SourceStrip{assets/pdf/p01.pdf}{66}{26.3460bp 48.0660bp 32.0334bp 31.4539bp}{436.26}
+
+
+
+\Needspace{182.20bp}
+\subsubsection*{Один шаг SMOTE}
+\SourceRef{P01}{67, 68}
+\Needspace{129.20bp}
+\SourceStrip{assets/pdf/p01.pdf}{68}{26.3460bp 118.5940bp 38.5639bp 30.3681bp}{429.05}
+
+метода.
+
+\textcolor[RGB]{165,74,80}{\textbf{В}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{какой}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{момент}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{строить}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{соседей?}} После разбиения и только внутри обучающей части каждого фолда.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Один протокол для сравнения методов}
+\SourceRef{P01}{69, 70}
+\textcolor[RGB]{165,74,80}{1.} Разделить исходные наблюдения. Проверочные и тестовые части сохраняют рабочую частоту событий.
+
+\textcolor[RGB]{165,74,80}{2.} На обучающей части фолда оценить масштабы признаков. Здесь же вычислить веса или выполнить ресемплинг.
+
+\textcolor[RGB]{165,74,80}{3.} Сравнить исходную модель, веса и ресемплинг на тех же проверочных строках. Выбрать рабочий порог по стоимости или лимиту проверок.
+
+\textcolor[RGB]{165,74,80}{4.} На независимом тесте посчитать TP, FP, FN и стоимость при зафиксированном пороге.
+
+Если сделать oversampling до разбиения, копия транзакции может попасть и в обучение, и в проверку. При SMOTE утечка возникает и через соседа, использованного для синтеза точки.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P01}{71}
+\textcolor[RGB]{165,74,80}{Перерыв}
+
+10 минут
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsection{Подбор гиперпараметров}
+\SourceRef{P01}{72}
+\textcolor[RGB]{165,74,80}{\textbf{Подбор}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{гиперпараметров}}
+\par\smallskip
+
+
+\Needspace{107.82bp}
+\subsubsection*{На что тратится одна попытка?}
+\SourceRef{P01}{73, 74}
+\Needspace{54.82bp}
+\SourceStrip{assets/pdf/p01.pdf}{74}{26.3460bp 188.2509bp 35.1292bp 28.0799bp}{432.84}
+
+\Needspace{37.03bp}
+\SourceStrip{assets/pdf/p01.pdf}{74}{169.5480bp 160.2667bp 169.5523bp 72.1850bp}{126.34}
+
+В нашем опыте 24 конфигурации и три фолда: 72 обучения на метод. Одни и те же внутренние фолды уменьшают шум при сравнении конфигураций. Независимый тест ждёт до окончательного выбора.
+\par\smallskip
+
+
+\Needspace{81.61bp}
+\subsubsection*{Какие параметры задают ход бустинга?}
+\SourceRef{P01}{75, 76}
+\Needspace{28.61bp}
+\SourceStrip{assets/pdf/p01.pdf}{76}{164.5510bp 200.0974bp 164.5554bp 39.9751bp}{137.37}
+
+\Needspace{76.00bp}
+\SourceStrip{assets/pdf/p01.pdf}{76}{36.3090bp 125.4859bp 27.6560bp 71.6659bp}{430.09}
+
+\textcolor[RGB]{165,74,80}{\textbf{Что}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{случится}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{при}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{маленьком}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{шаге}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{и}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{20}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{деревьях?}} У модели может не хватить шагов даже для заметного уменьшения обучающей ошибки. Параметры взаимодействуют.
+\par\smallskip
+
+
+\Needspace{253.86bp}
+\subsubsection*{После какого дерева стоит остановиться?}
+\SourceRef{P01}{77}
+\Needspace{200.86bp}
+\SourceStrip{assets/pdf/p01.pdf}{77}{35.8040bp 76.1130bp 35.7997bp 23.2101bp}{463.00}
+
+Пунктиром показано обучение, сплошной линией проверка на одном внутреннем фолде. При глубине 3 и большом шаге обучающая ошибка продолжает падать после того, как проверочная прошла минимум.
+\par\smallskip
+
+
+\Needspace{196.56bp}
+\subsubsection*{Сетка или случайный поиск?}
+\SourceRef{P01}{78, 79}
+\Needspace{143.56bp}
+\SourceStrip{assets/pdf/p01.pdf}{79}{26.3460bp 105.4610bp 40.2697bp 30.4969bp}{427.16}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{На какой шкале предлагать значения?}
+\SourceRef{P01}{80, 81}
+У шага обучения переход с 0,02 до 0,04 и переход с 0,16 до 0,32 одинаковы в относительных величинах. При равномерном поиске по логарифму они получают одинаковый шанс.
+\par\smallskip
+\Needspace{27.68bp}
+\SourceStrip{assets/pdf/p01.pdf}{81}{164.1740bp 167.0655bp 164.1783bp 73.8481bp}{138.21}
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Для числа деревьев выбираем целые значения от 50 до 150.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Для глубины рассматриваем только 1, 2 и 3.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Для категориального выбора перечисляем варианты явно. Условный параметр стоит предлагать только там, где модель его использует.
+\par\smallskip
+
+
+\Needspace{107.82bp}
+\subsubsection*{Как Optuna выбирает следующую конфигурацию?}
+\SourceRef{P01}{82, 83, 84}
+\Needspace{54.82bp}
+\SourceStrip{assets/pdf/p01.pdf}{84}{26.3460bp 188.2509bp 32.2815bp 28.0799bp}{435.98}
+
+\textbf{Сэмплер} предлагает параметры следующей попытки: глубину, число деревьев и шаг обучения.
+
+\textbf{TPE} (Tree-structured Parzen Estimator) --- сэмплер, который учитывает прошлые результаты. Для значений параметра в лучших попытках он оценивает плотность
+\par\smallskip
+\Needspace{41.69bp}
+\SourceStrip{assets/pdf/p01.pdf}{84}{26.3460bp 104.5650bp 34.7379bp 123.6611bp}{433.27}
+
+\textcolor[RGB]{165,74,80}{\textbf{Когда}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{в}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{нашем}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{опыте}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{начинает}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{влиять}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{история?}} Первые шесть попыток случайны. Начиная с седьмой TPE использует накопленные оценки RMSE.
+\par\smallskip
+
+
+\Needspace{184.57bp}
+\subsubsection*{Как записать попытку в Optuna}
+\SourceRef{P01}{85}
+\Needspace{131.57bp}
+\SourceStrip{assets/pdf/p01.pdf}{85}{26.3460bp 109.3788bp 42.2832bp 37.4328bp}{424.94}
+
+\Needspace{52.38bp}
+\SourceStrip{assets/pdf/p01.pdf}{85}{26.3460bp 61.5578bp 78.8209bp 156.9848bp}{384.60}
+
+
+
+\Needspace{235.97bp}
+\subsubsection*{Куда ушли 24 попытки?}
+\SourceRef{P01}{86}
+\Needspace{182.97bp}
+\SourceStrip{assets/pdf/p01.pdf}{86}{15.8140bp 76.1140bp 15.8094bp 23.2101bp}{463.00}
+
+Шаг обучения отложен по логарифмической шкале. В Grid восемь разных пар шага и числа деревьев, каждую проверили при трёх глубинах. Площадь точки соответствует числу проверок пары.
+\par\smallskip
+
+
+\Needspace{296.61bp}
+\subsubsection*{Какая конфигурация была лучшей к этому моменту?}
+\SourceRef{P01}{87}
+\Needspace{243.61bp}
+\SourceStrip{assets/pdf/p01.pdf}{87}{71.0400bp 76.1060bp 71.0363bp 23.2104bp}{463.00}
+
+Высота ступени показывает минимальный RMSE среди уже завершённых попыток. Сетка перебирается в определённом порядке. Для случайного поиска и TPE зафиксирован seed.
+\par\smallskip
+
+
+\Needspace{228.14bp}
+\subsubsection*{Что показали 24 попытки на метод}
+\SourceRef{P01}{88, 89, 90}
+\Needspace{175.14bp}
+\SourceStrip{assets/pdf/p01.pdf}{90}{26.3460bp 73.8910bp 26.3239bp 33.4600bp}{442.56}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Pruning: сколько деревьев дать следующей попытке?}
+\SourceRef{P01}{91, 92, 93}
+В отдельном эксперименте все попытки идут по одному внутреннему фолду. Через каждые 20 деревьев сообщаем Optuna промежуточную ошибку.
+\par\smallskip
+\Needspace{25.98bp}
+\SourceStrip{assets/pdf/p01.pdf}{93}{146.4980bp 181.1098bp 146.5088bp 61.3428bp}{177.23}
+
+\Needspace{25.98bp}
+\SourceStrip{assets/pdf/p01.pdf}{93}{91.7060bp 166.1658bp 91.7275bp 76.2868bp}{298.20}
+
+При медианном правиле результат попытки сопоставляется с завершёнными запусками на том же шаге. В демо шесть попыток дошли до 120 деревьев, ещё шесть остановились на 20.
+
+\textbf{Почему}\textbf{ }\textbf{нужен}\textbf{ }\textbf{разогрев?} При малом шаге модель медленно улучшает прогноз. Слишком раннее решение позволит сэкономить время ценой пропущенной удачной конфигурации.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsection{Анализ времени до события}
+\SourceRef{P01}{94}
+\textcolor[RGB]{165,74,80}{\textbf{Анализ}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{времени}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{до}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{события}}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Кто отменит подписку за 30 дней?}
+\SourceRef{P01}{95, 96, 97}
+Анна оформила подписку и отменила её на 12-й день. Борис оформил подписку 17 дней назад и всё ещё платит.
+
+\textcolor[RGB]{165,74,80}{\textbf{Какую}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{метку}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{поставить}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{Борису}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{для}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{горизонта}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{30}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{дней?}} Пока метка неизвестна: мы не видели дни с 18-го по 30-й. Зато знаем, что первые 17 дней отмены не было.
+
+Такая же постановка встречается для времени до поломки, до второй покупки и до возврата долга. Для каждого объекта нужны начало отсчёта, определение события и дата окончания наблюдения.
+\par\smallskip
+
+
+\Needspace{81.49bp}
+\subsubsection*{Что лежит в целевой переменной}
+\SourceRef{P01}{98, 99}
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{99}{26.3460bp 212.1609bp 40.0175bp 28.0201bp}{427.44}
+
+цензурировании наблюдаем пару
+\par\smallskip
+\Needspace{27.68bp}
+\SourceStrip{assets/pdf/p01.pdf}{99}{149.0520bp 179.0205bp 149.0564bp 61.8931bp}{171.60}
+
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{99}{95.9830bp 167.3490bp 95.9790bp 83.7710bp}{288.78}
+
+\Needspace{28.05bp}
+\SourceStrip{assets/pdf/p01.pdf}{99}{144.1980bp 150.9049bp 204.1904bp 89.6761bp}{116.09}
+
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{99}{95.9830bp 146.7110bp 95.9790bp 104.4090bp}{288.78}
+
+Анна 12 1 Отмена произошла на 12-й день. Борис 17 0 Время до отмены больше 17 дней.
+\par\smallskip
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{99}{95.9830bp 111.7270bp 95.9790bp 139.3930bp}{288.78}
+
+Удалив всех активных, мы преимущественно оставим тех, кто успел отменить подписку. Записав Борису «ушёл на 17-й день», мы добавим вымышленное событие.
+\par\smallskip
+
+
+\Needspace{265.79bp}
+\subsubsection*{Четыре истории с разной длиной наблюдения}
+\SourceRef{P01}{100}
+\Needspace{212.79bp}
+\SourceStrip{assets/pdf/p01.pdf}{100}{47.1450bp 76.1090bp 47.1418bp 23.2102bp}{463.00}
+
+Время на графике отсчитывается от оформления каждой подписки. Кто оставался под наблюдением непосредственно перед шестым днём?
+\par\smallskip
+
+
+\Needspace{94.25bp}
+\subsubsection*{Кривая Каплана и Майера на четырёх людях}
+\SourceRef{P01}{101, 102}
+\Needspace{41.25bp}
+\SourceStrip{assets/pdf/p01.pdf}{102}{26.3460bp 200.6059bp 35.4832bp 28.0201bp}{432.45}
+
+\Needspace{56.05bp}
+\SourceStrip{assets/pdf/p01.pdf}{102}{178.2640bp 161.0006bp 178.2684bp 54.2189bp}{107.10}
+
+\Needspace{35.01bp}
+\SourceStrip{assets/pdf/p01.pdf}{102}{77.4170bp 131.7539bp 105.9015bp 102.5230bp}{298.32}
+
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{102}{71.4390bp 127.9600bp 71.4360bp 123.1600bp}{342.97}
+
+\Needspace{27.78bp}
+\SourceStrip{assets/pdf/p01.pdf}{102}{86.1680bp 111.6649bp 106.7481bp 129.1599bp}{287.73}
+
+\Needspace{27.78bp}
+\SourceStrip{assets/pdf/p01.pdf}{102}{86.1680bp 97.3189bp 106.7481bp 143.5059bp}{287.73}
+
+\Needspace{27.78bp}
+\SourceStrip{assets/pdf/p01.pdf}{102}{86.1680bp 82.9730bp 77.4622bp 157.8519bp}{320.06}
+
+\Needspace{27.78bp}
+\SourceStrip{assets/pdf/p01.pdf}{102}{86.1680bp 68.6270bp 106.7481bp 172.1979bp}{287.73}
+
+\Needspace{16.42bp}
+\SourceStrip{assets/pdf/p01.pdf}{102}{71.4390bp 64.2831bp 71.4360bp 186.8369bp}{342.97}
+
+
+
+\Needspace{289.73bp}
+\subsubsection*{Почему на третьем дне нет ступени?}
+\SourceRef{P01}{103}
+\Needspace{236.73bp}
+\SourceStrip{assets/pdf/p01.pdf}{103}{66.2850bp 76.1140bp 66.2808bp 23.2101bp}{463.00}
+
+На третьем дне закончилась история клиента Б. Плюс обозначает цензурирование: высота кривой сохраняется, число участников для следующего шага уменьшается.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Когда этой оценке можно доверять?}
+\SourceRef{P01}{104, 105, 106}
+По наблюдаемым объектам оцениваем, какая доля событий пришлась бы на всех, кто оставался бы в наблюдении. Для этого нужна сопоставимость их будущего риска.
+
+Например, выгрузка закрывается в один календарный день. Если подписки, оформленные в разные месяцы, различаются по риску ухода, стоит учесть когорту подключения.
+
+Если отслеживание пропадает именно у клиентов с высокой вероятностью ухода, цензурирование информативно. Оценка по оставшимся может завысить удержание. В конце кривой всегда проверяем, сколько объектов ещё под наблюдением.
+\par\smallskip
+
+
+\Needspace{309.27bp}
+\subsubsection*{Пример Rossi: время до первого повторного ареста}
+\SourceRef{P01}{107}
+\Needspace{256.27bp}
+\SourceStrip{assets/pdf/p01.pdf}{107}{79.1220bp 76.1150bp 79.1184bp 23.2103bp}{463.00}
+
+На обучении 324 участника, у 85 зарегистрирован повторный арест. Кривые для двух групп с 95\%-ми поточечными интервалами. Обе выше 0,5 до конца наблюдения: медиана по этим данным не достигнута.
+\par\smallskip
+
+
+\Needspace{94.69bp}
+\subsubsection*{Интенсивность и вероятность к сроку}
+\SourceRef{P01}{108, 109}
+\Needspace{41.69bp}
+\SourceStrip{assets/pdf/p01.pdf}{109}{26.3460bp 200.2059bp 30.0296bp 28.0201bp}{438.47}
+
+\Needspace{42.67bp}
+\SourceStrip{assets/pdf/p01.pdf}{109}{129.7269bp 166.1075bp 129.7314bp 61.2321bp}{214.27}
+
+\Needspace{76.66bp}
+\SourceStrip{assets/pdf/p01.pdf}{109}{26.3460bp 102.3190bp 35.5661bp 94.2301bp}{432.36}
+
+
+
+\Needspace{97.81bp}
+\subsubsection*{Модель пропорциональных интенсивностей Кокса}
+\SourceRef{P01}{110, 111}
+\Needspace{44.81bp}
+\SourceStrip{assets/pdf/p01.pdf}{111}{96.2270bp 190.1811bp 96.2314bp 35.2179bp}{288.23}
+
+\Needspace{41.25bp}
+\SourceStrip{assets/pdf/p01.pdf}{111}{26.3460bp 161.5939bp 44.1370bp 67.0321bp}{422.89}
+
+В Rossi при тех же финансовой помощи и опыте работы одна дополнительная предыдущая судимость связана с множителем интенсивности 1,105. 95\%-й
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p01.pdf}{111}{26.3460bp 119.3500bp 59.2346bp 120.8909bp}{406.23}
+
+
+
+\Needspace{296.61bp}
+\subsubsection*{Как различаются две кривые прогноза?}
+\SourceRef{P01}{112}
+\Needspace{243.61bp}
+\SourceStrip{assets/pdf/p01.pdf}{112}{71.0400bp 76.1060bp 71.0363bp 23.2104bp}{463.00}
+
+Два профиля с опытом работы и без финансовой помощи. Для одной и пяти предыдущих судимостей оценка вероятности события к 26-й неделе составляет 9,9\% и 14,4\%, к 52-й неделе 20,9\% и 29,6\%.
+\par\smallskip
+
+
+\Needspace{270.22bp}
+\subsubsection*{Какие пары можно сравнить?}
+\SourceRef{P01}{113, 114}
+\Needspace{217.22bp}
+\SourceStrip{assets/pdf/p01.pdf}{114}{26.3460bp 41.1520bp 44.7694bp 28.0799bp}{422.20}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Что проверять у модели времени до события}
+\SourceRef{P01}{115, 116, 117}
+\textcolor[RGB]{165,74,80}{\textbullet{}}\textbf{ }\textbf{Порядок.} На 108 отложенных наблюдениях Rossi C-index равен 0,598. Величина зависит от сравнимых пар и степени цензурирования.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}}\textbf{ }\textbf{Допущение}\textbf{ }\textbf{модели.} Для опыта работы тест пропорциональности
+\par\smallskip
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{117}{46.2720bp 170.3180bp 63.6143bp 69.8631bp}{379.39}
+
+времени. У этого признака постоянный эффект вызывает вопросы.
+\par\smallskip
+\Needspace{57.74bp}
+\SourceStrip{assets/pdf/p01.pdf}{117}{36.3090bp 117.7120bp 35.2978bp 95.9769bp}{421.65}
+
+\textcolor[RGB]{165,74,80}{\textbf{Могут}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{ли}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{модели}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{одинаково}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{упорядочить}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{клиентов,}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{но}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{дать}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{разное}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{число}} \textcolor[RGB]{165,74,80}{\textbf{ожидаемых}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{отмен?}}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Вопросы для проверки}
+\SourceRef{P01}{118}
+\textcolor[RGB]{165,74,80}{1.} В t-SNE появились три острова. Какой опыт поможет понять, насколько устойчиво это наблюдение?
+
+\textcolor[RGB]{165,74,80}{2.} На одного человека приходится пять записей. Что меняется при оценке на новых людях вместо новых записей?
+
+\textcolor[RGB]{165,74,80}{3.} Модель стала давать втрое больше сигналов. Какие числа нужны, чтобы оценить пользу при редком событии?
+
+\textcolor[RGB]{165,74,80}{4.} В каком месте протокола подбора используется тест?
+
+\textcolor[RGB]{165,74,80}{5.} Клиент активен в день выгрузки. Что именно мы узнали о его времени до отмены?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsection{Дополнительные материалы}
+\SourceRef{P01}{119}
+\textcolor[RGB]{165,74,80}{\textbf{Дополнительные}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{материалы}}
+\par\smallskip
+
+
+\Needspace{303.36bp}
+\subsubsection*{Сколько дисперсии объясняют две оси?}
+\SourceRef{P01}{120}
+\Needspace{250.36bp}
+\SourceStrip{assets/pdf/p01.pdf}{120}{75.4610bp 76.1140bp 75.4579bp 23.2101bp}{463.00}
+
+\Needspace{47.41bp}
+\SourceStrip{assets/pdf/p01.pdf}{120}{26.3460bp 34.6348bp 26.2784bp 188.4139bp}{442.61}
+
+
+
+\Needspace{120.14bp}
+\subsubsection*{UMAP: от расстояния до веса ребра}
+\SourceRef{P01}{121}
+\Needspace{67.14bp}
+\SourceStrip{assets/pdf/p01.pdf}{121}{26.3460bp 177.1581bp 52.3698bp 28.0201bp}{413.81}
+
+\Needspace{54.82bp}
+\SourceStrip{assets/pdf/p01.pdf}{121}{26.3460bp 131.9099bp 35.7329bp 84.4199bp}{432.17}
+
+\Needspace{41.25bp}
+\SourceStrip{assets/pdf/p01.pdf}{121}{26.3460bp 102.4219bp 34.5250bp 126.2041bp}{433.51}
+
+точек могут различаться.
+\par\smallskip
+
+
+\Needspace{107.89bp}
+\subsubsection*{Что именно штрафует trustworthiness?}
+\SourceRef{P01}{122}
+\Needspace{54.89bp}
+\SourceStrip{assets/pdf/p01.pdf}{122}{26.3460bp 188.2509bp 41.1702bp 28.0201bp}{426.17}
+
+\Needspace{52.26bp}
+\SourceStrip{assets/pdf/p01.pdf}{122}{119.2950bp 146.4526bp 119.2994bp 72.1961bp}{237.30}
+
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{122}{26.3460bp 124.1419bp 50.0383bp 116.0391bp}{416.38}
+
+смотрит на внесённые ложные связи. Сохранение шкалы расстояний между удалёнными группами в критерий не входит.
+\par\smallskip
+
+
+\Needspace{81.49bp}
+\subsubsection*{Bootstrap и проверка out-of-bag}
+\SourceRef{P01}{123}
+\Needspace{28.49bp}
+\SourceStrip{assets/pdf/p01.pdf}{123}{26.3460bp 212.1609bp 45.0734bp 28.0201bp}{421.86}
+
+объект останется вне одного такого набора:
+\par\smallskip
+\Needspace{50.40bp}
+\SourceStrip{assets/pdf/p01.pdf}{123}{164.5030bp 165.5052bp 164.5074bp 54.8309bp}{137.48}
+
+\Needspace{41.69bp}
+\SourceStrip{assets/pdf/p01.pdf}{123}{26.3460bp 131.2539bp 34.8343bp 96.9721bp}{433.17}
+
+Вероятность получена для независимого извлечения строк. Если строки одного пациента повторяются, нужен план проверки на уровне пациента.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Почему у двухуровневого подбора два цикла}
+\SourceRef{P01}{124}
+На каждом внутреннем фолде сравниваем конфигурации. Если у двух из них одинаковое истинное качество, то из-за шума оценок выиграет та, которой повезло больше. Чем больше вариантов пробуем, тем больше возможностей для такого выигрыша.
+
+На внешней проверке применяем уже выбранную для этого внешнего фолда конфигурацию. После оценки процедуры подбор можно запустить ещё раз на всей доступной обучающей выборке.
+
+Отдельный нетронутый тест тоже пригоден для независимой оценки, если данных достаточно и выбор завершён до его открытия.
+\par\smallskip
+
+
+\Needspace{151.57bp}
+\subsubsection*{Откуда у Кокса берутся коэффициенты}
+\SourceRef{P01}{125}
+\Needspace{98.57bp}
+\SourceStrip{assets/pdf/p01.pdf}{125}{26.3460bp 148.6836bp 26.3376bp 28.0201bp}{442.55}
+
+Берём произведение по наблюдаемым событиям и получаем частичное правдоподобие. Цензурированный объект входит в множества риска до конца своего наблюдения. Для совпадающих времён событий используют поправки, например Эфрона.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Где повторить материал}
+\SourceRef{P01}{126}
+\textcolor[RGB]{165,74,80}{\textbullet{}} t-SNE:\textcolor[RGB]{48,92,134}{ van der Maaten, Hinton (2008)};\textcolor[RGB]{48,92,134}{ эксперименты с интерпретацией карт}.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} UMAP:\textcolor[RGB]{48,92,134}{ построение графа и оптимизация};\textcolor[RGB]{48,92,134}{ параметры и визуальные примеры}.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Идеи для сравнения:\textcolor[RGB]{48,92,134}{ таблица на Хабре};\textcolor[RGB]{48,92,134}{ ноутбук Samuel Cortinhas}. Фотографии для примеров PCA взяты из материалов\textcolor[RGB]{48,92,134}{ ThetaHat}.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Валидация:\textcolor[RGB]{48,92,134}{ схемы разбиения в scikit-learn}. Дисбаланс:\textcolor[RGB]{48,92,134}{ ресемплинг и утечка}.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Подбор:\textcolor[RGB]{48,92,134}{ Bergstra и Bengio об эффективности случайного поиска};\textcolor[RGB]{48,92,134}{ сэмплеры и pruning} \textcolor[RGB]{48,92,134}{в Optuna}.
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Анализ времени:\textcolor[RGB]{48,92,134}{ разбор данных Rossi в lifelines};\textcolor[RGB]{48,92,134}{ метрики при цензурировании}.
+\par\smallskip
+
+
+\section{Временные Ряды}
+\label{src:n07}
+\SourceFile{Временные Ряды.md}{N07}
+
+
+\SourceImage{sources/images/i25.png}{I25}
+
+
+
+(с) Никита Волков\par\smallskip
+
+
+
+\Needspace{293.95bp}
+\subsection{Постановка задачи}
+\SourceImage{sources/images/i26.png}{I26}
+
+
+
+
+\SourceImage{sources/images/i27.png}{I27}
+
+
+
+
+\SourceImage{sources/images/i28.png}{I28}
+
+
+
+
+\Needspace{383.67bp}
+\subsection{Базовые модели}
+\SourceImage{sources/images/i29.png}{I29}
+
+ТФКП!!!\par\smallskip
+
+Как формировать признки?\par\smallskip
+
+
+
+\Needspace{410.25bp}
+\subsection{Признаки}
+\SourceImage{sources/images/i30.png}{I30}
+
+
+
+
+\SourceImage{sources/images/i31.png}{I31}
+
+
+
+
+\SourceImage{sources/images/i32.png}{I32}
+
+
+
+
+\SourceImage{sources/images/i33.png}{I33}
+
+
+
+
+\SourceImage{sources/images/i34.png}{I34}
+
+
+
+
+\SourceImage{sources/images/i35.png}{I35}
+
+
+
+\SourceImage{sources/images/i36.png}{I36}
+
+
+
+
+\SourceImage{sources/images/i37.png}{I37}
+
+
+
+
+\SourceImage{sources/images/i38.png}{I38}
+
+
+
+
+\textbf{Обучение моделей}\par\smallskip
+
+
+
+\Needspace{415.26bp}
+\subsection{Построение прогноза}
+\SourceImage{sources/images/i39.png}{I39}
+
+
+
+
+\SourceImage{sources/images/i40.png}{I40}
+
+
+
+
+\SourceImage{sources/images/i41.png}{I41}
+
+
+
+
+\Needspace{411.19bp}
+\subsection{Прямая стратегия}
+\SourceImage{sources/images/i42.png}{I42}
+
+
+
+
+\SourceImage{sources/images/i43.png}{I43}
+
+
+
+
+\SourceImage{sources/images/i44.png}{I44}
+
+
+
+
+
+\Needspace{424.82bp}
+\subsection{Гибридная стратегия}
+\SourceImage{sources/images/i45.png}{I45}
+
+
+
+
+\SourceImage{sources/images/i46.png}{I46}
+
+
+
+
+\SourceImage{sources/images/i47.png}{I47}
+
+
+
+\Needspace{418.21bp}
+\subsection{Несколько рядов}
+\SourceImage{sources/images/i48.png}{I48}
+
+
+
+
+\SourceImage{sources/images/i49.png}{I49}
+
+
+
+
+\SourceImage{sources/images/i50.png}{I50}
+
+
+
+\SourceImage{sources/images/i51.png}{I51}
+
+
+
+
+\SourceImage{sources/images/i52.png}{I52}
+
+
+
+
+\SourceImage{sources/images/i53.png}{I53}
+
+
+
+\SourceImage{sources/images/i54.png}{I54}
+
+
+
+\SourceImage{sources/images/i55.png}{I55}
+
+
+
+
+
+
+\Needspace{410.22bp}
+\subsection{Оценка качества прогнозирования}
+\SourceImage{sources/images/i56.png}{I56}
+
+
+
+
+\SourceImage{sources/images/i57.png}{I57}
+
+
+
+\SourceImage{sources/images/i58.png}{I58}
+
+
+
+\SourceImage{sources/images/i59.png}{I59}
+
+
+
+\Needspace{413.61bp}
+\subsection{Кросс-валидация: расширяющееся окно}
+\SourceImage{sources/images/i60.png}{I60}
+
+кросс валидация во временных рядах!\par\smallskip
+
+
+
+
+\Needspace{415.76bp}
+\subsection{Декомпозиция временных рядов}
+\SourceImage{sources/images/i61.png}{I61}
+
+
+
+\Needspace{418.91bp}
+\subsection{STL-декомпозиция: идея LOESS}
+\SourceImage{sources/images/i62.png}{I62}
+
+
+
+\medskip\hrule\medskip
+далее ноутбук\par\smallskip
+
+\SourceImage{sources/images/i63.png}{I63}
+
+
+tsfresh\par\smallskip

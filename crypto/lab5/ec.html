@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Калькулятор точек эллиптической кривой</title>
+<style>body{font:26px sans-serif;color:#142238;margin:32px}input,button{font:inherit;width:80px;padding:4px}button{width:auto}pre{font:25px/1.56 monospace}</style>
+<b>Калькулятор E₁₇(2, 2) · G = (5, 1) · q = 19</b><p>M <input id="msg" value="28"> d <input id="priv" value="7"> r <input id="nonce" value="3"> <button onclick="calc()">Вычислить</button></p><pre id="out"></pre>
+<script>
+function mod(x,p){return (x%p+p)%p}
+function inv(x,p){for(let i=1;i<p;i++)if(mod(i*x,p)==1)return i;throw Error()}
+function add(a,b){if(!a)return b;if(!b)return a;let [x,y]=a,[u,v]=b;if(x==u&&mod(y+v,17)==0)return null;let t=mod(x==u?(3*x*x+2)*inv(2*y,17):(v-y)*inv(u-x,17),17),z=mod(t*t-x-u,17);return [z,mod(t*(x-z)-y,17)]}
+function mul(n,g){let a=null;for(let i=0;i<n;i++)a=add(a,g);return a}
+function calc(){let G=[5,1],d=+priv.value,r=+nonce.value,m=+msg.value,Q=mul(d,G),P=mul(r,G),s=P[0]%19,t=(r*m+d*s)%19;let lines=['19G = O    2G = ('+mul(2,G)+')','Q = dG = ('+Q+')    P = rG = ('+P+')','S₁ = '+s+'    S₂ = '+t];for(let h of [m,m+2]){let v=inv(h%19||1,19),a=t*v%19,b=mod(-s*v,19),T=add(mul(a,G),mul(b,Q));lines.push('','M = '+h+'    v = '+v+'    A = '+a+'    B = '+b,'T = ('+T+')    V = '+T[0]+'    '+(T[0]==s?'Подпись верна':'Подпись неверна'))}out.textContent=lines.join('\n')}calc()</script>

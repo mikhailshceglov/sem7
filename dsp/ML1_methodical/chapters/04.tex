@@ -1,0 +1,562 @@
+\chapter{Регуляризация в линейных моделях}
+\label{lec:4}
+\section{Регуляризация в линейных моделях}
+\label{src:p11}
+\SourceFile{04\_regs.pdf}{P11}
+\Needspace{65.00bp}
+\subsubsection*{Лекция 4.}
+\SourceRef{P11}{1}
+\textcolor[RGB]{165,74,80}{Регуляризация в} \textcolor[RGB]{165,74,80}{линейных моделях}
+
+Броиловский Антон
+
+по мотивам лекции Никиты Волкова
+
+2026
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{План}
+\SourceRef{P11}{2}
+1. Повторение
+
+2. Линейная регрессия с L2-регуляризацией (Ridge)
+
+3. Линейная регрессия с L1-регуляризацией (Lasso)
+
+4. Elastic Net
+\par\smallskip
+
+
+\Needspace{287.85bp}
+\subsubsection*{Повторение}
+\SourceRef{P11}{3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}
+\Needspace{234.85bp}
+\SourceStrip{assets/pdf/p11.pdf}{15}{18.2200bp 22.1470bp 13.8797bp 30.1229bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsection{Регуляризация в линейных моделях}
+\subsubsection*{Регуляризация в линейных}
+\SourceRef{P11}{16}
+\textcolor[RGB]{165,74,80}{\textbf{моделях}}
+\par\smallskip
+
+
+\Needspace{115.63bp}
+\subsubsection*{L2-регуляризация. Ridge regression.}
+\SourceRef{P11}{17, 18, 19, 20, 21, 22}
+\Needspace{62.63bp}
+\SourceStrip{assets/pdf/p11.pdf}{22}{26.3460bp 180.7790bp 230.3966bp 28.4799bp}{217.26}
+
+\textbf{Множество}\textbf{ }\textbf{моделей:}
+\par\smallskip
+\Needspace{32.97bp}
+\SourceStrip{assets/pdf/p11.pdf}{22}{138.6380bp 140.4300bp 138.6347bp 95.6969bp}{194.60}
+
+\textbf{Цель:}
+\par\smallskip
+\Needspace{35.84bp}
+\SourceStrip{assets/pdf/p11.pdf}{22}{130.2870bp 72.5475bp 130.7683bp 160.9817bp}{212.50}
+
+\Needspace{48.84bp}
+\SourceStrip{assets/pdf/p11.pdf}{22}{36.3090bp 36.5425bp 257.7334bp 185.2039bp}{176.09}
+
+Уже видите проблему?
+\par\smallskip
+
+
+\Needspace{293.73bp}
+\SourceRef{P11}{23, 24, 25}
+\Needspace{240.73bp}
+\SourceStrip{assets/pdf/p11.pdf}{25}{26.3460bp 19.8590bp 35.0686bp 28.0799bp}{432.91}
+
+
+
+\Needspace{297.22bp}
+\SourceRef{P11}{26, 27}
+\Needspace{244.22bp}
+\SourceStrip{assets/pdf/p11.pdf}{27}{26.3460bp 16.6950bp 46.1494bp 28.0799bp}{420.67}
+
+
+
+\Needspace{95.83bp}
+\SourceRef{P11}{28, 29, 30, 31, 32, 33}
+\Needspace{42.83bp}
+\SourceStrip{assets/pdf/p11.pdf}{33}{26.3460bp 198.7119bp 70.4980bp 28.4799bp}{393.79}
+
+Тогда можем переписать модель в следующем виде:
+\par\smallskip
+\Needspace{30.97bp}
+\SourceStrip{assets/pdf/p11.pdf}{33}{146.8950bp 160.8925bp 146.8940bp 77.0489bp}{176.37}
+
+Давайте выпишем оптимизационный функционал с учетом свободного
+\par\smallskip
+\Needspace{49.60bp}
+\SourceStrip{assets/pdf/p11.pdf}{33}{26.3460bp 109.2888bp 127.9254bp 111.7759bp}{330.39}
+
+\Needspace{70.77bp}
+\SourceStrip{assets/pdf/p11.pdf}{33}{26.3460bp 53.8110bp 74.8542bp 148.0719bp}{388.98}
+
+\Needspace{59.14bp}
+\SourceStrip{assets/pdf/p11.pdf}{33}{119.5180bp 9.6265bp 120.0159bp 202.7939bp}{236.26}
+
+
+
+\Needspace{85.78bp}
+\SourceRef{P11}{34, 35, 36, 37}
+\Needspace{32.78bp}
+\SourceStrip{assets/pdf/p11.pdf}{37}{26.3460bp 210.6669bp 310.3592bp 25.6349bp}{128.99}
+
+\Needspace{41.16bp}
+\SourceStrip{assets/pdf/p11.pdf}{37}{103.4650bp 181.4964bp 103.4623bp 47.2069bp}{272.26}
+
+Мы пришли к исходной задаче для центрированных таргетов и признаков без свободного коэффициента:
+\par\smallskip
+\Needspace{35.84bp}
+\SourceStrip{assets/pdf/p11.pdf}{37}{150.3590bp 119.4425bp 150.3553bp 114.0867bp}{168.72}
+
+То есть, мы можем решать исходную задачу, если центрируем данные и таргеты!
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p11.pdf}{37}{26.3460bp 80.3610bp 140.2338bp 159.8799bp}{316.80}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P11}{38}
+Решим задачу:
+\par\smallskip
+\Needspace{35.98bp}
+\SourceStrip{assets/pdf/p11.pdf}{38}{79.7160bp 185.1254bp 80.2090bp 48.2750bp}{324.15}
+
+\Needspace{31.56bp}
+\SourceStrip{assets/pdf/p11.pdf}{38}{141.2860bp 151.4445bp 144.7609bp 85.9608bp}{184.91}
+
+\Needspace{31.13bp}
+\SourceStrip{assets/pdf/p11.pdf}{38}{167.1190bp 129.8519bp 166.2717bp 107.9439bp}{132.64}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P11}{39}
+Решим задачу:
+\par\smallskip
+\Needspace{35.98bp}
+\SourceStrip{assets/pdf/p11.pdf}{39}{79.7160bp 185.1254bp 80.2090bp 48.2750bp}{324.15}
+
+\Needspace{31.56bp}
+\SourceStrip{assets/pdf/p11.pdf}{39}{26.3460bp 151.4445bp 259.7009bp 85.9608bp}{184.91}
+
+\Needspace{31.13bp}
+\SourceStrip{assets/pdf/p11.pdf}{39}{165.6300bp 131.8449bp 167.7597bp 105.9509bp}{132.65}
+
+\Needspace{31.56bp}
+\SourceStrip{assets/pdf/p11.pdf}{39}{26.3460bp 100.2165bp 295.9651bp 137.1888bp}{144.88}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P11}{41}
+Решим задачу:
+\par\smallskip
+\Needspace{35.98bp}
+\SourceStrip{assets/pdf/p11.pdf}{41}{79.7160bp 185.1254bp 80.2090bp 48.2750bp}{324.15}
+
+\Needspace{31.56bp}
+\SourceStrip{assets/pdf/p11.pdf}{41}{26.3460bp 151.4445bp 259.7009bp 85.9608bp}{184.91}
+
+\Needspace{31.13bp}
+\SourceStrip{assets/pdf/p11.pdf}{41}{165.6300bp 131.8449bp 167.7597bp 105.9509bp}{132.65}
+
+\Needspace{31.70bp}
+\SourceStrip{assets/pdf/p11.pdf}{41}{26.3460bp 100.2165bp 28.8535bp 137.0599bp}{439.77}
+
+\Needspace{29.78bp}
+\SourceStrip{assets/pdf/p11.pdf}{41}{26.3461bp 80.0390bp 171.4647bp 158.9779bp}{282.33}
+
+\Needspace{30.32bp}
+\SourceStrip{assets/pdf/p11.pdf}{41}{176.8820bp 49.8045bp 257.1961bp 188.7239bp}{21.49}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P11}{40, 42}
+Решим задачу:
+\par\smallskip
+\Needspace{35.98bp}
+\SourceStrip{assets/pdf/p11.pdf}{42}{79.7160bp 185.1254bp 80.2090bp 48.2750bp}{324.15}
+
+\Needspace{31.56bp}
+\SourceStrip{assets/pdf/p11.pdf}{42}{26.3460bp 151.4445bp 259.7009bp 85.9608bp}{184.91}
+
+\Needspace{31.13bp}
+\SourceStrip{assets/pdf/p11.pdf}{42}{165.6300bp 131.8449bp 167.7597bp 105.9509bp}{132.65}
+
+\Needspace{31.70bp}
+\SourceStrip{assets/pdf/p11.pdf}{42}{26.3460bp 100.2165bp 28.8535bp 137.0599bp}{439.77}
+
+\Needspace{29.78bp}
+\SourceStrip{assets/pdf/p11.pdf}{42}{26.3461bp 80.0390bp 171.4647bp 158.9779bp}{282.33}
+
+\Needspace{31.13bp}
+\SourceStrip{assets/pdf/p11.pdf}{42}{176.8820bp 49.0720bp 176.8817bp 188.7239bp}{110.15}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Ridge regression. По шагам.}
+\SourceRef{P11}{43, 44, 45, 46, 47}
+Итоговая последовательность действий для получения оценок:
+
+1. Стандартизируем признаки и центрируем таргет:
+\par\smallskip
+\Needspace{44.78bp}
+\SourceStrip{assets/pdf/p11.pdf}{47}{176.5520bp 159.0976bp 158.3195bp 66.3319bp}{131.01}
+
+\Needspace{58.92bp}
+\SourceStrip{assets/pdf/p11.pdf}{47}{32.7290bp 108.2720bp 203.5855bp 104.3509bp}{239.82}
+
+Тогда предсказание модели будет считаться так (1):
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Стандартизируем входные данные по статистикам из\textbf{ обучающей}\textbf{ }\textbf{выборки},
+\par\smallskip
+\Needspace{31.13bp}
+\SourceStrip{assets/pdf/p11.pdf}{47}{36.3090bp 58.3060bp 222.6217bp 179.4899bp}{214.85}
+
+(2) Обратите внимание, в формулах выше отсутствует свободный коэффициент. Можем его вернуть? Другой вариант модели: не центрировать таргет y, тогда свободный коэффициент будет отвечать за этот сдвиг.
+\par\smallskip
+
+
+\Needspace{99.19bp}
+\subsubsection*{Ridge regression. Градиентный спуск.}
+\SourceRef{P11}{51}
+\Needspace{46.19bp}
+\SourceStrip{assets/pdf/p11.pdf}{51}{26.3460bp 196.0669bp 156.2507bp 28.0799bp}{299.12}
+
+Перепишем в знакомом нам виде, по аналогии с линейной регрессией:
+\par\smallskip
+\Needspace{30.33bp}
+\SourceStrip{assets/pdf/p11.pdf}{51}{162.7200bp 165.0290bp 163.0013bp 73.4889bp}{141.11}
+
+\Needspace{49.44bp}
+\SourceStrip{assets/pdf/p11.pdf}{51}{26.3460bp 131.0555bp 97.3199bp 90.1559bp}{364.18}
+
+\Needspace{121.49bp}
+\SourceStrip{assets/pdf/p11.pdf}{51}{26.3460bp 28.9707bp 137.6106bp 126.9709bp}{319.70}
+
+
+
+\Needspace{99.19bp}
+\SourceRef{P11}{48, 49, 50, 52}
+\Needspace{46.19bp}
+\SourceStrip{assets/pdf/p11.pdf}{52}{26.3460bp 196.0669bp 156.2507bp 28.0799bp}{299.12}
+
+Перепишем в знакомом нам виде, по аналогии с линейной регрессией:
+\par\smallskip
+\Needspace{30.33bp}
+\SourceStrip{assets/pdf/p11.pdf}{52}{162.7200bp 165.0290bp 163.0013bp 73.4889bp}{141.11}
+
+\Needspace{49.44bp}
+\SourceStrip{assets/pdf/p11.pdf}{52}{26.3460bp 131.0555bp 97.3199bp 90.1559bp}{364.18}
+
+\Needspace{121.49bp}
+\SourceStrip{assets/pdf/p11.pdf}{52}{26.3460bp 28.9707bp 132.8946bp 126.9709bp}{324.91}
+
+
+
+\Needspace{81.43bp}
+\subsubsection*{Ridge regression. Свойства.}
+\SourceRef{P11}{53}
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p11.pdf}{53}{34.3240bp 209.1719bp 349.3274bp 31.0689bp}{77.16}
+
+
+
+\Needspace{84.13bp}
+\SourceRef{P11}{54}
+\Needspace{31.13bp}
+\SourceStrip{assets/pdf/p11.pdf}{54}{34.3240bp 209.1719bp 287.5780bp 28.6239bp}{145.33}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p11.pdf}{54}{32.7290bp 194.2280bp 342.1314bp 46.0129bp}{86.86}
+
+
+
+\Needspace{117.12bp}
+\SourceRef{P11}{58}
+\Needspace{64.12bp}
+\SourceStrip{assets/pdf/p11.pdf}{58}{32.7290bp 179.2840bp 67.6495bp 28.6239bp}{389.89}
+
+обратима: решение существует и единственно, даже если признаки мультиколлинеарны и XTX вырождена.
+\par\smallskip
+\Needspace{40.82bp}
+\SourceStrip{assets/pdf/p11.pdf}{58}{32.7290bp 129.2075bp 310.0614bp 99.8109bp}{122.27}
+
+
+
+\Needspace{117.12bp}
+\SourceRef{P11}{55, 56, 57, 59, 60, 61, 62, 63}
+\Needspace{64.12bp}
+\SourceStrip{assets/pdf/p11.pdf}{63}{32.7290bp 179.2840bp 67.6495bp 28.6239bp}{389.89}
+
+обратима: решение существует и единственно, даже если признаки мультиколлинеарны и XTX вырождена.
+\par\smallskip
+\Needspace{125.24bp}
+\SourceStrip{assets/pdf/p11.pdf}{63}{32.7290bp 52.7400bp 33.2569bp 99.8109bp}{427.86}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{L1-регуляризация. Lasso regression.}
+\SourceRef{P11}{64, 65, 66}
+В этом случае, перед нами стоит следующая задача оптимизации:
+\par\smallskip
+\Needspace{35.84bp}
+\SourceStrip{assets/pdf/p11.pdf}{66}{138.1530bp 185.1254bp 138.1548bp 48.4038bp}{195.66}
+
+\Needspace{39.32bp}
+\SourceStrip{assets/pdf/p11.pdf}{66}{26.3460bp 159.7137bp 352.0443bp 70.6639bp}{82.97}
+
+\textbf{Сможем}\textbf{ }\textbf{расписать}\textbf{ }\textbf{аналитическое}\textbf{ }\textbf{решение?}
+\par\smallskip
+\Needspace{42.66bp}
+\SourceStrip{assets/pdf/p11.pdf}{66}{26.3460bp 115.3395bp 42.0727bp 112.0089bp}{425.17}
+
+Однако вместо градиента можно посчитать\textbf{ субградиент}.
+\par\smallskip
+
+
+\Needspace{265.84bp}
+\subsubsection*{Субградиент}
+\SourceRef{P11}{67, 68, 69}
+\Needspace{212.84bp}
+\SourceStrip{assets/pdf/p11.pdf}{69}{19.5420bp 42.3150bp 28.5954bp 30.8829bp}{447.56}
+
+\Needspace{41.63bp}
+\SourceStrip{assets/pdf/p11.pdf}{69}{19.5420bp 6.9680bp 210.0088bp 221.3169bp}{247.28}
+
+
+
+\Needspace{124.83bp}
+\subsubsection*{Lasso regression. Субградиентный спуск.}
+\SourceRef{P11}{70, 71, 72, 73}
+\Needspace{71.83bp}
+\SourceStrip{assets/pdf/p11.pdf}{73}{26.3460bp 172.4486bp 89.9108bp 28.4799bp}{372.36}
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} Свободный член, как и раньше, регуляризации не подлежит. Запишем шаг субградиентного спуска:
+\par\smallskip
+\Needspace{59.78bp}
+\SourceStrip{assets/pdf/p11.pdf}{73}{125.6780bp 104.0597bp 125.6816bp 107.7769bp}{223.21}
+
+\Needspace{87.86bp}
+\SourceStrip{assets/pdf/p11.pdf}{73}{26.3460bp 33.5597bp 121.8786bp 152.8489bp}{337.07}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p11.pdf}{73}{26.3460bp 16.4600bp 27.6890bp 223.7809bp}{441.05}
+
+нули дают ISTA (см. в конце) и покоординатный спуск (он в sklearn).
+\par\smallskip
+
+
+\Needspace{83.32bp}
+\subsubsection*{Lasso regression. Бонус.}
+\SourceRef{P11}{74}
+\Needspace{30.32bp}
+\SourceStrip{assets/pdf/p11.pdf}{74}{26.3460bp 211.5396bp 251.9104bp 26.9838bp}{193.51}
+
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p11.pdf}{74}{26.3460bp 183.2699bp 125.4427bp 45.4159bp}{333.13}
+
+\Needspace{50.60bp}
+\SourceStrip{assets/pdf/p11.pdf}{74}{135.7230bp 141.1475bp 135.7248bp 79.0049bp}{201.03}
+
+\Needspace{37.30bp}
+\SourceStrip{assets/pdf/p11.pdf}{74}{155.2990bp 117.1216bp 155.3034bp 115.0819bp}{157.80}
+
+Osborne, Presnell, Turlach. On the LASSO and its dual. JCGS, 2000 [тык].
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Elastic Net.}
+\SourceRef{P11}{79}
+Забегая вперед: Lasso зануляет часть коэффициентов, то есть сам\textbf{ отбирает} \textbf{признаки}. Почему так происходит, увидим чуть позже. Это полезно: модель становится проще и понятнее. Но если признаки похожи, отбор ведет себя плохо:
+\par\smallskip
+\Needspace{68.33bp}
+\SourceStrip{assets/pdf/p11.pdf}{79}{36.3090bp 127.4740bp 45.4251bp 76.6269bp}{410.47}
+
+Что делать?
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P11}{75, 76, 77, 78, 80, 81}
+Забегая вперед: Lasso зануляет часть коэффициентов, то есть сам\textbf{ отбирает} \textbf{признаки}. Почему так происходит, увидим чуть позже. Это полезно: модель становится проще и понятнее. Но если признаки похожи, отбор ведет себя плохо:
+\par\smallskip
+\Needspace{68.33bp}
+\SourceStrip{assets/pdf/p11.pdf}{81}{36.3090bp 127.4740bp 45.4251bp 76.6269bp}{410.47}
+
+Что делать? Давайте объединим L1 и L2:
+\par\smallskip
+\Needspace{35.84bp}
+\SourceStrip{assets/pdf/p11.pdf}{81}{126.1650bp 94.7305bp 126.6464bp 138.7987bp}{221.60}
+
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p11.pdf}{81}{36.3090bp 60.6680bp 47.1795bp 168.0179bp}{408.54}
+
+\textcolor[RGB]{165,74,80}{\textbullet{}} L1-часть по-прежнему отбирает признаки.
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p11.pdf}{81}{36.3090bp 35.8090bp 49.5623bp 204.4309bp}{405.91}
+
+похожие признаки получают близкие веса и отбираются или выкидываются вместе (одинаковые --- ровно равные).
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Эквивалентные задачи оптимизации.}
+\SourceRef{P11}{82, 83, 84, 85, 86, 87}
+\textbf{Lasso}
+
+\textbf{Ridge}
+\par\smallskip
+\Needspace{100.99bp}
+\SourceStrip{assets/pdf/p11.pdf}{87}{26.3460bp 131.2350bp 37.7791bp 43.2789bp}{429.91}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p11.pdf}{87}{26.3460bp 114.2980bp 26.3409bp 125.9429bp}{442.54}
+
+\Needspace{75.76bp}
+\SourceStrip{assets/pdf/p11.pdf}{87}{26.3460bp 55.6035bp 58.1062bp 141.7659bp}{407.47}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p11.pdf}{87}{26.3460bp 40.4080bp 274.0403bp 199.8329bp}{169.08}
+
+
+
+\Needspace{95.83bp}
+\subsubsection*{Эквивалентные задачи. Линии уровня.}
+\SourceRef{P11}{88, 89, 90, 91, 92, 93}
+\Needspace{42.83bp}
+\SourceStrip{assets/pdf/p11.pdf}{93}{26.3460bp 199.1184bp 31.7513bp 28.0799bp}{436.57}
+
+\Needspace{50.99bp}
+\SourceStrip{assets/pdf/p11.pdf}{93}{26.3460bp 163.9307bp 98.1856bp 55.8757bp}{363.23}
+
+\Needspace{33.04bp}
+\SourceStrip{assets/pdf/p11.pdf}{93}{31.6310bp 140.1905bp 31.6365bp 95.8749bp}{430.86}
+
+\Needspace{32.22bp}
+\SourceStrip{assets/pdf/p11.pdf}{93}{26.3460bp 117.9367bp 29.1742bp 118.8719bp}{439.41}
+
+\Needspace{46.56bp}
+\SourceStrip{assets/pdf/p11.pdf}{93}{100.7120bp 81.6127bp 100.7175bp 142.2049bp}{278.33}
+
+\Needspace{58.76bp}
+\SourceStrip{assets/pdf/p11.pdf}{93}{26.3460bp 33.5609bp 55.3672bp 179.1999bp}{410.50}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Эквивалентные задачи. Геометрия.}
+\SourceRef{P11}{94}
+Решение задачи с ограничением --- точка множества, которой первым коснется растущий эллипс.
+\par\smallskip
+\Needspace{172.12bp}
+\SourceStrip{assets/pdf/p11.pdf}{94}{32.0240bp 52.7839bp 32.0050bp 57.2977bp}{430.02}
+
+\textbf{Lasso}
+
+\textbf{Ridge}
+\par\smallskip
+\Needspace{26.93bp}
+\SourceStrip{assets/pdf/p11.pdf}{94}{26.3460bp 26.0545bp 143.4767bp 215.5409bp}{313.22}
+
+
+
+\Needspace{96.55bp}
+\subsubsection*{Почему L1 зануляет. Один признак.}
+\SourceRef{P11}{95, 96, 97, 98}
+\Needspace{43.55bp}
+\SourceStrip{assets/pdf/p11.pdf}{98}{26.3460bp 198.4655bp 63.3092bp 28.0799bp}{401.73}
+
+\Needspace{35.84bp}
+\SourceStrip{assets/pdf/p11.pdf}{98}{172.0410bp 173.1704bp 172.0383bp 60.3588bp}{120.84}
+
+\Needspace{29.78bp}
+\SourceStrip{assets/pdf/p11.pdf}{98}{26.3460bp 150.5170bp 86.3652bp 88.4989bp}{376.27}
+
+\Needspace{48.73bp}
+\SourceStrip{assets/pdf/p11.pdf}{98}{100.4330bp 112.9857bp 100.6452bp 108.8619bp}{278.72}
+
+\Needspace{46.83bp}
+\SourceStrip{assets/pdf/p11.pdf}{98}{26.3460bp 75.4905bp 161.5983bp 148.0779bp}{293.22}
+
+\Needspace{44.92bp}
+\SourceStrip{assets/pdf/p11.pdf}{98}{26.3460bp 43.0350bp 64.3226bp 182.2619bp}{400.61}
+
+\Needspace{44.60bp}
+\SourceStrip{assets/pdf/p11.pdf}{98}{26.3460bp 13.4379bp 96.4197bp 212.1499bp}{365.17}
+
+
+
+\Needspace{255.65bp}
+\subsubsection*{Почему L1 зануляет. Одномерный случай.}
+\SourceRef{P11}{99, 100, 101, 102, 103, 104}
+\Needspace{202.65bp}
+\SourceStrip{assets/pdf/p11.pdf}{104}{19.5440bp 55.0505bp 36.9971bp 27.3829bp}{438.29}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Lasso regression}
+\SourceRef{P11}{105, 106}
+Для отважных: можете почитать про\textcolor[RGB]{0,0,255}{ Алгоритм ISTA}. Он наглядно показывает, почему происходит зануление коэффициентов в L1-регуляризации.
+
+Пререквизиты: понимать, что такое проксимальный оператор и субградиент.
+
+\textbf{ISTA} --- шаг градиентного спуска по MSE, затем soft-thresholding каждой координаты:
+\par\smallskip
+\Needspace{43.74bp}
+\SourceStrip{assets/pdf/p11.pdf}{106}{76.1990bp 121.3464bp 76.6940bp 105.0279bp}{331.91}
+
+\Needspace{61.34bp}
+\SourceStrip{assets/pdf/p11.pdf}{106}{36.3090bp 57.4747bp 100.1589bp 152.9489bp}{350.05}
+
+
+
+\Needspace{277.96bp}
+\subsubsection*{Elastic Net. Одномерный случай.}
+\SourceRef{P11}{107, 108, 109, 110, 111}
+\Needspace{224.96bp}
+\SourceStrip{assets/pdf/p11.pdf}{111}{19.5440bp 31.6155bp 30.1637bp 30.6059bp}{445.83}
+
+
+
+\clearpage
+\section{Рукописный конспект}
+\label{src:n05}
+\SourceFile{lec4\_МЛ1.md}{N05}
+\subsection*{Общий вид}
+\noindent Исходное расположение записей. Далее приведены увеличенные фрагменты; соседние фрагменты перекрываются по краям.\par
+\SourceOverview{assets/drawings/n05.pdf}
+\clearpage
+\subsection*{Фрагмент 1.1}
+\SourceRef{N05}{1.1}
+\SourceTile{assets/drawings/n05.pdf}{0.0000bp 285.8118bp 711.4329bp 0.0000bp}
+\clearpage
+\subsection*{Фрагмент 1.2}
+\SourceRef{N05}{1.2}
+\SourceTile{assets/drawings/n05.pdf}{1455.0000bp 285.8118bp 0.0000bp 0.0000bp}
+\clearpage
+\subsection*{Фрагмент 2.1}
+\SourceRef{N05}{2.1}
+\SourceTile{assets/drawings/n05.pdf}{69.8997bp 0.0000bp 627.4329bp 1854.0000bp}
+\clearpage
+\subsection*{Фрагмент 2.2}
+\SourceRef{N05}{2.2}
+\SourceTile{assets/drawings/n05.pdf}{1539.0000bp 0.0000bp 0.0000bp 1854.0000bp}
+\clearpage

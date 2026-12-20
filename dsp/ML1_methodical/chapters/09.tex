@@ -1,0 +1,700 @@
+\chapter{Градиентный бустинг и XGBoost}
+\label{lec:9}
+{\small\color{muted}2026-10-10\par\smallskip}
+\section{Градиентный бустинг}
+\label{src:p05}
+\SourceFile{main.pdf}{P05}
+\Needspace{115.85bp}
+\subsubsection*{Сведения об источнике}
+\SourceRef{P05}{1}
+\Needspace{62.85bp}
+\SourceStrip{assets/pdf/p05.pdf}{1}{4.9090bp 148.1200bp 0.5400bp 57.7910bp}{463.00}
+
+ШАД СПб
+
+10 ноября 2026
+\par\smallskip
+
+
+\Needspace{100.20bp}
+\subsubsection*{Содержание}
+\SourceRef{P05}{2}
+\Needspace{47.20bp}
+\SourceStrip{assets/pdf/p05.pdf}{2}{2.0000bp 189.1200bp 386.2702bp 44.0000bp}{104.43}
+
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p05.pdf}{2}{2.0000bp 164.1200bp 285.0447bp 70.0000bp}{266.39}
+
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p05.pdf}{2}{2.0000bp 139.1200bp 317.2047bp 95.0000bp}{214.94}
+
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p05.pdf}{2}{2.0000bp 114.1200bp 344.8702bp 120.0000bp}{170.67}
+
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p05.pdf}{2}{2.0000bp 89.1200bp 381.4157bp 145.0000bp}{112.20}
+
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p05.pdf}{2}{2.0000bp 64.1200bp 342.0447bp 170.0000bp}{175.19}
+
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p05.pdf}{2}{2.0000bp 39.1200bp 345.6775bp 195.0000bp}{169.38}
+
+
+
+\Needspace{65.00bp}
+\subsection{Бустинг}
+\subsubsection*{Ансамбли алгоритмов}
+\SourceRef{P05}{3, 4, 5, 6, 7, 8, 9, 10}
+\textbf{Подходы к построению композиций:}
+\par\smallskip
+\Needspace{30.05bp}
+\SourceStrip{assets/pdf/p05.pdf}{10}{20.0000bp 179.2077bp 71.5507bp 61.8032bp}{463.00}
+
+\Needspace{28.41bp}
+\SourceStrip{assets/pdf/p05.pdf}{10}{20.0000bp 162.6697bp 35.3433bp 78.3412bp}{463.00}
+
+рандомизацией
+\par\smallskip
+\Needspace{32.48bp}
+\SourceStrip{assets/pdf/p05.pdf}{10}{20.0000bp 132.5817bp 114.6216bp 108.4292bp}{463.00}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{10}{20.0000bp 116.0437bp 326.4346bp 124.9672bp}{171.37}
+
+\textbf{Ключевая идея бустинга:}
+\par\smallskip
+\Needspace{34.60bp}
+\SourceStrip{assets/pdf/p05.pdf}{10}{20.0000bp 68.7947bp 236.4704bp 172.1981bp}{315.31}
+
+\Needspace{32.13bp}
+\SourceStrip{assets/pdf/p05.pdf}{10}{20.0000bp 52.2567bp 109.0599bp 188.7542bp}{463.00}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{10}{20.0000bp 35.7187bp 189.3618bp 205.2922bp}{390.69}
+
+
+
+\Needspace{269.05bp}
+\subsubsection*{Бустинг vs Беггинг}
+\SourceRef{P05}{11, 12, 13, 14}
+\Needspace{216.05bp}
+\SourceStrip{assets/pdf/p05.pdf}{14}{8.9091bp 31.0677bp 22.0421bp 37.8162bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Бустинг в задаче регрессии}
+\SourceRef{P05}{15, 16, 17, 18, 19, 20, 21}
+\textbf{Постановка задачи:}
+\par\smallskip
+\Needspace{37.49bp}
+\SourceStrip{assets/pdf/p05.pdf}{21}{20.0000bp 191.8439bp 210.1033bp 47.3422bp}{357.50}
+
+\Needspace{67.12bp}
+\SourceStrip{assets/pdf/p05.pdf}{21}{20.0000bp 157.4617bp 182.1911bp 63.2107bp}{402.16}
+
+\textbf{Алгоритм (для MSE):}
+\par\smallskip
+\Needspace{114.58bp}
+\SourceStrip{assets/pdf/p05.pdf}{21}{15.0000bp 70.7248bp 171.9942bp 120.2822bp}{426.47}
+
+\Needspace{102.92bp}
+\SourceStrip{assets/pdf/p05.pdf}{21}{15.0000bp 13.7359bp 273.9032bp 184.5611bp}{263.42}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Геометрическая интерпретация}
+\SourceRef{P05}{22, 23, 24, 25, 26, 27, 28}
+\textbf{MSE как функционал:}
+\par\smallskip
+\Needspace{55.20bp}
+\SourceStrip{assets/pdf/p05.pdf}{28}{141.3600bp 164.0979bp 141.3605bp 51.8920bp}{188.58}
+
+\textbf{Градиент по предсказаниям:}
+\par\smallskip
+\Needspace{46.34bp}
+\SourceStrip{assets/pdf/p05.pdf}{28}{157.8211bp 106.7789bp 157.1228bp 117.2332bp}{153.01}
+
+\textbf{Вывод:}
+\par\smallskip
+\Needspace{86.89bp}
+\SourceStrip{assets/pdf/p05.pdf}{28}{20.0000bp 30.3407bp 156.9725bp 177.9741bp}{442.51}
+
+\Needspace{30.74bp}
+\SourceStrip{assets/pdf/p05.pdf}{28}{20.0000bp 14.8017bp 84.9289bp 226.2092bp}{463.00}
+
+
+
+\Needspace{82.58bp}
+\subsubsection*{Зачем нужна сложная процедура?}
+\SourceRef{P05}{29, 30}
+\Needspace{29.58bp}
+\SourceStrip{assets/pdf/p05.pdf}{30}{8.9090bp 176.5107bp 34.3765bp 62.6812bp}{452.92}
+
+\textbf{Причины использовать бустинг:}
+\par\smallskip
+\Needspace{54.63bp}
+\SourceStrip{assets/pdf/p05.pdf}{30}{15.0000bp 113.7647bp 64.7472bp 106.9422bp}{463.00}
+
+\Needspace{29.05bp}
+\SourceStrip{assets/pdf/p05.pdf}{30}{15.0000bp 99.5737bp 43.5793bp 141.0000bp}{463.00}
+
+глубокого
+
+\textbf{Итог:} Бустинг -- это способ итеративно уменьшить ошибку, не переобучаясь
+\par\smallskip
+
+
+\Needspace{107.73bp}
+\subsection{Градиентный бустинг}
+\subsubsection*{Градиентный бустинг - постановка задачи}
+\SourceRef{P05}{31, 32}
+\Needspace{54.73bp}
+\SourceStrip{assets/pdf/p05.pdf}{32}{8.9090bp 165.8319bp 180.7973bp 50.5822bp}{291.27}
+
+\Needspace{25.25bp}
+\SourceStrip{assets/pdf/p05.pdf}{32}{221.4580bp 154.3259bp 215.0516bp 88.7941bp}{18.80}
+
+\Needspace{30.60bp}
+\SourceStrip{assets/pdf/p05.pdf}{32}{8.9090bp 134.9627bp 71.0033bp 103.3122bp}{412.48}
+
+\Needspace{29.56bp}
+\SourceStrip{assets/pdf/p05.pdf}{32}{8.9091bp 113.8518bp 306.3912bp 125.3652bp}{152.62}
+
+\Needspace{73.22bp}
+\SourceStrip{assets/pdf/p05.pdf}{32}{20.0000bp 62.2082bp 47.7773bp 141.9032bp}{463.00}
+
+\Needspace{30.27bp}
+\SourceStrip{assets/pdf/p05.pdf}{32}{8.9091bp 38.5537bp 359.4771bp 200.0211bp}{94.01}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Произвольная функция потерь}
+\SourceRef{P05}{33, 34, 35, 36}
+\textbf{Функционал качества:}
+\par\smallskip
+\Needspace{55.20bp}
+\SourceStrip{assets/pdf/p05.pdf}{36}{148.1300bp 151.2449bp 148.1295bp 64.7450bp}{173.64}
+
+\Needspace{28.75bp}
+\SourceStrip{assets/pdf/p05.pdf}{36}{8.9090bp 129.3457bp 113.3680bp 110.6047bp}{365.71}
+
+\Needspace{57.52bp}
+\SourceStrip{assets/pdf/p05.pdf}{36}{8.9091bp 80.5737bp 167.8923bp 133.3182bp}{305.52}
+
+\Needspace{44.98bp}
+\SourceStrip{assets/pdf/p05.pdf}{36}{8.9091bp 48.0337bp 168.7045bp 177.2102bp}{304.62}
+
+\Needspace{30.99bp}
+\SourceStrip{assets/pdf/p05.pdf}{36}{8.9091bp 28.5509bp 201.7561bp 209.3651bp}{268.13}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Алгоритм градиентного бустинга}
+\SourceRef{P05}{37, 38, 39, 40, 41, 42}
+\textbf{Общая схема:}
+\par\smallskip
+\Needspace{38.98bp}
+\SourceStrip{assets/pdf/p05.pdf}{42}{15.0000bp 186.7608bp 269.2043bp 51.4952bp}{270.94}
+
+\Needspace{77.98bp}
+\SourceStrip{assets/pdf/p05.pdf}{42}{15.0000bp 143.4221bp 135.4344bp 68.5022bp}{463.00}
+
+\Needspace{65.78bp}
+\SourceStrip{assets/pdf/p05.pdf}{42}{40.0000bp 104.5051bp 154.5996bp 117.0000bp}{414.30}
+
+\Needspace{66.97bp}
+\SourceStrip{assets/pdf/p05.pdf}{42}{40.0000bp 64.7651bp 136.3233bp 156.0000bp}{443.55}
+
+\Needspace{43.81bp}
+\SourceStrip{assets/pdf/p05.pdf}{42}{40.0000bp 39.2371bp 160.3315bp 196.0000bp}{405.13}
+
+\Needspace{28.52bp}
+\SourceStrip{assets/pdf/p05.pdf}{42}{8.9091bp 18.9967bp 255.0715bp 221.1552bp}{209.27}
+
+
+
+\Needspace{81.52bp}
+\subsubsection*{Learning Rate и регуляризация}
+\SourceRef{P05}{43, 44}
+\Needspace{28.52bp}
+\SourceStrip{assets/pdf/p05.pdf}{44}{8.9090bp 195.4017bp 299.7593bp 44.7502bp}{159.94}
+
+\Needspace{30.92bp}
+\SourceStrip{assets/pdf/p05.pdf}{44}{164.8720bp 169.6879bp 164.8783bp 68.2982bp}{136.66}
+
+\Needspace{29.62bp}
+\SourceStrip{assets/pdf/p05.pdf}{44}{20.0000bp 143.7967bp 62.7618bp 97.2142bp}{463.00}
+
+\Needspace{36.27bp}
+\SourceStrip{assets/pdf/p05.pdf}{44}{20.0000bp 126.8587bp 312.0566bp 113.0917bp}{194.37}
+
+\Needspace{34.65bp}
+\SourceStrip{assets/pdf/p05.pdf}{44}{20.0000bp 110.3207bp 127.5781bp 129.8312bp}{463.00}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{44}{20.0000bp 94.1827bp 184.4528bp 146.8282bp}{398.54}
+
+\textbf{Stochastic Gradient Boosting:}
+\par\smallskip
+\Needspace{64.76bp}
+\SourceStrip{assets/pdf/p05.pdf}{44}{20.0000bp 35.6657bp 141.1615bp 186.1399bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Частные случаи функций потерь}
+\SourceRef{P05}{45, 46, 47, 48, 49}
+\textbf{Регрессия:}
+\par\smallskip
+\Needspace{68.63bp}
+\SourceStrip{assets/pdf/p05.pdf}{49}{20.0000bp 170.6227bp 180.3112bp 49.1041bp}{405.17}
+
+\Needspace{58.66bp}
+\SourceStrip{assets/pdf/p05.pdf}{49}{8.9091bp 120.3707bp 37.1224bp 92.4817bp}{449.89}
+
+\textbf{функция потерь:}
+\par\smallskip
+\Needspace{45.14bp}
+\SourceStrip{assets/pdf/p05.pdf}{49}{111.3251bp 69.5438bp 111.3300bp 155.5617bp}{254.90}
+
+\Needspace{66.78bp}
+\SourceStrip{assets/pdf/p05.pdf}{49}{8.9091bp 15.3429bp 107.0501bp 190.1571bp}{372.69}
+
+
+
+\Needspace{84.67bp}
+\subsubsection*{Отступ в задаче классификации}
+\SourceRef{P05}{52}
+\Needspace{31.67bp}
+\SourceStrip{assets/pdf/p05.pdf}{52}{8.9090bp 202.8637bp 192.7604bp 34.4402bp}{278.07}
+
+\textbf{Свойства отступа:}
+\par\smallskip
+\Needspace{91.23bp}
+\SourceStrip{assets/pdf/p05.pdf}{52}{20.0000bp 131.8089bp 150.9465bp 73.7897bp}{452.15}
+
+\textbf{Функционал качества:}
+\par\smallskip
+\Needspace{55.20bp}
+\SourceStrip{assets/pdf/p05.pdf}{52}{128.0351bp 61.9859bp 128.0314bp 154.0040bp}{218.01}
+
+Проблема:
+\par\smallskip
+
+
+\Needspace{84.67bp}
+\subsection{Классификация}
+\SourceRef{P05}{50, 51, 53, 54}
+\Needspace{31.67bp}
+\SourceStrip{assets/pdf/p05.pdf}{54}{8.9090bp 202.8637bp 192.7604bp 34.4402bp}{278.07}
+
+\textbf{Свойства отступа:}
+\par\smallskip
+\Needspace{91.23bp}
+\SourceStrip{assets/pdf/p05.pdf}{54}{20.0000bp 131.8089bp 150.9465bp 73.7897bp}{452.15}
+
+\textbf{Функционал качества:}
+\par\smallskip
+\Needspace{55.20bp}
+\SourceStrip{assets/pdf/p05.pdf}{54}{128.0351bp 61.9859bp 128.0314bp 154.0040bp}{218.01}
+
+Проблема: не дифференцируема
+
+\textbf{Решение:} Использовать гладкие приближения пороговой функции
+\par\smallskip
+
+
+\Needspace{296.77bp}
+\subsubsection*{Бустинг для задачи бинарной классификации}
+\SourceRef{P05}{55}
+\Needspace{243.77bp}
+\SourceStrip{assets/pdf/p05.pdf}{55}{21.8600bp 18.5030bp 21.8564bp 31.4696bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Взвешивание объектов для задачи классификации}
+\SourceRef{P05}{56}
+Экспоненциальная функция потерь.
+\par\smallskip
+\Needspace{55.20bp}
+\SourceStrip{assets/pdf/p05.pdf}{56}{146.1440bp 167.8699bp 146.1764bp 48.1200bp}{177.99}
+
+\Needspace{102.32bp}
+\SourceStrip{assets/pdf/p05.pdf}{56}{125.4870bp 84.6356bp 125.4922bp 88.6730bp}{223.63}
+
+\Needspace{92.37bp}
+\SourceStrip{assets/pdf/p05.pdf}{56}{8.9090bp 11.8217bp 113.1918bp 170.5027bp}{365.91}
+
+
+
+\Needspace{111.85bp}
+\subsubsection*{AdaBoost (пока как градиентный бустинг)}
+\SourceRef{P05}{57}
+\Needspace{58.85bp}
+\SourceStrip{assets/pdf/p05.pdf}{57}{8.9090bp 165.6037bp 21.7016bp 46.7247bp}{463.00}
+
+\textbf{Теорема (Freund, Schapire, 1995)}
+\par\smallskip
+\Needspace{56.68bp}
+\SourceStrip{assets/pdf/p05.pdf}{57}{8.9090bp 100.3997bp 9.1233bp 112.6941bp}{463.00}
+
+\Needspace{51.59bp}
+\SourceStrip{assets/pdf/p05.pdf}{57}{111.2310bp 57.9669bp 111.2362bp 161.2882bp}{255.10}
+
+
+
+\Needspace{182.70bp}
+\subsubsection*{AdaBoost (исторически)}
+\SourceRef{P05}{58}
+\Needspace{129.70bp}
+\SourceStrip{assets/pdf/p05.pdf}{58}{8.9090bp 92.0837bp 71.6859bp 56.4281bp}{411.73}
+
+AdaBoost был придуман из соображений взвешивания объектов, хотя по сути является частным случаем градиентного бустинга.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsection{XGBoost}
+\subsubsection*{История}
+\SourceRef{P05}{59}
+\textbf{1. AdaBoost -- 1995} \textbf{2. Gradient Boosting -- 1999}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P05}{60}
+\textbf{1. AdaBoost -- 1995} \textbf{2. Gradient Boosting -- 1999} \textbf{3. XGBoost -- март 2014} \textbf{4. LightGBM -- январь 2017} \textbf{5. CatBoost -- июль 2017}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{От градиентного бустинга к XGBoost}
+\SourceRef{P05}{61, 62}
+\textbf{Напомним задачу в градиентном бустинге:} При построении новой базовой модели мы решали:
+\par\smallskip
+\Needspace{55.20bp}
+\SourceStrip{assets/pdf/p05.pdf}{62}{157.0520bp 131.4459bp 157.5489bp 84.5450bp}{153.39}
+
+\Needspace{40.93bp}
+\SourceStrip{assets/pdf/p05.pdf}{62}{8.9090bp 97.1737bp 321.2133bp 131.7449bp}{136.25}
+
+\Needspace{64.38bp}
+\SourceStrip{assets/pdf/p05.pdf}{62}{8.9091bp 44.9049bp 139.5718bp 162.7712bp}{336.79}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Приближение второго порядка}
+\SourceRef{P05}{63}
+\textbf{Идея XGBoost:} использовать приближение второго порядка (квадратичное)
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P05}{64, 65}
+\textbf{Идея XGBoost:} использовать приближение второго порядка (квадратичное) По формуле Тейлора:
+\par\smallskip
+\Needspace{59.92bp}
+\SourceStrip{assets/pdf/p05.pdf}{65}{90.0101bp 140.3029bp 90.0148bp 71.4127bp}{301.96}
+
+\Needspace{42.15bp}
+\SourceStrip{assets/pdf/p05.pdf}{65}{8.9091bp 106.0317bp 114.7899bp 121.7783bp}{364.14}
+
+\textbf{Новая задача оптимизации:}
+\par\smallskip
+\Needspace{59.92bp}
+\SourceStrip{assets/pdf/p05.pdf}{65}{134.2921bp 35.9089bp 134.2968bp 175.8067bp}{204.19}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Сравнение подходов}
+\SourceRef{P05}{66, 67}
+\textbf{Градиентный бустинг (первый порядок):}
+\par\smallskip
+\Needspace{59.92bp}
+\SourceStrip{assets/pdf/p05.pdf}{67}{161.1290bp 167.0689bp 161.1339bp 44.6477bp}{144.93}
+
+\Needspace{54.07bp}
+\SourceStrip{assets/pdf/p05.pdf}{67}{20.0000bp 133.8407bp 102.1982bp 91.1692bp}{463.00}
+
+\textbf{XGBoost (второй порядок):}
+\par\smallskip
+\Needspace{59.92bp}
+\SourceStrip{assets/pdf/p05.pdf}{67}{156.9611bp 62.5779bp 156.9659bp 149.1387bp}{154.13}
+
+\Needspace{63.41bp}
+\SourceStrip{assets/pdf/p05.pdf}{67}{20.0000bp 27.3257bp 169.1166bp 195.6602bp}{423.08}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{67}{20.0000bp 12.8717bp 196.7691bp 228.1392bp}{378.83}
+
+
+
+\Needspace{81.52bp}
+\subsubsection*{Регуляризация в XGBoost}
+\SourceRef{P05}{68, 69, 70, 71}
+\Needspace{28.52bp}
+\SourceStrip{assets/pdf/p05.pdf}{71}{8.9090bp 208.9567bp 245.7129bp 31.1952bp}{219.61}
+
+\Needspace{55.23bp}
+\SourceStrip{assets/pdf/p05.pdf}{71}{166.5530bp 164.4059bp 166.5494bp 51.5541bp}{132.96}
+
+\Needspace{30.56bp}
+\SourceStrip{assets/pdf/p05.pdf}{71}{8.9090bp 146.8616bp 100.3070bp 91.4459bp}{380.13}
+
+\Needspace{71.38bp}
+\SourceStrip{assets/pdf/p05.pdf}{71}{8.9091bp 85.2657bp 10.9813bp 114.2392bp}{463.00}
+
+Добавим регуляризаторы, штрафующие за оба вида сложности:
+\par\smallskip
+\Needspace{59.92bp}
+\SourceStrip{assets/pdf/p05.pdf}{71}{110.9251bp 19.0919bp 110.9253bp 192.6237bp}{255.79}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Переподбор в листьях дерева}
+\SourceRef{P05}{72}
+Пусть дерево построено, найдем оптимальные ответы в листьях
+\par\smallskip
+\Needspace{156.69bp}
+\SourceStrip{assets/pdf/p05.pdf}{72}{105.3420bp 77.8789bp 105.3477bp 46.1787bp}{268.11}
+
+\Needspace{86.46bp}
+\SourceStrip{assets/pdf/p05.pdf}{72}{8.9090bp 10.1447bp 30.0950bp 177.5292bp}{457.65}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P05}{73}
+Оптимальные коэффициенты в листьях
+\par\smallskip
+\Needspace{55.58bp}
+\SourceStrip{assets/pdf/p05.pdf}{73}{120.7580bp 136.0336bp 121.2537bp 79.6097bp}{233.53}
+
+Ошибка дерева с оптимальными коэффициентами в листьях
+\par\smallskip
+\Needspace{59.92bp}
+\SourceStrip{assets/pdf/p05.pdf}{73}{62.9210bp 66.6409bp 62.9189bp 145.0757bp}{361.78}
+
+
+
+\Needspace{83.52bp}
+\subsubsection*{Обучение дерева в XGBoost}
+\SourceRef{P05}{74, 75}
+\Needspace{30.52bp}
+\SourceStrip{assets/pdf/p05.pdf}{75}{8.9090bp 193.6427bp 36.2519bp 44.7009bp}{450.85}
+
+которую можно получить, подобрав ответы в листьях.
+\par\smallskip
+\Needspace{59.92bp}
+\SourceStrip{assets/pdf/p05.pdf}{75}{119.5110bp 132.4329bp 119.5172bp 79.2827bp}{236.82}
+
+\Needspace{28.52bp}
+\SourceStrip{assets/pdf/p05.pdf}{75}{8.9091bp 115.0177bp 162.1336bp 125.1342bp}{311.88}
+
+\Needspace{35.45bp}
+\SourceStrip{assets/pdf/p05.pdf}{75}{20.0000bp 98.4797bp 137.9812bp 141.6721bp}{463.00}
+
+\Needspace{29.25bp}
+\SourceStrip{assets/pdf/p05.pdf}{75}{20.0000bp 81.9417bp 31.7665bp 158.2102bp}{463.00}
+
+оптимальном выборе этой константы.
+\par\smallskip
+\Needspace{47.80bp}
+\SourceStrip{assets/pdf/p05.pdf}{75}{8.9091bp 35.3167bp 37.1952bp 188.2971bp}{463.00}
+
+
+
+\Needspace{83.83bp}
+\SourceRef{P05}{76, 77}
+\Needspace{30.83bp}
+\SourceStrip{assets/pdf/p05.pdf}{77}{8.9090bp 207.0687bp 164.4219bp 30.9937bp}{309.35}
+
+\Needspace{36.45bp}
+\SourceStrip{assets/pdf/p05.pdf}{77}{119.5260bp 180.6289bp 119.5247bp 52.3407bp}{236.80}
+
+где мера неоднородности вычисляется по формуле:
+\par\smallskip
+\Needspace{63.53bp}
+\SourceStrip{assets/pdf/p05.pdf}{77}{123.4950bp 115.5939bp 123.5059bp 92.8497bp}{228.02}
+
+Тем самым выбираем структуру дерева исходя из минимизации исходной функции потерь.
+
+\textbf{Критерий остановки:}
+\par\smallskip
+\Needspace{42.98bp}
+\SourceStrip{assets/pdf/p05.pdf}{77}{8.9091bp 33.8377bp 79.5942bp 193.2242bp}{403.00}
+
+\Needspace{28.48bp}
+\SourceStrip{assets/pdf/p05.pdf}{77}{8.9091bp 11.7847bp 165.9337bp 228.4081bp}{307.68}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Особенности XGBoost}
+\SourceRef{P05}{78}
+\textbf{1. Использование вторых производных} Базовая модель приближает направление, посчитанное с учетом вторых производных функции потерь. \textbf{2. Регуляризация} Добавляются штрафы за количество листьев и за норму коэффициентов. \textbf{3. Другая мера неоднородности} При построении дерева используется мера неоднородности, зависящая от оптимального вектора сдвига. \textbf{4. Другой критерий останова} Критерий останова при обучении дерева также зависит от оптимального сдвига. \textbf{5. Другие...}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsection{Обзор LightGBM}
+\subsubsection*{Ключевые фичи LightGBM}
+\SourceRef{P05}{79}
+\textbf{Основные особенности:}
+\par\smallskip
+\Needspace{28.40bp}
+\SourceStrip{assets/pdf/p05.pdf}{79}{20.0000bp 171.1467bp 35.1349bp 69.8642bp}{463.00}
+
+ускоряет обучение и снижает использование памяти на больших датасетах.
+\par\smallskip
+\Needspace{29.86bp}
+\SourceStrip{assets/pdf/p05.pdf}{79}{20.0000bp 141.0597bp 67.8621bp 99.9512bp}{463.00}
+
+гистограммы для быстрого поиска сплитов.
+\par\smallskip
+\Needspace{29.75bp}
+\SourceStrip{assets/pdf/p05.pdf}{79}{20.0000bp 110.9727bp 65.5916bp 130.0382bp}{463.00}
+
+градиентами)
+\par\smallskip
+\Needspace{31.92bp}
+\SourceStrip{assets/pdf/p05.pdf}{79}{20.0000bp 80.8857bp 105.5678bp 160.1252bp}{463.00}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{79}{20.0000bp 64.3477bp 209.0092bp 176.6632bp}{359.25}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{79}{20.0000bp 47.8097bp 372.0348bp 193.2012bp}{98.41}
+
+
+
+\Needspace{65.00bp}
+\subsection{Обзор CatBoost}
+\subsubsection*{Ключевые фичи CatBoost}
+\SourceRef{P05}{80}
+\textbf{Основные особенности:}
+\par\smallskip
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{80}{20.0000bp 165.7277bp 286.6056bp 75.2832bp}{235.10}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{80}{20.0000bp 149.1897bp 284.2602bp 91.8212bp}{238.85}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{80}{20.0000bp 132.6517bp 270.8965bp 108.3592bp}{260.23}
+
+\Needspace{29.36bp}
+\SourceStrip{assets/pdf/p05.pdf}{80}{20.0000bp 116.1137bp 57.3044bp 124.8972bp}{463.00}
+
+кодирования (one-hot); использует target statistics и ordered boosting для снижения переобучения.
+\par\smallskip
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{80}{20.0000bp 72.4767bp 209.0092bp 168.5342bp}{359.25}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p05.pdf}{80}{20.0000bp 55.9387bp 372.0348bp 185.0722bp}{98.41}
+
+
+
+\section{Вывод XGBoost}
+\label{src:p02}
+\SourceFile{XGBoost 1.pdf}{P02}
+\Needspace{65.00bp}
+\subsubsection*{Сведения об источнике}
+\SourceRef{P02}{1}
+\textbf{Вывод}\textbf{ }\textbf{XGBoost}
+
+\textbf{Шаг}\textbf{ }\textbf{0.}\textbf{ }\textbf{Инициализация:}
+\par\smallskip
+\Needspace{56.99bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{223.1620bp 683.7688bp 69.9913bp 117.3701bp}{333.54}
+
+\textbf{Шаг}\textbf{ }\textbf{m.}\textbf{ }\textbf{Аддитивная}\textbf{ }\textbf{модель}\textbf{ }\textbf{и}\textbf{ }\textbf{целевая}\textbf{ }\textbf{функция:}
+\par\smallskip
+\Needspace{30.63bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{175.9760bp 645.4647bp 282.1530bp 179.5477bp}{151.41}
+
+\Needspace{43.69bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{175.9760bp 615.5597bp 175.9730bp 197.6232bp}{268.63}
+
+\Needspace{25.21bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{227.8430bp 603.5157bp 349.7324bp 226.4042bp}{19.54}
+
+\textbf{Разложение}\textbf{ }\textbf{в}\textbf{ }\textbf{ряд}\textbf{ }\textbf{Тейлора}\textbf{ }\textbf{второго}\textbf{ }\textbf{порядка:}
+\par\smallskip
+\Needspace{43.85bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{70.0000bp 556.6517bp 69.9336bp 253.9147bp}{463.00}
+
+\Needspace{31.77bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{178.3770bp 535.5481bp 256.5210bp 288.4377bp}{177.06}
+
+\Needspace{85.61bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{279.6190bp 469.3358bp 178.3751bp 305.8777bp}{151.56}
+
+Введем обозначения для первой и второй производных:
+\par\smallskip
+\Needspace{54.00bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{151.1240bp 413.1680bp 152.1198bp 390.6741bp}{322.40}
+
+\Needspace{45.10bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{69.9999bp 379.6878bp 69.9416bp 429.6541bp}{463.00}
+
+\Needspace{56.99bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{141.8059bp 336.9508bp 141.8030bp 464.1881bp}{344.08}
+
+\Needspace{56.99bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{179.4651bp 296.3478bp 214.0110bp 504.7911bp}{222.79}
+
+\textbf{Структура}\textbf{ }\textbf{дерева}\textbf{ }\textbf{и}\textbf{ }\textbf{регуляризация:}
+\par\smallskip
+\Needspace{31.57bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{232.4180bp 257.2961bp 283.2663bp 566.8696bp}{87.87}
+
+\Needspace{56.99bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{232.4180bp 216.1948bp 232.9189bp 584.9441bp}{143.45}
+
+\Needspace{31.59bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{87.5591bp 195.0382bp 125.0662bp 629.1036bp}{422.45}
+
+\Needspace{48.03bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{150.4160bp 160.2291bp 307.5908bp 649.0208bp}{151.55}
+
+\Needspace{62.03bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{150.4160bp 114.1481bp 152.0300bp 682.4288bp}{323.28}
+
+\Needspace{56.99bp}
+\SourceStrip{assets/pdf/p02.pdf}{1}{150.4160bp 71.0038bp 223.9990bp 730.1351bp}{243.83}
+
+1
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P02}{2}
+\textbf{Оптимальный}\textbf{ }\textbf{вес}\textbf{ }\textbf{листа:}
+\par\smallskip
+\Needspace{86.02bp}
+\SourceStrip{assets/pdf/p02.pdf}{2}{212.5770bp 680.1882bp 212.5645bp 94.6552bp}{187.83}
+
+\textbf{Минимальное}\textbf{ }\textbf{значение}\textbf{ }\textbf{целевой}\textbf{ }\textbf{функции:}
+\par\smallskip
+\Needspace{56.99bp}
+\SourceStrip{assets/pdf/p02.pdf}{2}{215.4070bp 607.5588bp 69.9841bp 193.5801bp}{342.11}
+
+\textbf{Выигрыш}\textbf{ }\textbf{от}\textbf{ }\textbf{разбиения}\textbf{ }\textbf{(Gain):}
+\par\smallskip
+\Needspace{50.93bp}
+\SourceStrip{assets/pdf/p02.pdf}{2}{162.7290bp 538.5312bp 69.9845bp 268.0981bp}{400.27}
+
+2
+\par\smallskip
+

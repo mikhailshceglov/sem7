@@ -1,0 +1,922 @@
+\chapter{Обзор задач машинного обучения}
+\label{lec:1}
+\section{Обзор задач машинного обучения}
+\label{src:p08}
+\SourceFile{01\_lection\_2026\_ml.pdf}{P08}
+\Needspace{65.00bp}
+\subsubsection*{Лекция 1.}
+\SourceRef{P08}{1}
+\textcolor[RGB]{165,74,80}{Обзор задач машинного} \textcolor[RGB]{165,74,80}{обучения}
+
+Броиловский Антон
+
+по мотивам лекции Никиты Волкова ШАД 2023
+
+2026
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{План курса}
+\SourceRef{P08}{2}
+15.09.26 Введение в ML и метод kNN
+
+22.09.26 Линейная регрессия и основы оптимизации
+
+29.09.26 Логистическая регрессия и классификация
+
+06.10.26 Регуляризация в линейных моделях
+
+13.10.26 Статистические свойства моделей
+
+20.10.26 Решающие деревья и метрики
+
+27.10.26 Случайные леса и валидация
+
+03.11.26 Градиентный бустинг
+
+10.11.26 Обучение без учителя
+
+17.11.26 Обзорная лекция по классическим методам ML
+
+24.11.26 Нейросети и PyTorch
+
+01.12.26 Оптимизация нейросетей
+
+08.12.26 Временные ряды
+
+15.12.26 Байесовский подход
+
+TBD Устный экзамен
+\par\smallskip
+
+
+\Needspace{235.82bp}
+\subsubsection*{Преподаватели}
+\SourceRef{P08}{3}
+\Needspace{182.82bp}
+\SourceStrip{assets/pdf/p08.pdf}{3}{3.4998bp 54.9078bp 26.3430bp 43.8897bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Задачи машинного обучения}
+\SourceRef{P08}{4, 5}
+Возьмём для примера\textbf{ }\textbf{обычную}\textbf{ }\textbf{задачу}\textbf{ }\textbf{из}\textbf{ }\textbf{программирования}.
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p08.pdf}{5}{26.3460bp 158.7569bp 31.6442bp 81.4839bp}{436.69}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p08.pdf}{5}{26.3460bp 141.8199bp 34.9231bp 98.4209bp}{433.07}
+
+отображение x в y, где y отсортированная версия x.
+
+\textbf{В}\textbf{ }\textbf{машинном}\textbf{ }\textbf{обучении} всё по-другому\ldots{}Как?
+\par\smallskip
+\Needspace{41.62bp}
+\SourceStrip{assets/pdf/p08.pdf}{5}{26.3461bp 87.0260bp 162.1487bp 141.2599bp}{292.61}
+
+\textbf{В}\textbf{ }\textbf{данном}\textbf{ }\textbf{случае}\textbf{ }\textbf{функция}\textbf{ }\textbf{отображения}\textbf{ }\textbf{будет}\textbf{ }\textbf{не}\textbf{ }\textbf{единственной!}
+\par\smallskip
+
+
+\Needspace{403.33bp}
+\SourceRef{P08}{6}
+\Needspace{350.33bp}
+\SourceStrip{assets/pdf/p08.pdf}{6}{200.9610bp 20.5950bp 81.9005bp 23.0658bp}{273.09}
+
+
+
+\Needspace{65.00bp}
+\subsection{Задача Регрессии}
+\SourceRef{P08}{7}
+\textcolor[RGB]{165,74,80}{\textbf{Задача}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{Регрессии}}
+\par\smallskip
+
+
+\Needspace{393.08bp}
+\subsubsection*{Линейная Регрессия}
+\SourceRef{P08}{8}
+\Needspace{340.08bp}
+\SourceStrip{assets/pdf/p08.pdf}{8}{75.9530bp 12.3780bp 75.9485bp 29.0046bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Немного терминологии}
+\SourceRef{P08}{9}
+\textcolor[RGB]{165,74,80}{Что есть что на графике с прошлого слайда}
+
+Эти слова будут встречаться до конца курса, поэтому зафиксируем их сразу.
+
+\textbf{Объект} --- отдельный пример, для которого делаем предсказание.
+\par\smallskip
+\Needspace{43.60bp}
+\SourceStrip{assets/pdf/p08.pdf}{9}{54.6930bp 135.4419bp 176.2273bp 91.0519bp}{245.77}
+
+Сколько у неё вкусняшек --- координата по горизонтали.
+
+\textbf{Ответ} (целевая переменная) y --- что мы хотим\textcolor[RGB]{255,0,0}{ предсказать}. Её индекс счастья --- координата по вертикали.
+\par\smallskip
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p08.pdf}{9}{54.6930bp 70.0889bp 52.8961bp 158.5969bp}{381.93}
+
+Все собаки на графике.
+
+Именно выборка --- это и есть «дано» из постановки задачи.
+\par\smallskip
+
+
+\Needspace{393.08bp}
+\subsubsection*{Линейная Регрессия}
+\SourceRef{P08}{10}
+\Needspace{340.08bp}
+\SourceStrip{assets/pdf/p08.pdf}{10}{75.9530bp 12.3780bp 75.9485bp 29.0046bp}{463.00}
+
+
+
+\Needspace{393.08bp}
+\SourceRef{P08}{11}
+\Needspace{340.08bp}
+\SourceStrip{assets/pdf/p08.pdf}{11}{75.9530bp 12.3780bp 75.9485bp 29.0046bp}{463.00}
+
+
+
+\Needspace{82.27bp}
+\SourceRef{P08}{12}
+\Needspace{29.27bp}
+\SourceStrip{assets/pdf/p08.pdf}{12}{139.3200bp 145.0435bp 139.3218bp 94.4359bp}{193.09}
+
+\Needspace{54.82bp}
+\SourceStrip{assets/pdf/p08.pdf}{12}{26.3460bp 103.9619bp 225.6556bp 112.3679bp}{222.50}
+
+Happiness --- Индекс счастья собаки (целевая переменная в данном случае).
+\par\smallskip
+
+
+\Needspace{393.08bp}
+\SourceRef{P08}{13}
+\Needspace{340.08bp}
+\SourceStrip{assets/pdf/p08.pdf}{13}{75.9530bp 12.3780bp 75.9485bp 29.0046bp}{463.00}
+
+
+
+\Needspace{390.75bp}
+\SourceRef{P08}{14}
+\Needspace{337.75bp}
+\SourceStrip{assets/pdf/p08.pdf}{14}{75.9530bp 13.2870bp 75.9485bp 29.6116bp}{463.00}
+
+
+
+\Needspace{390.75bp}
+\SourceRef{P08}{15}
+\Needspace{337.75bp}
+\SourceStrip{assets/pdf/p08.pdf}{15}{75.9530bp 13.2870bp 75.9485bp 29.6116bp}{463.00}
+
+
+
+\Needspace{390.75bp}
+\SourceRef{P08}{16}
+\Needspace{337.75bp}
+\SourceStrip{assets/pdf/p08.pdf}{16}{75.9530bp 13.2870bp 75.9485bp 29.6116bp}{463.00}
+
+
+
+\Needspace{390.75bp}
+\SourceRef{P08}{17}
+\Needspace{337.75bp}
+\SourceStrip{assets/pdf/p08.pdf}{17}{75.9530bp 13.2870bp 75.9485bp 29.6116bp}{463.00}
+
+
+
+\Needspace{390.30bp}
+\SourceRef{P08}{18}
+\Needspace{337.30bp}
+\SourceStrip{assets/pdf/p08.pdf}{18}{75.9530bp 13.4640bp 75.9485bp 29.7296bp}{463.00}
+
+
+
+\Needspace{393.08bp}
+\SourceRef{P08}{19}
+\Needspace{340.08bp}
+\SourceStrip{assets/pdf/p08.pdf}{19}{75.9530bp 12.3780bp 75.9485bp 29.0046bp}{463.00}
+
+
+
+\Needspace{393.08bp}
+\SourceRef{P08}{20}
+\Needspace{340.08bp}
+\SourceStrip{assets/pdf/p08.pdf}{20}{75.9530bp 12.3780bp 75.9485bp 29.0046bp}{463.00}
+
+
+
+\Needspace{393.08bp}
+\SourceRef{P08}{21}
+\Needspace{340.08bp}
+\SourceStrip{assets/pdf/p08.pdf}{21}{75.9530bp 12.3780bp 75.9485bp 29.0046bp}{463.00}
+
+
+
+\Needspace{86.61bp}
+\SourceRef{P08}{22}
+\Needspace{33.61bp}
+\SourceStrip{assets/pdf/p08.pdf}{22}{116.3270bp 159.3895bp 116.3264bp 76.1599bp}{243.86}
+
+\Needspace{54.82bp}
+\SourceStrip{assets/pdf/p08.pdf}{22}{26.3460bp 118.3079bp 207.7685bp 98.0219bp}{242.25}
+
+Happiness --- Индекс счастья собаки (целевая переменная в данном случае).
+
+\textcolor[RGB]{255,0,0}{Зависимость линейна по параметрам, но квадратична по аргументам!}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P08}{23}
+\textcolor[RGB]{165,74,80}{Разнообразие признаков}
+\par\smallskip
+\Needspace{33.61bp}
+\SourceStrip{assets/pdf/p08.pdf}{23}{43.8250bp 143.8455bp 43.8254bp 91.7039bp}{403.94}
+
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p08.pdf}{23}{26.3460bp 111.1349bp 178.0055bp 117.5509bp}{275.10}
+
+Snacks --- Непрерывный признак (количество вкусняшек у собаки),
+
+IsHungry --- Бинарный признак (голодна ли собака),
+
+ToyType --- Категориальный признак (игрушка какой компании у неё есть)
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Что такое «модель» и что такое «обучить»}
+\SourceRef{P08}{24, 25, 26}
+Прямая, парабола, прямая по нескольким признакам --- устройство у всех одно: фиксированная форма плюс несколько чисел, которые можно крутить. Перебрать \textbf{все} функции на свете невозможно, поэтому поиск f всегда заранее сужают до такого набора.
+\par\smallskip
+\Needspace{41.62bp}
+\SourceStrip{assets/pdf/p08.pdf}{26}{26.3461bp 137.4370bp 50.0211bp 90.8489bp}{416.40}
+
+«Всевозможные прямые» --- это модель. Та конкретная прямая, что мы крутили, --- это
+\par\smallskip
+\Needspace{27.23bp}
+\SourceStrip{assets/pdf/p08.pdf}{26}{26.3461bp 108.8358bp 387.2943bp 132.4928bp}{44.05}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p08.pdf}{26}{26.3461bp 86.6270bp 37.5763bp 153.6139bp}{430.14}
+
+\textcolor[RGB]{255,0,0}{по обучающей выборке}.
+\par\smallskip
+\Needspace{28.55bp}
+\SourceStrip{assets/pdf/p08.pdf}{26}{65.4841bp 44.4395bp 65.4766bp 195.6929bp}{356.13}
+
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p08.pdf}{26}{65.4841bp 29.6040bp 161.7412bp 210.6369bp}{249.85}
+
+
+
+\Needspace{94.18bp}
+\subsubsection*{А какая прямая --- правильная?}
+\SourceRef{P08}{27, 28}
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p08.pdf}{28}{26.3460bp 206.2749bp 61.7343bp 22.4109bp}{403.47}
+
+Нужен\textcolor[RGB]{255,0,0}{ измеримый} критерий: число, которое для каждой прямой говорит, насколько она плоха. Тогда «лучшая прямая» --- та, у которой это число минимально.
+
+Естественный кандидат ---\textbf{ остатки}: насколько предсказание промахнулось мимо
+\par\smallskip
+\Needspace{42.22bp}
+\SourceStrip{assets/pdf/p08.pdf}{28}{26.3461bp 120.2555bp 143.7353bp 107.4929bp}{312.94}
+
+Happiness
+\par\smallskip
+\Needspace{126.79bp}
+\SourceStrip{assets/pdf/p08.pdf}{28}{132.6721bp 2.0227bp 118.7585bp 149.1245bp}{223.13}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Функция потерь}
+\SourceRef{P08}{29, 30, 31}
+Просто сложить остатки нельзя: промахи вверх и вниз взаимно уничтожатся, и ужасная прямая получит нулевую ошибку.
+
+Поэтому возводим в квадрат. Получаем\textbf{ функцию}\textbf{ }\textbf{потерь} --- среднеквадратичную
+\par\smallskip
+\Needspace{63.70bp}
+\SourceStrip{assets/pdf/p08.pdf}{31}{26.3461bp 111.8307bp 148.0673bp 96.4609bp}{308.16}
+
+Обратите внимание: L зависит\textcolor[RGB]{255,0,0}{ не от данных} (они фиксированы), а от\textcolor[RGB]{255,0,0}{ параметров}. Каждой прямой она сопоставляет одно число.
+
+Квадрат, а не модуль --- потому что квадрат гладкий, его удобно дифференцировать. Это пригодится на следующей лекции.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Соберём всё вместе}
+\SourceRef{P08}{32, 33, 34}
+«Обучить модель» --- значит найти те параметры, на которых функция потерь
+\par\smallskip
+\Needspace{49.10bp}
+\SourceStrip{assets/pdf/p08.pdf}{34}{26.3460bp 166.6844bp 184.9604bp 54.8309bp}{267.43}
+
+Весь цикл целиком:
+\par\smallskip
+\Needspace{28.55bp}
+\SourceStrip{assets/pdf/p08.pdf}{34}{42.7460bp 129.6524bp 104.8966bp 110.4799bp}{337.71}
+
+2. выбрали\textbf{ функцию}\textbf{ }\textbf{потерь} L --- чем измеряем «плохость» (например, MSE);
+\par\smallskip
+\Needspace{31.13bp}
+\SourceStrip{assets/pdf/p08.pdf}{34}{41.1500bp 98.4589bp 26.3412bp 139.3369bp}{426.20}
+
+4. проверили качество на\textbf{ новых} данных --- это уже\textbf{ метрика}.
+
+\textcolor[RGB]{255,0,0}{Функция потерь и метрика --- разные вещи.} Первую модель минимизирует во время обучения, вторую мы считаем потом, чтобы понять, годится ли результат.
+
+Как именно искать этот минимум --- тема лекции 2.
+\par\smallskip
+
+
+\Needspace{392.47bp}
+\SourceRef{P08}{35}
+\Needspace{339.47bp}
+\SourceStrip{assets/pdf/p08.pdf}{35}{75.9530bp 24.8680bp 75.9485bp 16.9082bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsection{Задача Классификации}
+\SourceRef{P08}{36}
+\textcolor[RGB]{165,74,80}{\textbf{Задача}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{Классификации}}
+\par\smallskip
+
+
+\Needspace{290.14bp}
+\subsubsection*{Классификация}
+\SourceRef{P08}{37}
+\Needspace{237.14bp}
+\SourceStrip{assets/pdf/p08.pdf}{37}{16.8981bp 17.2000bp 26.6007bp 38.5332bp}{463.00}
+
+
+
+\Needspace{207.99bp}
+\SourceRef{P08}{38}
+\Needspace{154.99bp}
+\SourceStrip{assets/pdf/p08.pdf}{38}{26.5438bp 64.4586bp 59.3029bp 61.1382bp}{405.93}
+
+
+
+\Needspace{65.00bp}
+\subsection{Задача Кластеризации}
+\SourceRef{P08}{39}
+\textcolor[RGB]{165,74,80}{\textbf{Задача}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{Кластеризации}}
+\par\smallskip
+
+
+\Needspace{381.18bp}
+\subsubsection*{Кластеризация}
+\SourceRef{P08}{40}
+\Needspace{328.18bp}
+\SourceStrip{assets/pdf/p08.pdf}{40}{75.9530bp 17.0290bp 75.9485bp 32.1051bp}{463.00}
+
+
+
+\Needspace{250.02bp}
+\SourceRef{P08}{41}
+\Needspace{197.02bp}
+\SourceStrip{assets/pdf/p08.pdf}{41}{16.8981bp 37.4820bp 22.2678bp 52.0476bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsection{А теперь решим задачу сами}
+\SourceRef{P08}{42}
+\textcolor[RGB]{165,74,80}{\textbf{А}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{теперь}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{решим}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{задачу}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{сами}}
+\par\smallskip
+
+
+\Needspace{392.36bp}
+\subsubsection*{Классификация}
+\SourceRef{P08}{43}
+\Needspace{339.36bp}
+\SourceStrip{assets/pdf/p08.pdf}{43}{66.0310bp 4.4180bp 66.0267bp 23.4011bp}{463.00}
+
+
+
+\Needspace{392.36bp}
+\SourceRef{P08}{44}
+\Needspace{339.36bp}
+\SourceStrip{assets/pdf/p08.pdf}{44}{66.0310bp 4.4180bp 66.0267bp 23.4011bp}{463.00}
+
+
+
+\Needspace{392.36bp}
+\SourceRef{P08}{45}
+\Needspace{339.36bp}
+\SourceStrip{assets/pdf/p08.pdf}{45}{66.0310bp 4.4180bp 66.0267bp 23.4011bp}{463.00}
+
+
+
+\Needspace{392.36bp}
+\SourceRef{P08}{46}
+\Needspace{339.36bp}
+\SourceStrip{assets/pdf/p08.pdf}{46}{66.0310bp 4.4180bp 66.0267bp 23.4011bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Метод ближайших соседей (kNN)}
+\SourceRef{P08}{47, 48}
+\textbf{Дано:}
+\par\smallskip
+\Needspace{63.27bp}
+\SourceStrip{assets/pdf/p08.pdf}{48}{26.3460bp 143.3349bp 78.1698bp 65.3489bp}{385.32}
+
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p08.pdf}{48}{26.3460bp 113.1239bp 177.4543bp 115.5619bp}{275.71}
+
+\textbf{Решение:}
+\par\smallskip
+\Needspace{67.58bp}
+\SourceStrip{assets/pdf/p08.pdf}{48}{26.3461bp 48.3670bp 30.2191bp 156.4089bp}{438.26}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P08}{49, 50}
+\textbf{Найдём} k\textbf{ }\textbf{ближайших}\textbf{ }\textbf{соседей.} Что это значит? Как это сделать?
+\par\smallskip
+\Needspace{45.62bp}
+\SourceStrip{assets/pdf/p08.pdf}{50}{26.3461bp 165.5770bp 67.7676bp 59.0929bp}{396.81}
+
+Например,\textbf{ Евклидово}\textbf{ }\textbf{расстояние}:
+\par\smallskip
+\Needspace{62.45bp}
+\SourceStrip{assets/pdf/p08.pdf}{50}{154.8991bp 109.0597bp 154.9007bp 100.3669bp}{158.69}
+
+\Needspace{54.38bp}
+\SourceStrip{assets/pdf/p08.pdf}{50}{36.3091bp 65.8360bp 162.9471bp 150.8949bp}{280.73}
+
+m --- пространственная размерность набора признаков.
+
+Остаётся только выбрать k объектов с минимальными значениями расстояния.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P08}{51, 52}
+Остаётся только выбрать k объектов с минимальными значениями расстояния:
+\par\smallskip
+\Needspace{42.53bp}
+\SourceStrip{assets/pdf/p08.pdf}{52}{26.3461bp 175.5100bp 52.7627bp 51.9519bp}{413.37}
+
+\Needspace{71.05bp}
+\SourceStrip{assets/pdf/p08.pdf}{52}{26.3461bp 114.3020bp 74.0950bp 87.3319bp}{389.82}
+
+\textbf{Свойства:}
+
+k --- гиперпараметр модели,
+
+Хороший алгоритм в качестве первого приближения,
+\par\smallskip
+\Needspace{58.12bp}
+\SourceStrip{assets/pdf/p08.pdf}{52}{46.2721bp 25.6350bp 26.5519bp 187.7069bp}{420.31}
+
+
+
+\Needspace{137.77bp}
+\subsubsection*{Взвешенный метод ближайших соседей}
+\SourceRef{P08}{53, 54, 55}
+\Needspace{84.77bp}
+\SourceStrip{assets/pdf/p08.pdf}{55}{26.3460bp 170.4100bp 74.7218bp 18.7949bp}{389.13}
+
+\Needspace{51.64bp}
+\SourceStrip{assets/pdf/p08.pdf}{55}{161.5131bp 132.2767bp 161.5184bp 86.9409bp}{144.08}
+
+\textbf{Способы}\textbf{ }\textbf{определения}\textbf{ }\textbf{вклада:}
+\par\smallskip
+\Needspace{120.89bp}
+\SourceStrip{assets/pdf/p08.pdf}{55}{26.3461bp 13.8570bp 43.7963bp 142.6299bp}{423.27}
+
+более точные предсказания.
+\par\smallskip
+
+
+\Needspace{254.15bp}
+\subsubsection*{Возвращаемся к задаче}
+\SourceRef{P08}{56}
+\Needspace{201.15bp}
+\SourceStrip{assets/pdf/p08.pdf}{56}{16.8981bp 33.9500bp 16.8936bp 49.6932bp}{463.00}
+
+
+
+\Needspace{254.15bp}
+\SourceRef{P08}{57}
+\Needspace{201.15bp}
+\SourceStrip{assets/pdf/p08.pdf}{57}{16.8981bp 33.9500bp 16.8936bp 49.6932bp}{463.00}
+
+
+
+\Needspace{254.15bp}
+\SourceRef{P08}{58}
+\Needspace{201.15bp}
+\SourceStrip{assets/pdf/p08.pdf}{58}{16.8981bp 33.9500bp 16.8936bp 49.6932bp}{463.00}
+
+
+
+\Needspace{254.15bp}
+\SourceRef{P08}{59}
+\Needspace{201.15bp}
+\SourceStrip{assets/pdf/p08.pdf}{59}{16.8981bp 33.9500bp 16.8936bp 49.6932bp}{463.00}
+
+
+
+\Needspace{254.15bp}
+\subsubsection*{Что случилось?}
+\SourceRef{P08}{60}
+\Needspace{201.15bp}
+\SourceStrip{assets/pdf/p08.pdf}{60}{16.8981bp 33.9500bp 16.8936bp 49.6932bp}{463.00}
+
+
+
+\Needspace{393.91bp}
+\subsubsection*{Примеры работы kNN с разным количеством соседей}
+\SourceRef{P08}{61}
+\Needspace{340.91bp}
+\SourceStrip{assets/pdf/p08.pdf}{61}{66.0310bp 3.3430bp 66.0267bp 23.4025bp}{463.00}
+
+
+
+\Needspace{393.91bp}
+\SourceRef{P08}{62}
+\Needspace{340.91bp}
+\SourceStrip{assets/pdf/p08.pdf}{62}{66.0310bp 3.3430bp 66.0267bp 23.4025bp}{463.00}
+
+
+
+\Needspace{393.91bp}
+\SourceRef{P08}{63}
+\Needspace{340.91bp}
+\SourceStrip{assets/pdf/p08.pdf}{63}{66.0310bp 3.3430bp 66.0267bp 23.4025bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsection{Оценка качества классификации}
+\SourceRef{P08}{64}
+\textcolor[RGB]{165,74,80}{\textbf{Оценка}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{качества}} \textcolor[RGB]{165,74,80}{\textbf{классификации}}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Оценка качества классификации}
+\SourceRef{P08}{65, 66, 67}
+\textbf{Как}\textbf{ }\textbf{оценить,}\textbf{ }\textbf{насколько}\textbf{ }\textbf{хорошо}\textbf{ }\textbf{работает}\textbf{ }\textbf{наша}\textbf{ }\textbf{модель?} Самый простой способ --- посчитать\textbf{ точность} модели: это доля правильно угаданных классов среди всех предсказаний.
+\par\smallskip
+\Needspace{29.95bp}
+\SourceStrip{assets/pdf/p08.pdf}{67}{26.3461bp 147.7167bp 183.2850bp 91.1419bp}{269.28}
+
+\Needspace{51.64bp}
+\SourceStrip{assets/pdf/p08.pdf}{67}{155.4411bp 107.0257bp 155.4376bp 112.1849bp}{157.50}
+
+Другое название для оценки качества моделей ---\textbf{ метрика}.
+\par\smallskip
+\Needspace{53.75bp}
+\SourceStrip{assets/pdf/p08.pdf}{67}{26.3461bp 45.1773bp 31.6472bp 172.1229bp}{436.68}
+
+
+
+\Needspace{393.91bp}
+\subsubsection*{Почему всегда выбирать k = 1 --- плохо?}
+\SourceRef{P08}{68}
+\Needspace{340.91bp}
+\SourceStrip{assets/pdf/p08.pdf}{68}{66.0310bp 3.3430bp 66.0267bp 23.4025bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Оценка качества классификации}
+\SourceRef{P08}{69, 70}
+\textbf{Почему}\textbf{ }\textbf{всегда}\textbf{ }\textbf{выбирать}\textbf{ }\textbf{k}\textbf{ }\textbf{=}\textbf{ }\textbf{1}\textbf{ }\textbf{---}\textbf{ }\textbf{плохо?} Такой алгоритм будет плохо работать на новых данных!
+
+\textbf{Как}\textbf{ }\textbf{учесть}\textbf{ }\textbf{это}\textbf{ }\textbf{при}\textbf{ }\textbf{построении}\textbf{ }\textbf{модели?} Нужно правильно работать с данными.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Работа с данными}
+\SourceRef{P08}{71, 72, 73}
+Для создания модели, устойчивой к новым примерам, исходный набор данных разбивается на несколько\textbf{ непересекающихся} частей:
+
+\textbf{Обучающая}\textbf{ }\textbf{выборка} --- набор данных, на котором определяются правила классификации. В нашем случае kNN «запомнит» эти данные, и будет использовать их для определения классов,
+
+\textbf{Тестовая}\textbf{ }\textbf{выборка} --- набор данных, на которых считается оценка качества классификации (метрика),
+
+(опционально)\textbf{ Валидационная}\textbf{ }\textbf{выборка} --- набор данных, на котором также считается метрика, но также подбираются гиперпараметры алгоритма.
+
+\textbf{Как}\textbf{ }\textbf{будем}\textbf{ }\textbf{разбивать}\textbf{ }\textbf{данные?}
+
+\textbf{Случайно:} разбиение данных, путем случайного семплирования,
+
+\textbf{Стратификация}\textbf{ }\textbf{данных:} разбиение с сохранением доли объектов каждого класса,
+
+\textbf{С}\textbf{ }\textbf{учётом}\textbf{ }\textbf{временной}\textbf{ }\textbf{составляющей:} разбивать данные таким образом, чтобы избежать лика из «будущего».
+\par\smallskip
+
+
+\Needspace{82.95bp}
+\subsubsection*{Возвращаемся к оценке качества классификации}
+\SourceRef{P08}{74, 75}
+\Needspace{29.95bp}
+\SourceStrip{assets/pdf/p08.pdf}{75}{26.3460bp 174.2477bp 186.2621bp 64.6109bp}{265.99}
+
+\Needspace{51.64bp}
+\SourceStrip{assets/pdf/p08.pdf}{75}{155.4410bp 132.7327bp 155.4377bp 86.4780bp}{157.50}
+
+Посчитали качество модели на тестовых данных --- Точность 90\%. Это много или мало?
+
+А если кошек в данных 90\%? Тогда, утверждая, что все объекты --- кошки, мы получим качество 90\%!
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{А что в сложных случаях?}
+\SourceRef{P08}{76, 77}
+Теперь попробуем сделать то же самое, но для картинок:
+
+Попробуем ответить на вопрос «на изображении кот или собака?»
+\par\smallskip
+\Needspace{41.62bp}
+\SourceStrip{assets/pdf/p08.pdf}{77}{26.3460bp 144.4109bp 175.3370bp 83.8749bp}{278.05}
+
+\textbf{Сколько}\textbf{ }\textbf{признаков}\textbf{ }\textbf{имеет}\textbf{ }\textbf{такая}\textbf{ }\textbf{картинка?}
+\par\smallskip
+\Needspace{28.43bp}
+\SourceStrip{assets/pdf/p08.pdf}{77}{26.3461bp 120.5000bp 171.8197bp 119.7409bp}{281.93}
+
+\textbf{Проблема:} В пространстве больших размерностей расстояния не информативны.
+
+Всё в kNN держится на одном предположении: близкие объекты имеют похожие ответы. Как только расстояния перестают различать объекты, это предположение рушится.
+\par\smallskip
+
+
+\Needspace{329.07bp}
+\SourceRef{P08}{78}
+\Needspace{276.07bp}
+\SourceStrip{assets/pdf/p08.pdf}{78}{26.3460bp 8.4029bp 44.2864bp 28.3269bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsection{Примеры применения ML в реальной жизни}
+\SourceRef{P08}{79}
+\textcolor[RGB]{165,74,80}{\textbf{Примеры}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{применения}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{ML}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{в}} \textcolor[RGB]{165,74,80}{\textbf{реальной}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{жизни}}
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Прогнозирование стоимости недвижимости}
+\SourceRef{P08}{80, 81, 82}
+Приходит строительная компания и просит оценить их квартиры в Москве. \textbf{На}\textbf{ }\textbf{основе}\textbf{ }\textbf{чего}\textbf{ }\textbf{будем}\textbf{ }\textbf{строить}\textbf{ }\textbf{предсказание?} Признаки:
+
+Числовые: Площадь, высота потолков, удалённость от метро, удалённость от центра и т.д.
+
+Порядковые: Количество комнат, количество санузлов, этаж, и т.д.
+
+Категориальные: Состояние дома, год постройки, и т.д.
+
+Бинарные: Наличие балкона, лифта, охраны, парковки и т.д.
+
+\textbf{Целевой}\textbf{ }\textbf{результат:} Цена квартиры (пространство вещественных чисел > 0)
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P08}{83, 84, 85, 86}
+\textbf{Что}\textbf{ }\textbf{нужно}\textbf{ }\textbf{для}\textbf{ }\textbf{решения}\textbf{ }\textbf{задачи?}
+
+Данные: история купли-продажи квартир в Москве,
+
+Человек, умеющий обучать модели --- Аналитик (мы).
+
+Тогда можно сформулировать задачу машинного обучения так:
+
+На основе истории купли-продажи (обучающей выборки) необходимо построить функцию, оценивающую (предсказывающую) стоимость квартиры.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Кредитный скоринг}
+\SourceRef{P08}{87, 88, 89}
+Теперь представим, что нужно помочь банку ответить на вопрос: Нужно ли давать кредит клиенту, который заполнил о себе анкету.
+
+\textbf{Какие}\textbf{ }\textbf{данные}\textbf{ }\textbf{нам}\textbf{ }\textbf{нужны}\textbf{ }\textbf{на}\textbf{ }\textbf{этот}\textbf{ }\textbf{раз?}\textbf{ }\textbf{Какую}\textbf{ }\textbf{задачу}\textbf{ }\textbf{мы}\textbf{ }\textbf{решаем?} Признаки:
+
+Числовые: Возраст, ЗП, Количество предыдущих займов, Сумма текущего займа.
+
+Категориальные: Пол, Образование, и т.д.
+
+\textbf{Целевой}\textbf{ }\textbf{результат:} Ответ: выдавать кредит или нет. (Бинарная классификация)
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P08}{90}
+\textbf{А}\textbf{ }\textbf{как}\textbf{ }\textbf{выглядят}\textbf{ }\textbf{реальные}\textbf{ }\textbf{данные?}
+\par\smallskip
+\Needspace{139.83bp}
+\SourceStrip{assets/pdf/p08.pdf}{90}{26.3460bp 70.5610bp 26.3426bp 73.8909bp}{463.00}
+
+\Needspace{22.42bp}
+\SourceStrip{assets/pdf/p08.pdf}{90}{93.4180bp 57.1505bp 93.4362bp 188.5300bp}{294.42}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Ранжирование выдачи документов}
+\SourceRef{P08}{91, 92, 93}
+По поисковому запросу нужно выбрать наиболее релевантные документы и расставить их по порядку.
+
+\textbf{Какие}\textbf{ }\textbf{данные}\textbf{ }\textbf{у}\textbf{ }\textbf{нас}\textbf{ }\textbf{есть?}
+
+Запрос пользователя,
+
+База веб-страниц, проиндексированных поисковой системой:
+
+Тематика сайта, Ключевые слова, Популярность сайта, и т.д.
+
+\textbf{Целевой}\textbf{ }\textbf{результат:} Проранжированные ссылки от 1 до N, по мере убывания релевантности.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P08}{94, 95, 96}
+\textbf{Как}\textbf{ }\textbf{решать?} \textbf{Введем}\textbf{ }\textbf{следующие}\textbf{ }\textbf{обозначения:} D --- Один документ из проиндексированной базы данных (веб-страницу) и Q --- исходный поисковый запрос.
+\par\smallskip
+\Needspace{41.00bp}
+\SourceStrip{assets/pdf/p08.pdf}{96}{26.3460bp 146.7183bp 140.5595bp 82.1359bp}{316.44}
+
+\Needspace{53.09bp}
+\SourceStrip{assets/pdf/p08.pdf}{96}{96.5781bp 101.6117bp 96.5806bp 116.2919bp}{287.46}
+
+\Needspace{98.75bp}
+\SourceStrip{assets/pdf/p08.pdf}{96}{26.3461bp 18.9627bp 26.3344bp 157.5779bp}{442.55}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P08}{97}
+\textbf{Самая}\textbf{ }\textbf{простая}\textbf{ }\textbf{модель:}\textbf{ }\textbf{BM25}
+\par\smallskip
+\Needspace{53.09bp}
+\SourceStrip{assets/pdf/p08.pdf}{97}{96.5780bp 149.3127bp 96.5807bp 68.5910bp}{287.46}
+
+\Needspace{54.82bp}
+\SourceStrip{assets/pdf/p08.pdf}{97}{26.3460bp 106.6139bp 165.5983bp 109.7159bp}{288.80}
+
+avgdl --- средняя длина документов в базе данных,
+\par\smallskip
+\Needspace{41.18bp}
+\SourceStrip{assets/pdf/p08.pdf}{97}{26.3460bp 71.1489bp 75.3927bp 157.5369bp}{388.39}
+
+\Needspace{30.08bp}
+\SourceStrip{assets/pdf/p08.pdf}{97}{46.2720bp 54.3109bp 100.9986bp 184.4359bp}{338.12}
+
+b (обычно около 0.75): контролирует нормализацию по длине документа.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\SourceRef{P08}{98}
+\textbf{Преимущества:}
+
+Простой подход, дающий хорошие результаты «из коробки»,
+
+Быстро вычисляется,
+
+Есть гибкость благодаря гиперпараметрам.
+
+\textbf{Проблемы:}
+
+Такая модель не учитывает контекст,
+
+Ограниченная адаптивность: в отличие от ML-моделей, её нельзя обучать и адаптировать к изменениям.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsection{Примеры применения DL моделей в реальной жизни}
+\SourceRef{P08}{99}
+\textcolor[RGB]{165,74,80}{\textbf{Примеры}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{применения}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{DL}} \textcolor[RGB]{165,74,80}{\textbf{моделей}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{в}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{реальной}}\textbf{ }\textcolor[RGB]{165,74,80}{\textbf{жизни}}
+\par\smallskip
+
+
+\Needspace{244.29bp}
+\subsubsection*{Система обнаружения раковых опухолей}
+\SourceRef{P08}{100}
+\Needspace{191.29bp}
+\SourceStrip{assets/pdf/p08.pdf}{100}{16.8981bp 42.5430bp 16.8942bp 50.0389bp}{463.00}
+
+
+
+\Needspace{246.02bp}
+\SourceRef{P08}{101}
+\Needspace{193.02bp}
+\SourceStrip{assets/pdf/p08.pdf}{101}{16.8981bp 41.9210bp 16.8942bp 49.0899bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\SourceRef{P08}{102}
+\textbf{Как}\textbf{ }\textbf{решаем?} Используем нейросети! Обычно задачу сегментации решают с помощью \textbf{Unet-like} архитектуры.
+\par\smallskip
+\Needspace{173.03bp}
+\SourceStrip{assets/pdf/p08.pdf}{102}{36.8231bp 30.3305bp 16.8940bp 85.7311bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Self-driving cars}
+\SourceRef{P08}{103, 104, 105}
+Хотим автоматизировать процесс управления автомобилем.
+\par\smallskip
+\Needspace{248.94bp}
+\SourceStrip{assets/pdf/p08.pdf}{105}{16.8981bp 15.1958bp 46.8253bp 40.4349bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Умная колонка}
+\SourceRef{P08}{106, 107}
+Купили домой умную колонку. Как она работает?
+\par\smallskip
+\Needspace{218.36bp}
+\SourceStrip{assets/pdf/p08.pdf}{107}{20.2181bp 1.9850bp 16.8940bp 67.5358bp}{463.00}
+
+
+
+\Needspace{290.85bp}
+\SourceRef{P08}{108}
+\Needspace{237.85bp}
+\SourceStrip{assets/pdf/p08.pdf}{108}{36.8231bp 31.1800bp 46.6575bp 43.4239bp}{463.00}
+
+Архитектура базового трансформера
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Другие задачи, которые можно решать при помощи нейросетей}
+\SourceRef{P08}{109, 110, 111}
+\textbf{Reinforcement}\textbf{ }\textbf{learning:} Обучение модели посредством взаимодействия какой-либо средой. Модель может взаимодействовать со средой посредством действий (\textbf{actions}). За каждое действие модель будет получать ответ от среды (\textbf{reward}). Положительный ответ --- за правильные действия, отрицательный за неправильные.
+
+Цель --- научить модель выполнять желаемое действие в заданной среде. \textbf{Примеры:}
+
+Игры Alpha GO, Dota2, и другие.
+
+Обучение роботов на производстве.
+
+\textbf{Генерация}\textbf{ }\textbf{изображений:} Это класс моделей, позволяющих генерировать новые изображения, изменять существующие, переносить стили и т.д.
+\par\smallskip
+
+
+\Needspace{284.16bp}
+\subsubsection*{Генерация изображений}
+\SourceRef{P08}{112}
+\Needspace{231.16bp}
+\SourceStrip{assets/pdf/p08.pdf}{112}{13.1651bp 8.9300bp 13.1612bp 43.9679bp}{463.00}
+
+
+
+\Needspace{405.97bp}
+\subsubsection*{А где ещё?}
+\SourceRef{P08}{113}
+\Needspace{352.97bp}
+\SourceStrip{assets/pdf/p08.pdf}{113}{66.0320bp 18.5750bp 105.7133bp 23.4368bp}{450.87}
+
+
+
+\clearpage
+\section{Рукописный конспект}
+\label{src:n03}
+\SourceFile{lec1\_МЛ1.md}{N03}
+\subsection*{Общий вид}
+\noindent Исходное расположение записей. Далее приведены увеличенные фрагменты; соседние фрагменты перекрываются по краям.\par
+\SourceOverview{assets/drawings/n03.pdf}
+\clearpage
+\subsection*{Фрагмент 1.1}
+\SourceRef{N03}{1.1}
+\SourceTile{assets/drawings/n03.pdf}{0.0000bp 2136.4421bp 683.0669bp 0.0000bp}
+\clearpage
+\subsection*{Фрагмент 2.1}
+\SourceRef{N03}{2.1}
+\SourceTile{assets/drawings/n03.pdf}{19.5319bp 386.4421bp 584.3671bp 1635.0000bp}
+\clearpage
+\subsection*{Фрагмент 2.2}
+\SourceRef{N03}{2.2}
+\SourceTile{assets/drawings/n03.pdf}{1348.0000bp 386.4421bp 0.0000bp 1635.0000bp}
+\clearpage
+\subsection*{Фрагмент 3.1}
+\SourceRef{N03}{3.1}
+\SourceTile{assets/drawings/n03.pdf}{254.3659bp 0.0000bp 385.7289bp 3385.0001bp}
+\clearpage

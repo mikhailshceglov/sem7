@@ -1,0 +1,331 @@
+\chapter{Нейронные сети}
+\label{lec:12}
+{\small\color{muted}2026-12-01\par\smallskip
+\noindent\textbullet\enspace Функции активации\par\smallskip
+\noindent\textbullet\enspace Инициализация весов\par\smallskip
+\noindent\textbullet\enspace BatchNorm\par\smallskip
+\noindent\textbullet\enspace DroupOut\par\smallskip}
+\section{Нейронные сети}
+\label{src:p06}
+\SourceFile{main\_1.pdf}{P06}
+\Needspace{115.09bp}
+\subsubsection*{Сведения об источнике}
+\SourceRef{P06}{1}
+\Needspace{62.09bp}
+\SourceStrip{assets/pdf/p06.pdf}{1}{4.9090bp 144.1200bp 0.5400bp 62.5240bp}{463.00}
+
+ШАД СПб
+\par\smallskip
+
+
+\Needspace{98.60bp}
+\subsubsection*{Содержание}
+\SourceRef{P06}{2}
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p06.pdf}{2}{2.0000bp 178.1200bp 327.7429bp 56.0000bp}{198.08}
+
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p06.pdf}{2}{2.0000bp 147.1200bp 326.8047bp 87.0000bp}{199.58}
+
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p06.pdf}{2}{2.0000bp 116.1200bp 312.7211bp 118.0000bp}{222.11}
+
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p06.pdf}{2}{2.0000bp 85.1200bp 370.5175bp 149.0000bp}{129.64}
+
+\Needspace{45.60bp}
+\SourceStrip{assets/pdf/p06.pdf}{2}{2.0000bp 54.1200bp 386.2702bp 180.0000bp}{104.43}
+
+
+
+\Needspace{65.00bp}
+\subsection{Постановка задачи}
+\subsubsection*{Введение}
+\SourceRef{P06}{3}
+Вспомним задачу классификации и логистическую регрессию.
+\par\smallskip
+\Needspace{32.83bp}
+\SourceStrip{assets/pdf/p06.pdf}{3}{21.8600bp 180.7987bp 157.8263bp 55.4542bp}{302.33}
+
+\Needspace{31.11bp}
+\SourceStrip{assets/pdf/p06.pdf}{3}{197.0110bp 158.7627bp 197.0173bp 79.0519bp}{65.70}
+
+\textbf{Ошибка на выборке:}
+\par\smallskip
+\Needspace{55.20bp}
+\SourceStrip{assets/pdf/p06.pdf}{3}{112.8390bp 94.5899bp 112.8438bp 121.4000bp}{251.55}
+
+\Needspace{28.48bp}
+\SourceStrip{assets/pdf/p06.pdf}{3}{21.8600bp 72.5027bp 207.3763bp 167.6901bp}{247.63}
+
+\Needspace{55.20bp}
+\SourceStrip{assets/pdf/p06.pdf}{3}{166.9770bp 27.4219bp 166.2777bp 188.5680bp}{132.80}
+
+
+
+\Needspace{270.90bp}
+\subsubsection*{XOR: логистическая регрессия}
+\SourceRef{P06}{4, 5}
+\Needspace{217.90bp}
+\SourceStrip{assets/pdf/p06.pdf}{5}{15.2748bp 29.2716bp 15.2737bp 37.7380bp}{463.00}
+
+
+
+\Needspace{260.25bp}
+\subsubsection*{Stack more neurons}
+\SourceRef{P06}{6, 7, 8}
+\Needspace{207.25bp}
+\SourceStrip{assets/pdf/p06.pdf}{8}{67.6051bp 50.7887bp 87.9413bp 27.4757bp}{328.98}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Двуслойный перцептрон}
+\SourceRef{P06}{10}
+Мы получили модель простого двуслойного перцептрона
+\par\smallskip
+\Needspace{35.10bp}
+\SourceStrip{assets/pdf/p06.pdf}{10}{57.5181bp 145.0343bp 321.5500bp 89.1609bp}{82.22}
+
+\Needspace{35.10bp}
+\SourceStrip{assets/pdf/p06.pdf}{10}{58.1891bp 112.2203bp 75.6018bp 121.9749bp}{353.00}
+
+\Needspace{30.27bp}
+\SourceStrip{assets/pdf/p06.pdf}{10}{21.5101bp 80.1037bp 284.8680bp 158.4702bp}{162.47}
+
+
+
+\Needspace{248.53bp}
+\SourceRef{P06}{11, 12}
+\Needspace{195.53bp}
+\SourceStrip{assets/pdf/p06.pdf}{12}{15.3441bp 41.5027bp 30.4585bp 47.3732bp}{450.14}
+
+
+
+\Needspace{247.75bp}
+\SourceRef{P06}{9, 13}
+\Needspace{194.75bp}
+\SourceStrip{assets/pdf/p06.pdf}{13}{15.3441bp 42.2097bp 32.0827bp 47.3732bp}{448.35}
+
+
+
+\Needspace{82.66bp}
+\subsubsection*{Автоматическое дифференцирование: пример}
+\SourceRef{P06}{14, 15}
+\Needspace{29.66bp}
+\SourceStrip{assets/pdf/p06.pdf}{15}{175.7470bp 202.6753bp 175.7434bp 36.4446bp}{112.66}
+
+\Needspace{98.09bp}
+\SourceStrip{assets/pdf/p06.pdf}{15}{61.1780bp 121.8968bp 66.4510bp 55.2407bp}{359.81}
+
+\textbf{Прямой проход}
+\par\smallskip
+\Needspace{28.50bp}
+\SourceStrip{assets/pdf/p06.pdf}{15}{80.0951bp 69.1388bp 304.6071bp 171.0311bp}{76.00}
+
+\Needspace{28.73bp}
+\SourceStrip{assets/pdf/p06.pdf}{15}{81.0041bp 47.0858bp 305.4988bp 192.8827bp}{74.01}
+
+
+
+\Needspace{281.58bp}
+\SourceRef{P06}{16}
+\Needspace{228.58bp}
+\SourceStrip{assets/pdf/p06.pdf}{16}{43.2671bp 22.4998bp 66.4510bp 36.4446bp}{379.58}
+
+
+
+\Needspace{281.84bp}
+\SourceRef{P06}{17}
+\Needspace{228.84bp}
+\SourceStrip{assets/pdf/p06.pdf}{17}{43.2671bp 22.2608bp 66.4510bp 36.4446bp}{379.58}
+
+
+
+\Needspace{281.84bp}
+\SourceRef{P06}{18}
+\Needspace{228.84bp}
+\SourceStrip{assets/pdf/p06.pdf}{18}{43.2671bp 22.2608bp 66.4510bp 36.4446bp}{379.58}
+
+
+
+\Needspace{272.67bp}
+\subsubsection*{XOR: двуслойный перцептрон}
+\SourceRef{P06}{19}
+\Needspace{219.67bp}
+\SourceStrip{assets/pdf/p06.pdf}{19}{24.0060bp 29.2716bp 24.0032bp 37.7380bp}{447.71}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Что выбираем при построении нейронной сети?}
+\SourceRef{P06}{20}
+На обучение сети влияют:
+\par\smallskip
+\Needspace{34.82bp}
+\SourceStrip{assets/pdf/p06.pdf}{20}{15.0000bp 134.8547bp 309.2093bp 106.0000bp}{206.93}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p06.pdf}{20}{15.0000bp 118.3167bp 303.4275bp 122.6942bp}{216.18}
+
+\Needspace{34.95bp}
+\SourceStrip{assets/pdf/p06.pdf}{20}{15.0000bp 101.7787bp 223.4965bp 139.0000bp}{344.07}
+
+\Needspace{34.57bp}
+\SourceStrip{assets/pdf/p06.pdf}{20}{15.0000bp 85.2407bp 267.5474bp 155.7702bp}{273.59}
+
+
+
+\Needspace{261.36bp}
+\subsection{Функции активации}
+\subsubsection*{Функция активации. Сигмоида}
+\SourceRef{P06}{21, 22}
+\Needspace{208.36bp}
+\SourceStrip{assets/pdf/p06.pdf}{22}{8.9091bp 34.8805bp 43.4358bp 42.3813bp}{442.92}
+
+
+
+\Needspace{176.24bp}
+\subsubsection*{Функции активации. ReLU}
+\SourceRef{P06}{24}
+\Needspace{123.24bp}
+\SourceStrip{assets/pdf/p06.pdf}{24}{45.8231bp 124.9442bp 123.3965bp 29.4122bp}{313.89}
+
+\textbf{Проблема:} зануление выходов не несёт никакой полезной информации в backward pass.
+\par\smallskip
+
+
+\Needspace{289.54bp}
+\SourceRef{P06}{23, 25}
+\Needspace{236.54bp}
+\SourceStrip{assets/pdf/p06.pdf}{25}{13.6821bp 16.3069bp 8.9032bp 29.8112bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsection{Инициализация весов}
+\subsubsection*{Инициализация весов. Один слой}
+\SourceRef{P06}{26, 27, 28}
+\textbf{Рассмотрим линейный слой:}
+\par\smallskip
+\Needspace{31.11bp}
+\SourceStrip{assets/pdf/p06.pdf}{28}{161.3390bp 177.2718bp 161.3442bp 60.5429bp}{144.47}
+
+\Needspace{30.63bp}
+\SourceStrip{assets/pdf/p06.pdf}{28}{8.9090bp 150.7987bp 223.3493bp 87.4471bp}{244.30}
+
+\textbf{Предположение:} входы и веса независимы.
+\par\smallskip
+\Needspace{33.47bp}
+\SourceStrip{assets/pdf/p06.pdf}{28}{142.1961bp 103.9099bp 142.2010bp 131.7601bp}{186.73}
+
+\Needspace{55.82bp}
+\SourceStrip{assets/pdf/p06.pdf}{28}{138.2001bp 48.3109bp 138.2051bp 167.1160bp}{195.56}
+
+\textbf{Вывод:} разброс выхода зависит от числа входов и дисперсии весов.
+\par\smallskip
+
+
+\Needspace{261.15bp}
+\subsubsection*{Инициализация весов. Глубина сети}
+\SourceRef{P06}{29}
+\Needspace{208.15bp}
+\SourceStrip{assets/pdf/p06.pdf}{29}{47.2000bp 43.5601bp 48.7829bp 33.8895bp}{394.74}
+
+Небольшое изменение масштаба усиливается с глубиной.
+\par\smallskip
+
+
+\Needspace{65.00bp}
+\subsubsection*{Инициализация весов. Обратный проход}
+\SourceRef{P06}{30}
+\textbf{Та же проблема с градиентами:} при передаче назад они тоже умножаются на веса.
+\par\smallskip
+\Needspace{45.14bp}
+\SourceStrip{assets/pdf/p06.pdf}{30}{192.1760bp 144.8668bp 190.9852bp 80.2387bp}{77.70}
+
+При независимых весах и градиентах:
+\par\smallskip
+\Needspace{55.40bp}
+\SourceStrip{assets/pdf/p06.pdf}{30}{117.6130bp 84.0879bp 117.6182bp 131.7217bp}{241.01}
+
+\Needspace{33.93bp}
+\SourceStrip{assets/pdf/p06.pdf}{30}{197.3070bp 57.4812bp 197.3122bp 177.7781bp}{65.05}
+
+
+
+\Needspace{228.97bp}
+\subsubsection*{Инициализация Xavier}
+\SourceRef{P06}{31, 32}
+\Needspace{175.97bp}
+\SourceStrip{assets/pdf/p06.pdf}{32}{8.9090bp 55.1057bp 103.2940bp 51.4882bp}{376.84}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Инициализация Kaiming (He)}
+\SourceRef{P06}{33}
+После ReLU среднее не равно нулю, поэтому смотрим на средний квадрат.
+\par\smallskip
+\Needspace{46.74bp}
+\SourceStrip{assets/pdf/p06.pdf}{33}{130.3270bp 151.1117bp 130.3322bp 72.5377bp}{212.94}
+
+\textbf{Идея:} компенсировать потерю половины среднего квадрата.
+\par\smallskip
+\Needspace{85.28bp}
+\SourceStrip{assets/pdf/p06.pdf}{33}{181.8660bp 50.2626bp 181.8712bp 138.4802bp}{99.14}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{BatchNorm}
+\SourceRef{P06}{34, 35}
+Масштаб активаций меняется и после инициализации --- во время обучения.
+
+\textbf{Идея:} нормализуем каждый признак по текущему батчу.
+\par\smallskip
+\Needspace{30.33bp}
+\SourceStrip{assets/pdf/p06.pdf}{35}{8.9090bp 171.5317bp 138.4537bp 66.9842bp}{338.02}
+
+\Needspace{55.20bp}
+\SourceStrip{assets/pdf/p06.pdf}{35}{127.5200bp 127.2389bp 128.0169bp 88.7510bp}{218.60}
+
+\Needspace{54.32bp}
+\SourceStrip{assets/pdf/p06.pdf}{35}{191.4500bp 83.9977bp 192.9484bp 132.7927bp}{76.33}
+
+\Needspace{28.52bp}
+\SourceStrip{assets/pdf/p06.pdf}{35}{8.9090bp 66.4027bp 256.1529bp 173.7492bp}{208.08}
+
+\Needspace{31.89bp}
+\SourceStrip{assets/pdf/p06.pdf}{35}{196.6091bp 34.5807bp 197.1883bp 202.5207bp}{65.96}
+
+\Needspace{28.52bp}
+\SourceStrip{assets/pdf/p06.pdf}{35}{8.9091bp 16.4447bp 142.3849bp 223.7071bp}{333.68}
+
+
+
+\Needspace{191.51bp}
+\subsubsection*{BatchNorm. Обучение и предсказание}
+\SourceRef{P06}{36}
+\Needspace{138.51bp}
+\SourceStrip{assets/pdf/p06.pdf}{36}{8.9091bp 67.2357bp 14.5536bp 70.3732bp}{463.00}
+
+
+
+\Needspace{65.00bp}
+\subsubsection*{Dropout}
+\SourceRef{P06}{37}
+\textbf{Регуляризация:} при обучении случайно зануляем часть активаций.
+\par\smallskip
+\Needspace{162.18bp}
+\SourceStrip{assets/pdf/p06.pdf}{37}{8.9091bp 44.5342bp 54.0294bp 74.5507bp}{431.22}
+
+
+
+\Needspace{212.32bp}
+\subsubsection*{Dropout. Обучение и предсказание}
+\SourceRef{P06}{38}
+\Needspace{159.32bp}
+\SourceStrip{assets/pdf/p06.pdf}{38}{8.9091bp 57.7267bp 31.8990bp 63.9482bp}{455.66}
+
+

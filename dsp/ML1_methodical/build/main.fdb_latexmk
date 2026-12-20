@@ -1,0 +1,24 @@
+# Fdb version 4
+["lualatex"] 1796849754 "main.tex" "build/main.pdf" "main" 1796849754 2
+  "/usr/share/texlive/texmf-dist/tex/latex/base/bk11.clo" 1667332637 8303 d72a7d6fa3154e1849d1feec8fb68ae9 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/base/book.cls" 1667332637 23268 e47ccb36cfcf2953d1028f31ec508224 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty" 1654720880 5119 4ce42f43368f652f9c9522d943cce8e4 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/base/ltluatex.lua" 1667332637 24386 83c652de0f414f3e99ca4bc3359bc2f2 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty" 1642282977 150585 e7858b29d466f38afac90db54bb48055 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.lua" 1642282977 3021 d020be140dbb56718a42324548f9a72e ""
+  "/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty" 1642282977 1656 7e824878bad4df5a3e8bba4e463d9126 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def" 1673989714 30800 b6c94a4019ed1f4752f2973a6755cd8d ""
+  "/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.lua" 1673989714 16940 14e757e1be9764a86135ad5b4b883d66 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty" 1673989714 6107 5b9ef4da92c9847f7480454f61dace5d ""
+  "/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty" 1673989714 6812 15bc6b0b734bc50fd1694a0947c28886 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/latexconfig/lualatexquotejobname.lua" 1308175312 1031 977f79ff10b802fc398926378bec58e9 ""
+  "/usr/share/texmf/fonts/tfm/public/lm/rm-lmr10.tfm" 1254269338 11868 4f81e9b6033c032bdaf9884f4d7ef412 ""
+  "/usr/share/texmf/tex/latex/lm/ot1lmr.fd" 1616454256 1882 28c08db1407ebff35a658fd141753d16 ""
+  "/var/lib/texmf/web2c/luahbtex/lualatex.fmt" 1781177923 11864594 bc945223421f16c0283a0893934e393d ""
+  "build/main.aux" 1796849754 32 3985256e7290058c681f74d7a3565a19 "lualatex"
+  "main.tex" 1796849715 7328 19eee62c09b40a644bb2456a5fd1c4f0 ""
+  (generated)
+  "build/main.aux"
+  "build/main.log"
+  "build/main.pdf"
+  (rewritten before read)

@@ -1,0 +1,797 @@
+[
+  {
+    "id": "p01",
+    "kind": "pdf",
+    "name": "10_ml_advanced.pdf",
+    "original": "Pasted image/10_ml_advanced.pdf",
+    "path": "sources/pdf/p01.pdf",
+    "sha256": "7d29107ab0b59f21d78d446452973cda630c1afe14f9c7ba1dbc6fc6deada632"
+  },
+  {
+    "id": "p02",
+    "kind": "pdf",
+    "name": "XGBoost 1.pdf",
+    "original": "Pasted image/XGBoost 1.pdf",
+    "path": "sources/pdf/p02.pdf",
+    "sha256": "25cea20d63122ca18dee6808ce4b70f6452ec81a446f496c732f85252dc3ed07"
+  },
+  {
+    "id": "p03",
+    "kind": "pdf",
+    "name": "decision_trees_complete.pdf",
+    "original": "Pasted image/decision_trees_complete.pdf",
+    "path": "sources/pdf/p03.pdf",
+    "sha256": "691c84995d55401a5804ca4b262b99c91c4969de25825baf16a46fdf37c707b0"
+  },
+  {
+    "id": "p04",
+    "kind": "pdf",
+    "name": "glm_complete 1.pdf",
+    "original": "Pasted image/glm_complete 1.pdf",
+    "path": "sources/pdf/p04.pdf",
+    "sha256": "594eabd48b54c3dfcca2243bcac2fff1c96a6404f3df9ea896c34506f642fce4"
+  },
+  {
+    "id": "p05",
+    "kind": "pdf",
+    "name": "main.pdf",
+    "original": "Pasted image/main.pdf",
+    "path": "sources/pdf/p05.pdf",
+    "sha256": "6cf01270b0e7fb01dd34c1f716c8020f209c9787ac4fbd6ceedc64712afdadfb"
+  },
+  {
+    "id": "p06",
+    "kind": "pdf",
+    "name": "main_1.pdf",
+    "original": "Pasted image/main_1.pdf",
+    "path": "sources/pdf/p06.pdf",
+    "sha256": "fb2e783224125e6bcf52d3a574f348d95e253e2d8ca075b9f98e3b6f8c5b5854"
+  },
+  {
+    "id": "p07",
+    "kind": "pdf",
+    "name": "unsupervised.pdf",
+    "original": "Pasted image/unsupervised.pdf",
+    "path": "sources/pdf/p07.pdf",
+    "sha256": "1ee491a81687cd5cde3b6897142dcf60a89adbf85c5ab1e433c54257d88f176b"
+  },
+  {
+    "id": "i01",
+    "kind": "images",
+    "name": "Снимок экрана 2026-08-11 в 07.03.40.png",
+    "original": "Pasted image/Снимок экрана 2026-08-11 в 07.03.40.png",
+    "path": "sources/images/i01.png",
+    "sha256": "d46d6512d55d89ebb5b88e60d11d57a27639db356febd8efd9296aab78dc0150"
+  },
+  {
+    "id": "i02",
+    "kind": "images",
+    "name": "Снимок экрана 2026-08-11 в 07.04.05.png",
+    "original": "Pasted image/Снимок экрана 2026-08-11 в 07.04.05.png",
+    "path": "sources/images/i02.png",
+    "sha256": "3ca8c198c307b2d7a4990455802d4e801d2f5e69068cc1ea3bf7220c4726170e"
+  },
+  {
+    "id": "i03",
+    "kind": "images",
+    "name": "Снимок экрана 2026-08-11 в 08.51.40.png",
+    "original": "Pasted image/Снимок экрана 2026-08-11 в 08.51.40.png",
+    "path": "sources/images/i03.png",
+    "sha256": "3f9ddb5a76aa0e33ff48d12eeaa5d85bbfaa099f5fad4432271f78a60d4947aa"
+  },
+  {
+    "id": "i04",
+    "kind": "images",
+    "name": "Снимок экрана 2026-10-13 в 20.10.06.png",
+    "original": "Pasted image/Снимок экрана 2026-10-13 в 20.10.06.png",
+    "path": "sources/images/i04.png",
+    "sha256": "1885a0c5420a349016ba7d2c777bb50aeb0d4ede273ed26b8f3e0615480b5cdb"
+  },
+  {
+    "id": "i05",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-05 в 19.37.02.png",
+    "original": "Pasted image/Снимок экрана 2026-11-05 в 19.37.02.png",
+    "path": "sources/images/i05.png",
+    "sha256": "d57ea619f26328fab54b3ac5ac8e3b82d9f4207de57bb35c425d1763e6423c74"
+  },
+  {
+    "id": "i06",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 21.26.13.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 21.26.13.png",
+    "path": "sources/images/i06.png",
+    "sha256": "389c531644fdfd14202c738e68c3df297d0044aecc65e024131955427498f41a"
+  },
+  {
+    "id": "i07",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 21.30.19.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 21.30.19.png",
+    "path": "sources/images/i07.png",
+    "sha256": "8c92e017b5659cf8f905dc066646db3af2d6c95220109ed8ca121a96da6f12e6"
+  },
+  {
+    "id": "i08",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 21.39.06.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 21.39.06.png",
+    "path": "sources/images/i08.png",
+    "sha256": "82c642d8fc56ab438f15734e2ac76523ad394e00421a45dab749598f09595f98"
+  },
+  {
+    "id": "i09",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 21.44.00.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 21.44.00.png",
+    "path": "sources/images/i09.png",
+    "sha256": "114c3df858f3e88b89676a68661c77cb7f937eee7902c4daaf3b6f33d0d06b5c"
+  },
+  {
+    "id": "i10",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 21.54.52.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 21.54.52.png",
+    "path": "sources/images/i10.png",
+    "sha256": "66fbabdfe67519814530574b2eff8dd13eff4f15652e5af1a168f3dfc94e404f"
+  },
+  {
+    "id": "i11",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.02.28.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.02.28.png",
+    "path": "sources/images/i11.png",
+    "sha256": "13f25f912e3cf3c6df3f38e615c4fd76dabb2b189db11ee858d0651323420f3b"
+  },
+  {
+    "id": "i12",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.11.10.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.11.10.png",
+    "path": "sources/images/i12.png",
+    "sha256": "d109d40f7e032f0e3bead40847d972223378978a04ad5b0b50242060b81c3f7e"
+  },
+  {
+    "id": "i13",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.18.34.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.18.34.png",
+    "path": "sources/images/i13.png",
+    "sha256": "fb120602f0cd10e435befa4acce09b53b398c942d1f9c417d7eade098781597e"
+  },
+  {
+    "id": "i14",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.20.59.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.20.59.png",
+    "path": "sources/images/i14.png",
+    "sha256": "dbe5e3e718e4eb8d4508d5295b312f883b7dad4a16c652e23cb5e47ce09b949b"
+  },
+  {
+    "id": "i15",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.25.55.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.25.55.png",
+    "path": "sources/images/i15.png",
+    "sha256": "70be681bb18faa2a0cbc29c579ebe558fcd9cb48efc96e0271f86bd701dde2bb"
+  },
+  {
+    "id": "i16",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.33.16.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.33.16.png",
+    "path": "sources/images/i16.png",
+    "sha256": "aec8ae5e49b897ede00605c70c36f561fb1e864cd91e92e72dce946be4f20313"
+  },
+  {
+    "id": "i17",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.34.10.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.34.10.png",
+    "path": "sources/images/i17.png",
+    "sha256": "28ace9f183307a89c5ee3e8ab072fb4bc3f59cf78f1ab813e845127b0dd4cd47"
+  },
+  {
+    "id": "i18",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.35.55.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.35.55.png",
+    "path": "sources/images/i18.png",
+    "sha256": "2c1f92ef2a808fef4d16567875c0f46e8b46af1364c0cf6ddfc47c611030f3ff"
+  },
+  {
+    "id": "i19",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.38.23.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.38.23.png",
+    "path": "sources/images/i19.png",
+    "sha256": "5ff759c115ea53897b7eb2b1074e482d93be3df16993a522588bef29990bc790"
+  },
+  {
+    "id": "i20",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.40.36.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.40.36.png",
+    "path": "sources/images/i20.png",
+    "sha256": "345eb099324ab9df4ce2ec24991a525aa2a52eb58a5326961b4b07862bf08cc0"
+  },
+  {
+    "id": "i21",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.45.38.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.45.38.png",
+    "path": "sources/images/i21.png",
+    "sha256": "f4373b199060fd39f12b406e6e878aa60c11b6d6cd2bfe104c1f9133e0ec8284"
+  },
+  {
+    "id": "i22",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.47.01.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.47.01.png",
+    "path": "sources/images/i22.png",
+    "sha256": "1d64c9d572b2f76a2854040a5092dfea73ed0b490419fdcc7f1cb38332a47157"
+  },
+  {
+    "id": "i23",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.48.18.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.48.18.png",
+    "path": "sources/images/i23.png",
+    "sha256": "24e63fe2c020c5775502486242b6e539808883eeeb5f3a51b92c83413178f6d0"
+  },
+  {
+    "id": "i24",
+    "kind": "images",
+    "name": "Снимок экрана 2026-11-07 в 22.49.17.png",
+    "original": "Pasted image/Снимок экрана 2026-11-07 в 22.49.17.png",
+    "path": "sources/images/i24.png",
+    "sha256": "cc22a213895a0a6cd9fbb3a9bfa06063046651803c6c8d7f3d36fc987a135e48"
+  },
+  {
+    "id": "i25",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 16.59.51.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 16.59.51.png",
+    "path": "sources/images/i25.png",
+    "sha256": "fd89a695d3b66bb73dcb829a390c58f9d0b698eb1607e4d13168388695e54acc"
+  },
+  {
+    "id": "i26",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.01.11.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.01.11.png",
+    "path": "sources/images/i26.png",
+    "sha256": "b3d081f3b084b0ceb014e98aab72b99b2902691d7a1c4179e403f94f23878147"
+  },
+  {
+    "id": "i27",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.01.20.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.01.20.png",
+    "path": "sources/images/i27.png",
+    "sha256": "1b63599ab071911b12d0e1b225a5cef1446441686fd3487de67948a6e922a4cd"
+  },
+  {
+    "id": "i28",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.01.56.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.01.56.png",
+    "path": "sources/images/i28.png",
+    "sha256": "ff726ab9004ca1d37434f50992cede1d387adae529d7b19b6c8a2ec44e43f870"
+  },
+  {
+    "id": "i29",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.04.03.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.04.03.png",
+    "path": "sources/images/i29.png",
+    "sha256": "39970b4cf564706ac321c172c99bb20290d2c62e677749bba053bb5687656dce"
+  },
+  {
+    "id": "i30",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.08.54.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.08.54.png",
+    "path": "sources/images/i30.png",
+    "sha256": "edbe1bbdc8b9bd569ff99813baf906b323cab1ced1fcaa2901ad3a3c14adfa6b"
+  },
+  {
+    "id": "i31",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.09.03.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.09.03.png",
+    "path": "sources/images/i31.png",
+    "sha256": "e57c6ebc3fbadad73276328104d72dfcb998114aad0e48dc50acf606d03bb483"
+  },
+  {
+    "id": "i32",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.10.30.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.10.30.png",
+    "path": "sources/images/i32.png",
+    "sha256": "7191f353b8e898e3c86b792407c5517fb310c81144568facea335e81d2b56eaa"
+  },
+  {
+    "id": "i33",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.10.56.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.10.56.png",
+    "path": "sources/images/i33.png",
+    "sha256": "2c90c42dca3a394701ad7779389a7b192484c6ae1ce729621aa3f31912829c95"
+  },
+  {
+    "id": "i34",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.11.56.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.11.56.png",
+    "path": "sources/images/i34.png",
+    "sha256": "7bf32c3b9834a99daca0295e2741dab945f4253c1adaf84850d10d17a3eb3fbf"
+  },
+  {
+    "id": "i35",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.13.25.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.13.25.png",
+    "path": "sources/images/i35.png",
+    "sha256": "dd1cf4213d705c580a43d78925b3b7c6c3598724720eb5365d3fab7c532719a8"
+  },
+  {
+    "id": "i36",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.16.17.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.16.17.png",
+    "path": "sources/images/i36.png",
+    "sha256": "6d77eec8301759467a6c23ac03e12aaa8f9bd0b784e07e3b8f63abd71513ab5d"
+  },
+  {
+    "id": "i37",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.18.58.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.18.58.png",
+    "path": "sources/images/i37.png",
+    "sha256": "308f003a015bc0daea977fdfb1398ec8561708ccece382aeb90f0bcecd2887f4"
+  },
+  {
+    "id": "i38",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.20.52.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.20.52.png",
+    "path": "sources/images/i38.png",
+    "sha256": "98fba5bb9ce585a355f1ea7160806f1d51d100d2ec37133c193343a768233f4b"
+  },
+  {
+    "id": "i39",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.23.37.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.23.37.png",
+    "path": "sources/images/i39.png",
+    "sha256": "57edfea2099e1ead71b15627aea2c5fe691105e01a185395e684e32b971b7341"
+  },
+  {
+    "id": "i40",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.23.52.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.23.52.png",
+    "path": "sources/images/i40.png",
+    "sha256": "ff6894b80a8e197bd3f7e2db9d2a6a0d236e6e762d2151125144c6fabeec432a"
+  },
+  {
+    "id": "i41",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.25.26.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.25.26.png",
+    "path": "sources/images/i41.png",
+    "sha256": "3771802ec61ba1a200ffe64ba36504c72f1f6ba1693a84796362457412bb1556"
+  },
+  {
+    "id": "i42",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.25.37.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.25.37.png",
+    "path": "sources/images/i42.png",
+    "sha256": "2d6024fec360c7cc7c2bcd8c438b193cdd2c4979deaa0b50ab6c7135ff7fdffd"
+  },
+  {
+    "id": "i43",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.26.27.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.26.27.png",
+    "path": "sources/images/i43.png",
+    "sha256": "5ebe231a78113a2ddeab6d8932774e522e4d01e420abb2d32ae52df7c4f1e45b"
+  },
+  {
+    "id": "i44",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.30.34.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.30.34.png",
+    "path": "sources/images/i44.png",
+    "sha256": "98bd9927d9787d3a691d31b7fdd049577ff9c8641a2c8aad1dd427c5a86b4b28"
+  },
+  {
+    "id": "i45",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.30.59.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.30.59.png",
+    "path": "sources/images/i45.png",
+    "sha256": "88205ae9d5d67b5701f0dc45081c6214f84b4b027acbb6a8a395ea23887ecd4a"
+  },
+  {
+    "id": "i46",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.31.16.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.31.16.png",
+    "path": "sources/images/i46.png",
+    "sha256": "365700eced806b8d065f993eb140bf14a74795fc8cda73441c5740c5d778b019"
+  },
+  {
+    "id": "i47",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.32.29.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.32.29.png",
+    "path": "sources/images/i47.png",
+    "sha256": "a3f2391dbb99a443df16a7b47db03233d538d847cc332f32518e417a349b5c75"
+  },
+  {
+    "id": "i48",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.34.00.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.34.00.png",
+    "path": "sources/images/i48.png",
+    "sha256": "23f4704497b211c399b84fd26540b4a8c2dcdd31729a9181458956abc157e31d"
+  },
+  {
+    "id": "i49",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.34.51.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.34.51.png",
+    "path": "sources/images/i49.png",
+    "sha256": "1bfd4df3776ea79e1f8ada4bb4e5977c502cdf1f0b59a548c0cca490e355d26e"
+  },
+  {
+    "id": "i50",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.35.09.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.35.09.png",
+    "path": "sources/images/i50.png",
+    "sha256": "88f6380a72bf2d8e52f3e1b89df94f69725a936f2b8f12d1045c5987fddac91f"
+  },
+  {
+    "id": "i51",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.35.28.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.35.28.png",
+    "path": "sources/images/i51.png",
+    "sha256": "f973e06189921be7fa1417cd42d58cf1c88fabbf17bde740dad5281c484d8109"
+  },
+  {
+    "id": "i52",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.35.43.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.35.43.png",
+    "path": "sources/images/i52.png",
+    "sha256": "5205f2cb8878c91fb679a9ed63b8712d42b9852e98aebcf33569e2a3a4af0fe6"
+  },
+  {
+    "id": "i53",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.38.43.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.38.43.png",
+    "path": "sources/images/i53.png",
+    "sha256": "1884c30a9340a19a86f49c5a2c3746a20ef2637ef2f0077e6bc9b84162c063e7"
+  },
+  {
+    "id": "i54",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.38.58.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.38.58.png",
+    "path": "sources/images/i54.png",
+    "sha256": "cd8ca5aba77ab0cdf189a414d03120365b1ecbf7ecf47be135d3f632f2c6bf81"
+  },
+  {
+    "id": "i55",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.40.51.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.40.51.png",
+    "path": "sources/images/i55.png",
+    "sha256": "2da91c67b6e5cabd12b09925bff33cb88a34aca875948a3eeaa98ef0592ec052"
+  },
+  {
+    "id": "i56",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 17.41.29.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 17.41.29.png",
+    "path": "sources/images/i56.png",
+    "sha256": "b45b72411cb2a5a3da2e68712fc03399a02fb1f321cb58873d35ceb7d56f7fc9"
+  },
+  {
+    "id": "i57",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 22.56.05.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 22.56.05.png",
+    "path": "sources/images/i57.png",
+    "sha256": "8516965bc6cc0a6a552269ee5f63d45104d920581ed74b1906860e3870398743"
+  },
+  {
+    "id": "i58",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 22.56.38.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 22.56.38.png",
+    "path": "sources/images/i58.png",
+    "sha256": "79c298ef625edda8f7df4e5e8d9b963c4c4c236173210d32f09183bf52f36356"
+  },
+  {
+    "id": "i59",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 22.56.58.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 22.56.58.png",
+    "path": "sources/images/i59.png",
+    "sha256": "104d4ceb56a849daec7fc3d459508da60b994b379183d4355dfea6373f0ae50e"
+  },
+  {
+    "id": "i60",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 22.58.22.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 22.58.22.png",
+    "path": "sources/images/i60.png",
+    "sha256": "8a74596b05ce2942c8adf122f7deb718a30f480d17b5997fdbc2e0791824696c"
+  },
+  {
+    "id": "i61",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 23.06.42.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 23.06.42.png",
+    "path": "sources/images/i61.png",
+    "sha256": "f38b8649b1a8e5f0bedba863e5563945e59c97d1588ca4d7f0a9f0f11248e25c"
+  },
+  {
+    "id": "i62",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 23.08.23.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 23.08.23.png",
+    "path": "sources/images/i62.png",
+    "sha256": "891602d792962999483e505af891e458f618965d0e58813253b8a253a19e1843"
+  },
+  {
+    "id": "i63",
+    "kind": "images",
+    "name": "Снимок экрана — 2026-12-09 в 23.23.55.png",
+    "original": "Pasted image/Снимок экрана — 2026-12-09 в 23.23.55.png",
+    "path": "sources/images/i63.png",
+    "sha256": "e1c2cc15d17bf1324566964bb4b2aaa47974bef1111f30346f01c2156075d936"
+  },
+  {
+    "id": "p08",
+    "kind": "pdf",
+    "name": "01_lection_2026_ml.pdf",
+    "original": "YSDA/ML_1/01_lection_2026_ml.pdf",
+    "path": "sources/pdf/p08.pdf",
+    "sha256": "ace6429f0f96602e9b8a58b302e9d0b833442abfe02f06cf793aac719a21cfee"
+  },
+  {
+    "id": "p09",
+    "kind": "pdf",
+    "name": "02_linreg_2026_full.pdf",
+    "original": "YSDA/ML_1/02_linreg_2026_full.pdf",
+    "path": "sources/pdf/p09.pdf",
+    "sha256": "80eff5bc91a4bbc73b6bb1a065a6b9500ab8044d28893cee1755a918a2f20fa4"
+  },
+  {
+    "id": "p10",
+    "kind": "pdf",
+    "name": "03_logreg_2026_full.pdf",
+    "original": "YSDA/ML_1/03_logreg_2026_full.pdf",
+    "path": "sources/pdf/p10.pdf",
+    "sha256": "722523f2e38412187b9d11bee5b68d9b9556b443504568113b398792f94cf39b"
+  },
+  {
+    "id": "p11",
+    "kind": "pdf",
+    "name": "04_regs.pdf",
+    "original": "YSDA/ML_1/04_regs.pdf",
+    "path": "sources/pdf/p11.pdf",
+    "sha256": "62204a38776cf5da493f4bf7162730b95188fa76fcee65dabab755611d45f693"
+  },
+  {
+    "id": "n01",
+    "kind": "notes",
+    "name": "Main_МЛ1.md",
+    "original": "YSDA/ML_1/Main_МЛ1.md",
+    "path": "sources/notes/n01.md",
+    "sha256": "009616f47924c7915685ed2ebe5f839deb8559511943ec44d3cd3f7bdb25c5e5",
+    "links": [
+      "i05",
+      "n09",
+      "p08",
+      "p09",
+      "p10",
+      "p11",
+      "n06",
+      "p12",
+      "n08",
+      "p03",
+      "p04",
+      "n09",
+      "p02",
+      "p05",
+      "n02",
+      "p07",
+      "p01",
+      "n07",
+      "p06",
+      "n10"
+    ]
+  },
+  {
+    "id": "n02",
+    "kind": "notes",
+    "name": "SHAP_value_TreeSHAP.md",
+    "original": "YSDA/ML_1/SHAP_value_TreeSHAP.md",
+    "path": "sources/notes/n02.md",
+    "sha256": "172c6ae13ea1a8bc203f825258480bb24a54616cc4c8b221110d6fe3daf875d1",
+    "links": []
+  },
+  {
+    "id": "n03",
+    "kind": "notes",
+    "name": "lec1_МЛ1.md",
+    "original": "YSDA/ML_1/lec1_МЛ1.md",
+    "path": "sources/notes/n03.md",
+    "sha256": "9b11a5bd090fd15bd1e9c149746bdc2f3fa046601a8aa71287a4c38a17b1cc59",
+    "drawing": "sources/drawings/n03.json",
+    "links": [],
+    "embedded": {}
+  },
+  {
+    "id": "n04",
+    "kind": "notes",
+    "name": "lec2_МЛ1.md",
+    "original": "YSDA/ML_1/lec2_МЛ1.md",
+    "path": "sources/notes/n04.md",
+    "sha256": "692ae18b59c16a26a95fc0e983c6b0327fa58e7cd9e807ed28b1e5844c5fd65b",
+    "drawing": "sources/drawings/n04.json",
+    "links": [],
+    "embedded": {}
+  },
+  {
+    "id": "n05",
+    "kind": "notes",
+    "name": "lec4_МЛ1.md",
+    "original": "YSDA/ML_1/lec4_МЛ1.md",
+    "path": "sources/notes/n05.md",
+    "sha256": "4d0ba00b6060bb726888111fa18034cab86aef9a9758ce50cfbb553746e18bb7",
+    "drawing": "sources/drawings/n05.json",
+    "links": [],
+    "embedded": {}
+  },
+  {
+    "id": "n06",
+    "kind": "notes",
+    "name": "lec5_МЛ1.md",
+    "original": "YSDA/ML_1/lec5_МЛ1.md",
+    "path": "sources/notes/n06.md",
+    "sha256": "bd38e3f3179779771108c118b8dadecbcff1a790dfbcf2558879682d7dc0d2f0",
+    "drawing": "sources/drawings/n06.json",
+    "links": [
+      "i04"
+    ],
+    "embedded": {
+      "35d3bf1512a8927a801c641e555ee077a09e706b": "sources/images/i04.png"
+    }
+  },
+  {
+    "id": "p12",
+    "kind": "pdf",
+    "name": "lec_5.pdf",
+    "original": "YSDA/ML_1/lec_5.pdf",
+    "path": "sources/pdf/p12.pdf",
+    "sha256": "16fa568d7a89b0644c46d71ccd79a45fd0254481f3f16c24f626b003c1f4b40a"
+  },
+  {
+    "id": "n07",
+    "kind": "notes",
+    "name": "Временные Ряды.md",
+    "original": "YSDA/ML_1/Временные Ряды.md",
+    "path": "sources/notes/n07.md",
+    "sha256": "596cac9c0f3ae091482418f6a69acdbde6e152a9bf156a0ba5dd48fde0baa81a",
+    "links": [
+      "i25",
+      "i26",
+      "i27",
+      "i28",
+      "i29",
+      "i30",
+      "i31",
+      "i32",
+      "i33",
+      "i34",
+      "i35",
+      "i36",
+      "i37",
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42",
+      "i43",
+      "i44",
+      "i45",
+      "i46",
+      "i47",
+      "i48",
+      "i49",
+      "i50",
+      "i51",
+      "i52",
+      "i53",
+      "i54",
+      "i55",
+      "i56",
+      "i57",
+      "i58",
+      "i59",
+      "i60",
+      "i61",
+      "i62",
+      "i63"
+    ]
+  },
+  {
+    "id": "n08",
+    "kind": "notes",
+    "name": "Стат гипотезы и ОБОБЩ линрег.md",
+    "original": "YSDA/ML_1/Стат гипотезы и ОБОБЩ линрег.md",
+    "path": "sources/notes/n08.md",
+    "sha256": "f039b34b157a15040896422448041eb4fed2621c32a6bba2d690df3564b39d0e",
+    "links": [
+      "i06",
+      "i07",
+      "i08",
+      "i09",
+      "i10",
+      "i11",
+      "i12",
+      "i13",
+      "i14",
+      "i15",
+      "i16",
+      "i17",
+      "i18",
+      "i19",
+      "i20",
+      "i21",
+      "i22",
+      "i23",
+      "i24"
+    ]
+  },
+  {
+    "id": "n09",
+    "kind": "notes",
+    "name": "стат гипотезы.md",
+    "original": "YSDA/ML_1/стат гипотезы.md",
+    "path": "sources/notes/n09.md",
+    "sha256": "4f11e600fe09a6c2c69808621e9696035470a924fdd5efb052f02adf63b93b3a",
+    "drawing": "sources/drawings/n09.json",
+    "links": [],
+    "embedded": {}
+  },
+  {
+    "id": "n10",
+    "kind": "notes",
+    "name": "Томск-lec-1-2+BATCH_NORM.md",
+    "original": "hard skills IT/usefulness/Студкемп CV Томск/Томск-lec-1-2+BATCH_NORM.md",
+    "path": "sources/notes/n10.md",
+    "sha256": "0aded0b8a5eebf744300248afc7191c14e55fc71e11064a01d60cb415180afa9",
+    "drawing": "sources/drawings/n10.json",
+    "links": [
+      "i01",
+      "i02",
+      "i03"
+    ],
+    "embedded": {
+      "33690bdfbb69a8debd1b1eb2a159056bb6274460": "sources/images/i01.png",
+      "d18e14ad5814ae08e6315cfdb37b6946ad0bdd3d": "sources/images/i02.png",
+      "620f61adc312da13dc5e6d88891f62c686dfdd9f": "sources/images/i03.png"
+    }
+  }
+]
